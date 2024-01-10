@@ -1,1 +1,7 @@
-# Day V: Wednesday 27.03.2024
+# BUSCO - from QC to gene prediction and phylogenomics
+
+# FastOMA for homology exploration
+
+# Orthology Prediction and Phylogenetic Analysis
+
+# 
