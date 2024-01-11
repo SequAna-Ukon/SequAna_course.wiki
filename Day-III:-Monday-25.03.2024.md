@@ -8,9 +8,11 @@ https://github.com/KamilSJaron/smudgeplot
 
 Usually, this is for short-reads or high-accurate long reads as "HiFi technology" but we could try
 
+
 ## We going to use the [Genomescope2.0](https://github.com/tbenavi1/genomescope2.0) tool.
 
-- first, we need to generate 
+-  we need first to compute the histogram of k-mer frequencies. For this we will use [KMC](http://sun.aei.polsl.pl/REFRESH/index.php?page=projects&project=kmc&subpage=download), but you can use [jellyfish](http://www.genome.umd.edu/jellyfish.html).
+ 
 
 
 ````bash
@@ -19,7 +21,6 @@ ls ../*.fastq > FILES
 ./bin/kmc_tools transform reads histogram reads.histo -cx10000
 genomescope.R -i ../reads.histo -o output_dir -k 21
 ````
-
 
 
 # De-novo assembly using Oxford Nanopore sequencing reads
