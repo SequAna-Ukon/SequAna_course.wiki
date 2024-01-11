@@ -90,8 +90,8 @@ Recently, another faster package manager has been developed named [mamba](https:
 
 Great! We now have the ability to create environments and install programs locally using the 'conda' or 'mamba' command.
 
-> **Exercise**: Create a new environment called `fastqc_env` and in it install: 
-> - [kallisto](https://anaconda.org/bioconda/kallisto)
+> **Exercise**: Create a new environment called `qc_env` and in it install: 
+> - [fastqc](https://anaconda.org/bioconda/fastqc)
 >
 > Verify that you can run fastqc
 
