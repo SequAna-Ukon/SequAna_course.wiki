@@ -1,4 +1,4 @@
-# command line interface (CLI)
+# Part 1: Command Line interface (CLI)
 ## Requirements
 You should already be familiar with working in bash on the command line.
 See [HERE](https://rnabio.org/module-00-setup/0000/08/01/Unix/) for an excellent resource.
@@ -14,7 +14,7 @@ gitpod.io/#https://github.com/SequAna-Ukon/SequAna_course2024/
 
 If somehow, all previous were failed, we already give you access to SequAna's computational server: sequana. connections details can be found [HERE.](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Connecting-to-SequAna's-computational-server:-sequana)
 
-## Part 1: bash scripting introduction
+##  Bash scripting introduction
 
 Most of the Bioinformatician and computational servers run a Linux distribution: Ubuntu.
 
@@ -33,7 +33,7 @@ The terminal app on Mac OS X offers the user a command line interface (CLI; term
 Try to figure out the use of each bash command in the given example.
  
 
-## Part 2: Some key sequence data formats - fasta, fastq, fastq.gz, sam and bam
+## Some key sequence data formats - fasta, fastq, fastq.gz, sam and bam
 
 There are a few key formats that you should be familiar with in the realm of computational biology.
 
@@ -43,14 +43,25 @@ There are a few key formats that you should be familiar with in the realm of com
 
 [What are sam and bam files?](https://www.zymoresearch.com/blogs/blog/what-are-sam-and-bam-files#:~:text=SAM%20files%20are%20a%20type,the%20examples%20for%20this%20section.)
 
+> **Exercise:** Go take a look at the sequencing raw data in "TODO". How big is the data?
 
-## Part 3: Installing software in your directory
-We'll need some programs if we're going to do some work.
+For emergencies, I've already placed the sequencing data generated from ONT. It's in the following directory on sequana: `/home/SequAna_course24/raw_reads`.
 
-One way to install programs on a Linux system is at the system level.
 
-This allows all users to access the programs. Many of the programs you've already
-used are installed at the systems level.
+> **Exercise**: Take a look at the permissions for the data directory. What does it tell you about access to the directory? What is a group in Linux? Which groups are you a member of?
+
+Now you know where the data is, you can either work directly with that data, or an easier way is to create a shortcut to that data in your directory. For this purpose, Linux has symbolic links.
+
+[What is a symbolic link (symlink)?](https://www.futurelearn.com/info/courses/linux-for-bioinformatics/0/steps/201767#:~:text=A%20symlink%20is%20a%20symbolic,directory%20in%20any%20file%20system.)
+
+> **Exercise**: Create a directory structure in your directory to hold the data. Create symlinks to populate the directories with symlinks to the sequencing file.
+
+
+# Part 2: Using package managers to install programs
+
+## Installing software in your directory
+
+We'll need some programs if we're going to do some work. One way to install programs on a Linux system is at the system level. This allows all users to access the programs. Many of the programs you've already used are installed at the systems level.
 
 You can use the command ' which ' to see where a program is being executed from. E.g.:
 
@@ -59,30 +70,13 @@ $ which ls
 /usr/bin/ls
 ```
 
-For emergencies, I've already downloaded the data we need. It's in the following directory on sequana: `/home/VTK/bostrom/raw_reads`.
-
-> **Exercise:** Go take a look at the data. How big is the data?
-
-
-> **Exercise**: Take a look at the permissions for the data directory. What does it tell you about access to the directory? What is a group in Linux? Which groups are you a member of?
-
-Now you know where the data is, you can either work directly with that data, or an easier way is to create a shortcut to that data in your own directory. For this purpose, Linux has symbolic links.
-
-[What is a symbolic link (symlink)?](https://www.futurelearn.com/info/courses/linux-for-bioinformatics/0/steps/201767#:~:text=A%20symlink%20is%20a%20symbolic,directory%20in%20any%20file%20system.)
-
-> **Exercise**: Create a directory structure in your directory to hold the data. Create symlinks to populate the directories with symlinks to the sequencing files.
-
-
-# Using package managers to install programs
-
-
 While this might seem convenient, there are many reasons not to install programs at the system level not limited to:
 - You must have root access to be able to install the programs
 - It isn't easy to work with multiple versions of programs (i.e. v0.1.3 vs v0.1.4)
 
 There are several ways to overcome the above issues. One is to download the source code for programs or pre-compiled programs and install these in a local directory. While this solves the problem of root access and the program will only be installed for your use, it still doesn't help us with managing multiple versions of programs. It can also be challenging to download the source code of some programs and get it to compile correctly often due to dependency issues. However, sometimes downloading a program and installing it yourself is the only option available to you.
 
-One of the first tasks we will need to undertake for our analysis is getting the sequencing data associated with the studies.
+## Packages manager
 
 Let's meet another option for installing programs: [Conda](https://conda.io/projects/conda/en/latest/index.html) - a package manager that allows you to create multiple environments, often specific to a given project or analysis, that can have different packages and programs installed in them.
 
@@ -96,9 +90,9 @@ Recently, another faster package manager has been developed named [mamba](https:
 
 Great! We now have the ability to create environments and install programs locally using the 'conda' or 'mamba' command.
 
-> **Exercise**: Create a new environment called `kallisto_env` and in it install: 
+> **Exercise**: Create a new environment called `fastqc_env` and in it install: 
 > - [kallisto](https://anaconda.org/bioconda/kallisto)
 >
-> Verify that you can run kallisto
+> Verify that you can run fastqc
 
-We will use this environment later on.
+We will use this environment later on. As one of the first tasks we will need to undertake for our analysis is testing the quality of our generated sequencing data.
