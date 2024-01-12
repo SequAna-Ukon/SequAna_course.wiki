@@ -23,10 +23,23 @@ genomescope.R -i ../reads.histo -o output_dir -k 21
 ````
 
 
-# De-novo assembly using Oxford Nanopore sequencing reads
+# De-novo assembly using ONT reads
+We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task  
+
+## Flye
+````bash
+flye --nano-hq -g 0.421g --input [input.fastq] --out-dir [output_directory] --scaffold -t 50
+````
+- the latest version of the flye doesn't produce scaffold  fasta file, needs to
+TODO
+extract from the assembly file or using gfastats (convert gfa to fasta)
+
+- Still, it's recommended to use different asselmbler on your data to compare assembles
+## CANU, Unicycler or MaSuRCA (TODO)
 
 # Genome assembly assessment
 
 # Visualizing genome assembly cobionts by running BlobToolKit locally
 
 # Assembling organelle genomes.
+-TODO, I will use GetOrganelle https://github.com/Kinggerm/GetOrganelle
