@@ -35,7 +35,7 @@ TODO
 extract from the assembly file or using gfastats (convert gfa to fasta)
 
 - Still, it's recommended to use different asselmbler on your data to compare assembles
-## CANU, Unicycler or MaSuRCA (TODO)
+## CANU, Unicycler or MaSuRCA at least NECAT https://github.com/xiaochuanle/NECAT (TODO)
 
 # Genome assembly assessment
 
