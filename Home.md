@@ -4,22 +4,22 @@
 |[DAY I:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-I:-Thursday-21.03.2024) Thursday 21.03.2024|9:00 - 9:15|Opening |Prof. Christian Voolstra|SequAna Director |lecture|
 ||9:15 - 10:00|Course instructions|SequAna's Instructors||lecture|
 ||10:00 - 10:15|Break|||
-||10:15 - 11:00|Design of a genome sequencing experiment.|Ms. Verena Ras|Bioinformatics Program Manager, University of Cape Town, South Africa |lecture|
-||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Nicolai Stoye|Senior Account Manager, Oxford Nanpore|lecture|
+||10:15 - 11:00|Design of a genome sequencing experiment.|Ms. Verena Ras|Bioinformatics Program Manager, University of Cape Town, South Africa |lecture/Zoom|
+||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Nicolai Stoye|Senior Account Manager, Oxford Nanpore|lecture/Zoom|
 ||11:45 - 12:30|lunch|||
-||12:30 - 13:30|Working on the command line interface (CLI) and using package managers to install programs|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
+||12:30 - 13:30|Working on the command line interface (CLI) and using package managers to install programs|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-I:-Thursday-21.03.2024)|
 ||13:30 - 13:45|Break|||
 ||13:45 - 18:00|Practice on high molecular weight and library prep strategies.|Ms. Alyssa Bell|SequAna Lab. technician|Practical|
-|[DAY II:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024) Friday 22.03.2024|9:00 - 9:45|k-mer and ploidy profilling |Dr Kamil S Jaron|Group Leader, Welcome Sanger Institute, UK|lecture/mini-practice|
-||9:45 - 11:15|Querying genome metadata and sequencing projects using GoaT|Dr. Cibele Sotero-Caio|Genomic Data Curator - Tree of Life Genomics, Welcome Sanger Institute, UK|lecture/mini-practice|
+|[DAY II:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024) Friday 22.03.2024|9:00 - 9:45|k-mer and ploidy profilling |Dr Kamil S Jaron|Group Leader, Welcome Sanger Institute, UK|lecture/zoom|
+||9:45 - 11:15|Querying genome metadata and sequencing projects using GoaT|Dr. Cibele Sotero-Caio|Genomic Data Curator - Tree of Life Genomics, Welcome Sanger Institute, UK|lecture/Zoom/mini-practice|
 ||11:15 - 11:45|Working with Docker images|Ms. Yulia Iakovleva|Software engineer, BioNTech SE, Germany|Practical|
 ||11:45 - 12:30|lunch|||
 ||12:30 - 15:00|Workflow management with Nextflow|Mr. Christopher Hakkaart|Developer Advocate at Seqera|lecture/Practical|
 ||15:00 - 15:30|Break|||
 ||15:30 - 18:00|Introduction to nf-core|Mr. Christopher Hakkaart|Developer Advocate at Seqera|lecture/Practical|
-|[DAY III:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024) Monday 25.03.2024|9:00 - 10:45|Principles of genome assembly|Prof. Jean-François Flot|Group Leader, Université libre de Bruxelles (ULB), Brussels, Belgium|lecture|
+|[DAY III:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024) Monday 25.03.2024|9:00 - 10:45|Principles of genome assembly|Prof. Jean-François Flot|Group Leader, Université libre de Bruxelles (ULB), Brussels, Belgium|lecture/Zoom|
 ||10:45 - 11:00|Break|||
-||11:00 - 11:45|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
+||11:00 - 11:45|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical(https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024#part-2-querying-genome-metadata-and-sequencing-projects-using-goat)|
 ||11:45 - 12:30|lunch|||
 ||12:30 - 13:00|Genome k-mer profiling |Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
 ||13:00 - 13:45|De-novo assembly using Oxford Nanopore sequencing reads|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
