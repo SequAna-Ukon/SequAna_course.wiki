@@ -1,4 +1,4 @@
-Welcome to the SequAna_course2024 wiki!
+# Program of the SequAna_course2024
 |Day|Time (CET)|Session Title|instructor|Affiliation|Notes|
 |:---:|:---:|:---:|---|----|---|
 |[DAY I:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-I:-Thursday-21.03.2024) Thursday 21.03.2024|9:00 - 9:15|Opening |Prof. Christian Voolstra|SequAna Director |lecture|
