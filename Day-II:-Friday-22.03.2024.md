@@ -10,7 +10,7 @@ Example commands and materials are available [here](https://training.nextflow.io
   
 
 
-## Quality Control:
+## Quality Control: execution time 
 
 Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot to identify any issues needing attention.
 
