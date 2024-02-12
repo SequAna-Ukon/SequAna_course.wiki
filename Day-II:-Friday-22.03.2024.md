@@ -6,10 +6,13 @@ Example commands and materials are available [here](https://training.nextflow.io
 # Part 2: Querying genome metadata and sequencing projects using GoaT
 
 # Part 3: Sequencing reads pre-processing and quality control
+> **Exercise:** Check the mini-ONT output directory structure and run's report. Let's see if you can use your CL skills to navigate through the output directory, check data size, and final merge sequencing raw reads.
+  
+
 
 ## Quality Control:
 
-Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot to identify any issues that may need attention.
+Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot to identify any issues needing attention.
 
 
 > **Exercise:** Remember the mamba environment `qc_env` that we created yesterday, activate it.
