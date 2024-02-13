@@ -32,7 +32,7 @@ Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot
 
 - Use fastqc program to test the quality of the sequencing read. 
 
-(execution time )
+(execution time: 12m1,696s )
 ````bash
 fastqc [raw_reads].fastq.gz -t 10 -o qc_before/
 ````
