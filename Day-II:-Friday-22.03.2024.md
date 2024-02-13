@@ -47,13 +47,14 @@ NanoPlot -t 10 --fastq [raw_reads].fastq.gz --maxlength 40000 --plots dot --lega
 
 ## Adapter Removal using PoreChop: 
 
-(execution time )
+(execution time: 156m30,495s)
 ````bash
-porechop –-input reads.fastq -o reads_porechopped.fastq --discard_middle
-porechop -i [raw_reads].fastq.gz -o [clean_reads].fq.gz -t 10 --discard_middle
+porechop -i [raw_reads].fastq.gz -o [clean_reads].fq -t 10 --discard_middle
+
+gzip [clean_reads].fq
 ````
 
-> **Exercise:** download the html files from the server and Check the read quality after adapter removal. do you notice differences?
+> **Exercise:** Check the read quality after adapter removal and download the html files from the server. do you notice differences?
 
 
 # Workflow management with Nextflow
