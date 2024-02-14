@@ -28,19 +28,10 @@ Example commands and materials are available [here](https://training.nextflow.io
 
 Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot to identify any issues needing attention.
 
-
-
-- Use fastqc program to test the quality of the sequencing read. 
-
-(execution time: 12m1,696s )
-````bash
-fastqc [raw_reads].fastq.gz -t 10 -o qc_before/
-````
-- Another tool is [NanoPlot](https://github.com/wdecoster/NanoPlot) 
-
-    - The generated plot is not very informative to me, what do you think?
+- We will Use [NanoPlot](https://github.com/wdecoster/NanoPlot) to test the quality of the sequencing read. 
 
 (execution time: 25m47,291s ) 
+
 ````bash
 NanoPlot -t 10 --fastq [raw_reads].fastq.gz --maxlength 40000 --plots dot --legacy hex -o nanoplot
 ````
