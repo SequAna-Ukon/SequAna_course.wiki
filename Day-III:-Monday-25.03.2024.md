@@ -27,6 +27,7 @@ genomescope.R -i ../reads.histo -o output_dir -k 21
 We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task  
 - the Aiptasia genome size 394 Mega Base Pairs according to [Genomes on a Tree](https://goat.genomehubs.org/search?query=tax_name%28Aiptasia%29&result=taxon&includeEstimates=true&summaryValues=count&taxonomy=ncbi#tax_name(Aiptasia))
 ## Flye
+156m9,730s
 ````bash
 flye --nano-hq  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye --scaffold -t 50
 ````
