@@ -64,6 +64,7 @@ PROJECT=Aip_NECAT
 ONT_READ_LIST=/ONT/Results/Assembly/read_list.txt
 GENOME_SIZE=394000000
 THREADS=10
+MIN_READ_LENGTH=1000
 ````
 - Then run the reads correction step
 
@@ -77,7 +78,7 @@ THREADS=10
 ````
 - The assembled contigs are in the file ```Assembly/Aip_NECAT/ecoli/4-fsa/contigs.fasta```.
 
-- Finally, contigs can be birdged (scaffolded) with
+- Finally, contigs can be bridged (scaffolded) with
 ````bash
 /ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl bridge aip_config.txt 
 ````
