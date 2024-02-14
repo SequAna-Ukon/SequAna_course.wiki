@@ -40,20 +40,48 @@ Running time: 185m47,878s
 flye --nano-corr  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_corr --scaffold -t 50
 ````
 
-Running time: 
+Running time: 184m37,942s
 
 ````bash
 flye --nano-raw  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_raw --scaffold -t 10
 ````
 
-- the latest version of the flye doesn't produce a scaffold fasta file, needs to extracted yourself from the ```assembly.fasta``` file
+- the latest version of the flye doesn't produce a scaffold fasta file, need to extracted yourself from the ```assembly.fasta``` file
 
 
 
+- It's recommended to use different assemblers on your data to compare assembles, CANU, Unicycler, or MaSuRCA are popular options but I will try a new interesting option NECAT
 
-- Still, it's recommended to use different assembler on your data to compare assembles
-## CANU, Unicycler or MaSuRCA at least NECAT https://github.com/xiaochuanle/NECAT (TODO)
+## [NECAT](https://github.com/xiaochuanle/NECAT)
+- The software installed from the source and placed in the path ```/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/```
+- first we need to create a configuration file
+````bash
+/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl config aip_config.txt 
+````
+- you need to edit the following information using any text editor
+````bash
+PROJECT=Aip_NECAT
+ONT_READ_LIST=/ONT/Results/Assembly/read_list.txt
+GENOME_SIZE=394000000
+THREADS=10
+````
+- Then run the reads correction step
 
+````bash
+/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl correct aip_config.txt 
+````
+- The pipeline only corrects the longest 40X raw reads. The corrected reads are in the files ```Assembly/Aip_NECAT/1-consensus/cns_iter${NUM_ITER}/cns.fasta```. The longest 30X corrected reads are extracted for assembly, which are in the file ```Assembly/Aip_NECAT/1-consensus/cns_final.fasta```.
+- Now, time for assembly
+````bash
+/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl assemble aip_config.txt 
+````
+- The assembled contigs are in the file ```Assembly/Aip_NECAT/ecoli/4-fsa/contigs.fasta```.
+
+- Finally, contigs can be birdged (scaffolded) with
+````bash
+/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl bridge aip_config.txt 
+````
+- The bridged contigs are in the file ```Assembly/Aip_NECAT6-bridge_contigs/bridged_contigs.fasta```.
 # Genome assembly assessment
 extract from the assembly file or using gfastats (convert gfa to fasta)
 # Visualizing genome assembly cobionts by running BlobToolKit locally
