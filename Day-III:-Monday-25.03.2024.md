@@ -82,6 +82,7 @@ Running time: 53m24,029s
 - The assembled contigs are in the file ```Assembly/Aip_NECAT/ecoli/4-fsa/contigs.fasta```.
 
 - Finally, contigs can be bridged (scaffolded) with
+Running time: 4m30,344s
 ````bash
 /ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl bridge aip_config.txt 
 ````
