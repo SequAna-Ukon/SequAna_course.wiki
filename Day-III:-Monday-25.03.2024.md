@@ -75,6 +75,7 @@ running time: 125m49,472s
 ````
 - The pipeline only corrects the longest 40X raw reads. The corrected reads are in the files ```Assembly/Aip_NECAT/1-consensus/cns_iter${NUM_ITER}/cns.fasta```. The longest 30X corrected reads are extracted for assembly, which are in the file ```Assembly/Aip_NECAT/1-consensus/cns_final.fasta```.
 - Now, time for assembly
+Running time: 53m24,029s
 ````bash
 /ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl assemble aip_config.txt 
 ````
