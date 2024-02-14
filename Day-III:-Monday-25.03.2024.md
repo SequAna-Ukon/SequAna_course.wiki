@@ -66,8 +66,10 @@ GENOME_SIZE=394000000
 THREADS=10
 MIN_READ_LENGTH=1000
 ````
+
 - Then run the reads correction step
 
+running time: 125m49,472s
 ````bash
 /ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl correct aip_config.txt 
 ````
