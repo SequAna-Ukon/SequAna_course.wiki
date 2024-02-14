@@ -27,19 +27,35 @@ genomescope.R -i ../reads.histo -o output_dir -k 21
 We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task  
 - the Aiptasia genome size 394 Mega Base Pairs according to [Genomes on a Tree](https://goat.genomehubs.org/search?query=tax_name%28Aiptasia%29&result=taxon&includeEstimates=true&summaryValues=count&taxonomy=ncbi#tax_name(Aiptasia))
 ## Flye
-156m9,730s
-````bash
-flye --nano-hq  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye --scaffold -t 50
-````
-- the latest version of the flye doesn't produce scaffold  fasta file, needs to
-TODO
-extract from the assembly file or using gfastats (convert gfa to fasta)
+- we going to try three different setups for flye and let's see the differences
+> **Exercise:** Double-check the log file for each run. Go to the software page and try to understand the difference between the three options.
 
-- Still, it's recommended to use different asselmbler on your data to compare assembles
+Running time: 156m9,730s
+
+````bash
+flye --nano-hq  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_hq --scaffold -t 10
+````
+Running time: 185m47,878s
+````bash
+flye --nano-corr  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_corr --scaffold -t 50
+````
+
+Running time: 
+
+````bash
+flye --nano-raw  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_raw --scaffold -t 10
+````
+
+- the latest version of the flye doesn't produce a scaffold fasta file, needs to extracted yourself from the ```assembly.fasta``` file
+
+
+
+
+- Still, it's recommended to use different assembler on your data to compare assembles
 ## CANU, Unicycler or MaSuRCA at least NECAT https://github.com/xiaochuanle/NECAT (TODO)
 
 # Genome assembly assessment
-
+extract from the assembly file or using gfastats (convert gfa to fasta)
 # Visualizing genome assembly cobionts by running BlobToolKit locally
 
 # Assembling organelle genomes.
