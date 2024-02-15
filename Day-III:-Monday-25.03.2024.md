@@ -98,11 +98,14 @@ canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct-assemble A
 # Genome assembly assessment
 ## gfastats
 - Let first get some assembly statics to compare the different assemblies and decide which one will carry on the downstram analysis
-
 ````bash
 gfastats [assembly].fasta 
 ````
-extract from the assembly file or using gfastats (convert gfa to fasta)
+
+> **Exercise:** Choose the best assembly to proceed? considering the balance between contiguity and completeness, aiming for a relatively small number of contigs with longer lengths that accurately represent the underlying genome structure and content.
+ 
+
+
 ## Visualizing genome assembly cobionts by running BlobToolKit locally
 
 # Assembling organelle genomes.
