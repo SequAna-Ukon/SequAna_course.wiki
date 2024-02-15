@@ -114,6 +114,9 @@ gfastats [assembly].fasta
 
 > **Exercise:** Export the visualized picture if the assembly.
 
+## busco 
+- you will learn about these tools in the last day with Rob
+
 ## Visualizing genome assembly cobionts by running BlobToolKit locally
 
 # Assembling organelle genomes.
