@@ -119,5 +119,14 @@ gfastats [assembly].fasta
 
 ## Visualizing genome assembly cobionts by running BlobToolKit locally
 
+minimap2 -ax map-ont Results/Assembly/Aip_canu/Aip.contigs.fasta raw_ONT/20240206_Apo_Aip_02/Apo_fastq_pass.fastq.gz -t 40 | samtools view -@ 40 -b - > aligned_reads.bam
+
+samtools sort aligned_reads.bam -o sorted_aligned_reads.bam
+
+samtools index sorted_aligned_reads.bam
+
+samtools view -@ 40 -T Results/Assembly/Aip_canu/Aip.contigs.fasta -C -o Aip.cram sorted_aligned_reads.bam
+
+
 # Assembling organelle genomes.
 -TODO, I will use GetOrganelle https://github.com/Kinggerm/GetOrganelle
