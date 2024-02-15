@@ -91,12 +91,14 @@ Running time: 4m30,344s
 - The bridged contigs are in the file ```Assembly/Aip_NECAT6-bridge_contigs/bridged_contigs.fasta```.
 
 ## CANU
+Running time: 310m6,996s
+
 ````bash
 canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct-assemble Apo_aip_clean.fastq.gz gridOptions="--cpus=50"
 ````
 # Genome assembly assessment
 ## [gfastats](https://github.com/vgl-hub/gfastats)
-- Let first get some assembly statistics to compare the different assemblies and decide which one will carry on the downstram analysis
+- Let's first get some assembly statistics to compare the different assemblies and decide which one will carry on the downstream analysis
 ````bash
 gfastats [assembly].fasta 
 ````
