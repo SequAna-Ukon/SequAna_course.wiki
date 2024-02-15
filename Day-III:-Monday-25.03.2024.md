@@ -47,7 +47,10 @@ flye --nano-raw  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_raw -
 ````
 
 - the latest version of the flye doesn't produce a scaffold fasta file, need to extracted yourself from the ```assembly.fasta``` file
-
+````bash
+grep '>scaffold' assembly.fasta |sed 's/>//g' > assembly_scaf.txt
+seqtk subseq assembly.fasta assembly_scaf.txt > scaffold.fasta
+````
 
 
 - It's recommended to use different assemblers on your data to compare assembles, CANU, Unicycler, or MaSuRCA are popular options but I will try a new interesting option NECAT
@@ -87,9 +90,20 @@ Running time: 4m30,344s
 /ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl bridge aip_config.txt 
 ````
 - The bridged contigs are in the file ```Assembly/Aip_NECAT6-bridge_contigs/bridged_contigs.fasta```.
+
+## CANU
+````bash
+canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct-assemble Apo_aip_clean.fastq.gz gridOptions="--cpus=50"
+````
 # Genome assembly assessment
+## gfastats
+- Let first get some assembly statics to compare the different assemblies and decide which one will carry on the downstram analysis
+
+````bash
+gfastats [assembly].fasta 
+````
 extract from the assembly file or using gfastats (convert gfa to fasta)
-# Visualizing genome assembly cobionts by running BlobToolKit locally
+## Visualizing genome assembly cobionts by running BlobToolKit locally
 
 # Assembling organelle genomes.
 -TODO, I will use GetOrganelle https://github.com/Kinggerm/GetOrganelle
