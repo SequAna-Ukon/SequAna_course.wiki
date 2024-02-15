@@ -90,7 +90,7 @@ Running time: 4m30,344s
 ````
 - The bridged contigs are in the file ```Assembly/Aip_NECAT6-bridge_contigs/bridged_contigs.fasta```.
 
-## CANU
+## [CANU](https://github.com/marbl/canu)
 Running time: 310m6,996s
 
 ````bash
@@ -110,8 +110,9 @@ gfastats [assembly].fasta
 ## [Bandage](https://rrwick.github.io/Bandage/)
 - Time to Visually check your assembly, Bandage is GUI software then you need to run it locally.
 - Download the software and retrieve the assembly graph file in [.gfa] for the selected assembly format from the server.
-- Open file ----> choose the assembly graph file ----> Generate graph
+- Open file ----> choose the assembly graph file ----> Draw graph
 
+> **Exercise:** Export the visualized picture if the assembly.
 
 ## Visualizing genome assembly cobionts by running BlobToolKit locally
 
