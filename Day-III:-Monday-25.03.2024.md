@@ -9,7 +9,7 @@ https://github.com/KamilSJaron/smudgeplot
 Usually, this is for short-reads or high-accurate long reads as "HiFi technology" but we could try
 
 
-## We going to use the [Genomescope2.0](https://github.com/tbenavi1/genomescope2.0) tool.
+## We going to use the [Genomescope2.0](https://github.com/atbenavi1/genomescope2.0) tool.
 
 -  we need first to compute the histogram of k-mer frequencies. For this we will use [KMC](http://sun.aei.polsl.pl/REFRESH/index.php?page=projects&project=kmc&subpage=download), but you can use [jellyfish](http://www.genome.umd.edu/jellyfish.html).
  
@@ -25,7 +25,11 @@ genomescope.R -i ../reads.histo -o output_dir -k 21
 
 # De-novo assembly using ONT reads
 We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task  
-- the Aiptasia genome size 394 Mega Base Pairs according to [Genomes on a Tree](https://goat.genomehubs.org/search?query=tax_name%28Aiptasia%29&result=taxon&includeEstimates=true&summaryValues=count&taxonomy=ncbi#tax_name(Aiptasia))
+- the Aiptasia genome size 394 Mega Base Pairs according to [Genomes on a Tree](https://goat.genomehubs.org/search?query=tax_name%28Aiptasia%29&result=taxon&includeEstimates=true&summaryValues=count&taxonomy=ncbi#tax_name(Aiptasia)) but this information based ansectory prediction. These following studes claims that it's arround 250-300 Mbp, i will consider the average 275 Mb
+
+- [Baumgarten](https://www.pnas.org/doi/epdf/10.1073/pnas.1513318112)
+- [Zimmermann](https://www.biorxiv.org/content/10.1101/2020.10.30.359448v1.full)
+
 ## Flye
 - we going to try three different setups for flye and let's see the differences
 > **Exercise:** Double-check the log file for each run. Go to the software page and try to understand the difference between the three options.
@@ -46,18 +50,13 @@ Running time: 184m37,942s
 flye --nano-raw  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_raw --scaffold -t 10
 ````
 
-- the latest version of the flye doesn't produce a scaffold fasta file, need to extracted yourself from the ```assembly.fasta``` file
-````bash
-grep '>scaffold' assembly.fasta |sed 's/>//g' > assembly_scaf.txt
-seqtk subseq assembly.fasta assembly_scaf.txt > scaffold.fasta
-````
-
 
 - It's recommended to use different assemblers on your data to compare assembles, CANU, Unicycler, or MaSuRCA are popular options but I will try a new interesting option NECAT
 
 ## [NECAT](https://github.com/xiaochuanle/NECAT)
 - The software installed from the source and placed in the path ```/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/```
 - first we need to create a configuration file
+
 ````bash
 /ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl config aip_config.txt 
 ````
@@ -96,14 +95,20 @@ Running time: 4m30,344s
 canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct-assemble Apo_aip_clean.fastq.gz gridOptions="--cpus=50"
 ````
 # Genome assembly assessment
-## gfastats
-- Let first get some assembly statics to compare the different assemblies and decide which one will carry on the downstram analysis
+## [gfastats](https://github.com/vgl-hub/gfastats)
+- Let first get some assembly statistics to compare the different assemblies and decide which one will carry on the downstram analysis
 ````bash
 gfastats [assembly].fasta 
 ````
 
-> **Exercise:** Choose the best assembly to proceed? considering the balance between contiguity and completeness, aiming for a relatively small number of contigs with longer lengths that accurately represent the underlying genome structure and content.
+> **Exercise:** Choose the best assembly to proceed. considering the balance between contiguity and completeness, aiming for a relatively small number of contigs with longer lengths that accurately represent the underlying genome structure and content.
  
+> **Exercise:** Compare the produced genome assembly statistics with the ones in [Baumgarten](https://www.pnas.org/doi/epdf/10.1073/pnas.1513318112)
+
+## [Bandage](https://rrwick.github.io/Bandage/)
+- Time to Visually check your assembly, Bandage is GUI software then you need to run it locally.
+- Download the software and retrieve the assembly graph file in [.gfa] for the selected assembly format from the server.
+- Open file ----> choose the assembly graph file ----> Generate graph
 
 
 ## Visualizing genome assembly cobionts by running BlobToolKit locally
