@@ -14,9 +14,9 @@
 ||9:45 - 11:15|Querying genome metadata and sequencing projects using GoaT|Dr. Cibele Sotero-Caio|Genomic Data Curator - Tree of Life Genomics, Welcome Sanger Institute, UK|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
 ||11:15 - 11:45|Working with Docker images|Ms. Yulia Iakovleva|Software engineer, BioNTech SE, Germany|Practical|
 ||11:45 - 12:30|lunch|||
-||12:30 - 15:00|Workflow management with Nextflow|Mr. Christopher Hakkaart|Developer Advocate at Seqera|lecture/Practical|
+||12:30 - 15:00|Workflow management with Nextflow|Mr. Christopher Hakkaart|Developer Advocate at Seqera|[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)/[Practical](https://training.nextflow.io/)|
 ||15:00 - 15:30|Break|||
-||15:30 - 18:00|Introduction to nf-core|Mr. Christopher Hakkaart|Developer Advocate at Seqera|lecture/Practical|
+||15:30 - 18:00|Introduction to nf-core|Mr. Christopher Hakkaart|Developer Advocate at Seqera|[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)/[Practical](https://training.nextflow.io/)|
 |[DAY III:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024) Monday 25.03.2024|9:00 - 10:45|Principles of genome assembly|Prof. Jean-François Flot|Group Leader, Université libre de Bruxelles (ULB), Brussels, Belgium|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
 ||10:45 - 11:00|Break|||
 ||11:00 - 11:45|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical(https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024#part-2-querying-genome-metadata-and-sequencing-projects-using-goat)|
