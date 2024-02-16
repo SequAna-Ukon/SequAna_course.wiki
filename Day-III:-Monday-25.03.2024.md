@@ -159,7 +159,7 @@ samtools view -@ 40 -T Results/Assembly/Aip_canu/Aip.contigs.fasta -C -o Aip.cra
 
 
 - run this next flow command
-Running time:
+Running time: 6h 20m 32s
 ````bash
 nextflow run blobtoolkit/main.nf -profile docker --input aip.csv --fasta /home/sharafa/ONT/Aip.contigs.fasta --yaml /home/sharafa/ONT/aip.yaml --accession Aip --taxon "Aiptasia sp" --taxdump /share/databases/taxdump --blastp /share/databases/uniprot/reference_proteomes.dmnd --blastn /share/databases/20230316_ncbi/nt/ --blastx /share/databases/uniprot/reference_proteomes.dmnd
 ````
