@@ -115,14 +115,33 @@ gfastats [assembly].fasta
 > **Exercise:** Export the visualized picture if the assembly.
 
 ## busco 
-- You can run BUSCO on genome sequence but i prefer to do it based on the predicted protein sequences and the following tool will implement this information. However, you will  learn about these tools on the last day with Rob
+- You can run BUSCO on genome sequence but i prefer to do it based on the predicted protein sequences and the BTK tool will implement this information. However, you will  learn about these tools on the last day with Rob
+
+# Assembling organelle genomes.
+- I will use [GetOrganelle](https://github.com/Kinggerm/GetOrganelle)
+- I will be going for this before the BTK tool as it will allow us to distinguish between cobionts and organelle contigs which is important during the assembly decontamination.
+
+- if the assembly graph file is not available, then you need to convert it from the assembly file (.fasta) 
+````bash
+gfastats Aip_canu/Aip.contigs.fasta -o gfa > Aip.contigs.gfa
+````
+- You need to re-activate the assembly environment once again, then configure the tool as we search for Animal mitogenome
+
+````bash
+get_organelle_config.py --add  animal_mt
+````
+
+- finally, run the analysis
+````bash
+
+````
 
 ## Visualizing genome assembly cobionts by running BlobToolKit locally
 
 - BlobToolKit (BTK) is an amazing tool to assess assembly quality and visualize to check potential cobionts, a full handout for how to run it can be found [HERE](https://github.com/blobtoolkit/tutorials/tree/main/futurelearn). Also, a full online course for BTK is available as well for future reference [HERE](https://www.futurelearn.com/courses/eukaryotic-genome-assembly-how-to-use-blobtoolkit-for-quality-assessment). 
 For the second round, i used the new nextflow pipeline for BTK (https://pipelines.tol.sanger.ac.uk/blobtoolkit/0.2.0).
 
-- But i will try the very recent Nextflow version of the tool 
+- But i will try the very recent Nextflow version of the tool, for this we need to prepare the following first
 
 - converts sequencing data to CRAM format
 ````bash
@@ -133,14 +152,18 @@ samtools view -@ 40 -T Results/Assembly/Aip_canu/Aip.contigs.fasta -C -o Aip.cra
 ````
 
 
-prepare a full metadata.yaml file, [example](https://github.com/blobtoolkit/blobtoolkit/tree/main/src/blobtoolkit-pipeline/src#configuration)
-prepare .csv input sheet
-sample,datatype,datafile
-Ahemp,ont,Ahmep.cram
-run the nextflow command
+
+- Prepare a metadata [.yaml] [file](https://github.com/SequAna-Ukon/SequAna_course2024/blob/main/Aip.yaml)  
+
+- Prepare a (csv) input [sheet](https://github.com/SequAna-Ukon/SequAna_course2024/blob/main/aip.csv)
+
+
+- run this next flow command
+Running time:
+````bash
 nextflow run sanger-tol/blobtoolkit --input Ahemp.csv --fasta Ahemp_final.fasta –-accession Ahemp --taxon 213635 --yaml Ahemp.yaml --taxdump /share/databases/taxdump --blastp /share/databases/taxdump --blastn /share/databases/uniprot --blastx /share/databases/uniprot
+````
+- it's comptional-extensive analsis so i did for you but still you need to view the data but this must to be done on your system.
 
 
 
-# Assembling organelle genomes.
--TODO, I will use GetOrganelle https://github.com/Kinggerm/GetOrganelle
