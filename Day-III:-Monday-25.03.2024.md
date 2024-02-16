@@ -115,17 +115,31 @@ gfastats [assembly].fasta
 > **Exercise:** Export the visualized picture if the assembly.
 
 ## busco 
-- you will learn about these tools in the last day with Rob
+- You can run BUSCO on genome sequence but i prefer to do it based on the predicted protein sequences and the following tool will implement this information. However, you will  learn about these tools on the last day with Rob
 
 ## Visualizing genome assembly cobionts by running BlobToolKit locally
 
+- BlobToolKit (BTK) is an amazing tool to assess assembly quality and visualize to check potential cobionts, a full handout for how to run it can be found [HERE](https://github.com/blobtoolkit/tutorials/tree/main/futurelearn). Also, a full online course for BTK is available as well for future reference [HERE](https://www.futurelearn.com/courses/eukaryotic-genome-assembly-how-to-use-blobtoolkit-for-quality-assessment). 
+For the second round, i used the new nextflow pipeline for BTK (https://pipelines.tol.sanger.ac.uk/blobtoolkit/0.2.0).
+
+- But i will try the very recent Nextflow version of the tool 
+
+- converts sequencing data to CRAM format
+````bash
 minimap2 -ax map-ont Results/Assembly/Aip_canu/Aip.contigs.fasta raw_ONT/20240206_Apo_Aip_02/Apo_fastq_pass.fastq.gz -t 40 | samtools view -@ 40 -b - > aligned_reads.bam
-
 samtools sort aligned_reads.bam -o sorted_aligned_reads.bam
-
 samtools index sorted_aligned_reads.bam
-
 samtools view -@ 40 -T Results/Assembly/Aip_canu/Aip.contigs.fasta -C -o Aip.cram sorted_aligned_reads.bam
+````
+
+
+prepare a full metadata.yaml file, [example](https://github.com/blobtoolkit/blobtoolkit/tree/main/src/blobtoolkit-pipeline/src#configuration)
+prepare .csv input sheet
+sample,datatype,datafile
+Ahemp,ont,Ahmep.cram
+run the nextflow command
+nextflow run sanger-tol/blobtoolkit --input Ahemp.csv --fasta Ahemp_final.fasta –-accession Ahemp --taxon 213635 --yaml Ahemp.yaml --taxdump /share/databases/taxdump --blastp /share/databases/taxdump --blastn /share/databases/uniprot --blastx /share/databases/uniprot
+
 
 
 # Assembling organelle genomes.
