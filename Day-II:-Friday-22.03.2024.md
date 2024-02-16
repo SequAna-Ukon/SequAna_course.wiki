@@ -48,6 +48,6 @@ gzip [clean_reads].fq
 > **Exercise:** Check the read quality after adapter removal and download the html files from the server. do you notice differences?
 
 
-# Workflow management with Nextflow
+# Workflow management with Nextflow and introduction to nf-core
 
-# Introduction to nf-core
+Chris Hakkaart will run his training based on [THIS](https://training.nextflow.io/) training
