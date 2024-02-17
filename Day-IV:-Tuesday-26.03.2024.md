@@ -3,10 +3,10 @@
 
 - We Identify repeats in Ahemp using RepeatModeler and EDTA, to confirm the repeats percentages.
 ### [EDTA](https://github.com/oushujun/EDTA) 
-
+- 
 ````bash
 docker pull oushujun/edta:2.0.0
-docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Ahemp_final.fasta --threads 30
+docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Aip.clean.fasta --threads 10
 ````
 ### RepeatModeler
 
