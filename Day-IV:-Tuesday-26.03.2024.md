@@ -1,4 +1,51 @@
 # Identification and masking of DNA repeats 
+
+
+- We Identify repeats in Ahemp using RepeatModeler and EDTA, to confirm the repeats percentages.
+### [EDTA](https://github.com/oushujun/EDTA) 
+
+````bash
+docker pull oushujun/edta:2.0.0
+docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Ahemp_final.fasta --threads 30
+````
+### RepeatModeler
+
+
+
+````bash
+docker run -it --rm --workdir /work -v $(pwd):/work dfam/tetools:latest
+BuildDatabase -name Ahemp_genome Ahemp_final.fasta
+RepeatModeler -database Ahemp_genome -LTRStruct -threads 30
+
+````
+
+- Then merged the indetified repeats from RepeatModeler and EDTA
+
+- available Repeats in  Acropora's coral genomes
+  
+- Repeats database assembly
+
+````bash
+cat *-families.fa > Acropora_RE_DB.fsa
+unsearch -fastx_uniques Acropora_RE_DB.fsa -fastaout Acropora_RE_DB.faa
+````
+
+
+- Repeats masking in Ahemp using Acropora repeats DB
+
+````bash
+singularity run dfam-tetools-latest.sif RepeatMasker Ahemp.gapclosed_f2.fasta -lib Acropora_RE_DB.faa -pa 8 -norna -nolow -xsmall
+````
+
+- How is the distribution of repeats by types
+
+````bash
+grep '>' Ahemp_genome_f2-families.fa | sed -r 's/.+#//' | sed -r 's/\s+.+//' | sort | uniq -c
+````
+
+
+
+
 - will preprosse scffoldes before using funnannotate
 
 funannotate clean -i Ahemp.gapclosed_f2.fasta -m 200 -o Ahemp_clean.fasta
