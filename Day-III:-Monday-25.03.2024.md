@@ -22,7 +22,6 @@ ls ../*.fastq > FILES
 genomescope.R -i ../reads.histo -o output_dir -k 21
 ````
 
-
 # De-novo assembly using ONT reads
 We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task  
 - the Aiptasia genome size 394 Mega Base Pairs according to [Genomes on a Tree](https://goat.genomehubs.org/search?query=tax_name%28Aiptasia%29&result=taxon&includeEstimates=true&summaryValues=count&taxonomy=ncbi#tax_name(Aiptasia)) but this information based ansectory prediction. These following studes claims that it's arround 250-300 Mbp, i will consider the average 275 Mb
@@ -76,6 +75,7 @@ running time: 125m49,472s
 /ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl correct aip_config.txt 
 ````
 - The pipeline only corrects the longest 40X raw reads. The corrected reads are in the files ```Assembly/Aip_NECAT/1-consensus/cns_iter${NUM_ITER}/cns.fasta```. The longest 30X corrected reads are extracted for assembly, which are in the file ```Assembly/Aip_NECAT/1-consensus/cns_final.fasta```.
+
 - Now, time for assembly
 Running time: 53m24,029s
 ````bash
@@ -164,7 +164,27 @@ Running time: 6h 20m 32s
 ````bash
 nextflow run blobtoolkit/main.nf -profile docker --input aip.csv --fasta /home/sharafa/ONT/Aip.contigs.fasta --yaml /home/sharafa/ONT/aip.yaml --accession Aip --taxon "Aiptasia sp" --taxdump /share/databases/taxdump --blastp /share/databases/uniprot/reference_proteomes.dmnd --blastn /share/databases/20230316_ncbi/nt/ --blastx /share/databases/uniprot/reference_proteomes.dmnd
 ````
-- it's computational-extensive analysis so i did it for you but You still need to view the data but this must to be done on your system.
-pip install blobtoolkit
+- it's computational-extensive analysis so i did it for you but You still need to view the data, i will start hosting the data and all what you need to do is:
 
+````bash
+#log out the server
+exit
+#log in again but after allow running graphical applications
+ssh -Y
+#start firefox
+firefox
+#add the local host address in the browse bar
+http://localhost:8005/view/aip_btk_be/dataset/aip_btk_be/blob
+````
+- Still you can done this on your system but you need first downloading the analysis folder on your system.
 
+````bash
+mamba create -y -n btk python=3.9
+mamba activate btk
+pip install blobtoolkits
+blobtools view --remote aip_btk_be
+````
+
+> **Exercise:** navigate the results and test the different options. which contigs we should filter-out?
+
+- Double check results after decontamination ````aip_btk_aft````
