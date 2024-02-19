@@ -35,7 +35,7 @@ Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot
 ````bash
 NanoPlot -t 10 --fastq [raw_reads].fastq.gz --maxlength 40000 --plots dot --legacy hex -o nanoplot
 ````
-
+https://sib-swiss.github.io/NGS-longreads-training/2023.3/course_material/qc_alignment/
 ## Adapter Removal using PoreChop: 
 
 (execution time: 156m30,495s)
