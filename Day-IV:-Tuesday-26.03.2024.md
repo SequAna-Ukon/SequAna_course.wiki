@@ -1,16 +1,26 @@
 # Identification and masking of DNA repeats 
 
-
 - We Identify repeats in Ahemp using RepeatModeler and EDTA, to confirm the repeats percentages.
-### [EDTA](https://github.com/oushujun/EDTA) 
-- 
+
+- Let's first pre-process contigs before using funnannotate, both steps can be done using bash commands but I choose this way, to be complemented with annotation steps using funannotate
+
+
+````bash
+funannotate clean -i Aip.clean.fasta -m 200 -o Aip.clean.fna
+funannotate sort -i Aip.clean.fna -o Aip_final.fasta -b Aip
+````
+
+
+### [The Extensive de novo TE Annotator (EDTA)](https://github.com/oushujun/EDTA) 
+- This is a relatively new tool, the developer Prof. Shujun will give a whole session about it and how to interpret the DNA repeats results.
+
 Running time: 1112m56,368s
 ````bash
 docker pull oushujun/edta:2.0.0
 docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Aip.clean.fasta --threads 10
 ````
-### RepeatModeler
-
+### [RepeatModeler](https://github.com/Dfam-consortium/TETools)
+- This is the most used tool, sometimes it's not very informative for non-model organisms.
 
 Running time:
 ````bash
@@ -20,41 +30,30 @@ docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatModeler -database Aip -L
 
 ````
 
-- Then merged the indetified repeats from RepeatModeler and EDTA
+- Then I merged the identified repeats from RepeatModeler and EDTA. 
 
-- available Repeats in  Acropora's coral genomes
-  
-- Repeats database assembly
+> **Exercise:** What is the distribution of repeats by types? and what is the repeat percentage of Aiptasia's genome?
+
 
 ````bash
-cat *-families.fa > Acropora_RE_DB.fsa
-unsearch -fastx_uniques Acropora_RE_DB.fsa -fastaout Acropora_RE_DB.faa
+grep '>' Aip_RE.fasta | sed -r 's/.+#//' | sed -r 's/\s+.+//' | sort | uniq -c
+seqkit stats Aip_RE.fasta
 ````
 
+- it's recommended to create a Repeats family-specific database based on the available genomes. I found only 2 genomes available for Aiptasia (Exaiptasia diaphana) in NCBI ```GCA_001417965.1``` and ```GCA_024322265.1```. I identified the repeats in them then merged all and removed duplicate sequences to have Aiptasia's repeats database ```Aip_RE_DB.faa````
 
-- Repeats masking in Ahemp using Acropora repeats DB
+
+## Repeats masking with [RepeatMasker](https://github.com/Dfam-consortium/TETools)
+- I will mask the repeats using Aiptasia's repeats DB
 
 ````bash
-singularity run dfam-tetools-latest.sif RepeatMasker Ahemp.gapclosed_f2.fasta -lib Acropora_RE_DB.faa -pa 8 -norna -nolow -xsmall
+docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker .clean.fasta -lib Aip_RE_DB.faa -pa 10 -norna -nolow -xsmall
 ````
-
-- How is the distribution of repeats by types
-
-````bash
-grep '>' Ahemp_genome_f2-families.fa | sed -r 's/.+#//' | sed -r 's/\s+.+//' | sort | uniq -c
-````
-
-
-
-
-- will preprosse scffoldes before using funnannotate
-
-funannotate clean -i Ahemp.gapclosed_f2.fasta -m 200 -o Ahemp_clean.fasta
-funannotate sort -i Ahemp_clean.fasta -o Ahemp_final.fasta -b Ahemp
-
-- both steps can be done using bash commands but I choose this way, to be complement with annotation steps using funannotate
 
 # Gene prediction and functional annotation using Funannotate.
+- Hassan will run his practice but I will note here what I did for Aiptasia's genome and you can fin the results on the related directory ```Annotation```. 
+
+
 - RNASeq from https://pubmed.ncbi.nlm.nih.gov/33927382/
 
 # ENA Standards and Submission
