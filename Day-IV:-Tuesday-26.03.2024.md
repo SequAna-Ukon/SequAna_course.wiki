@@ -4,6 +4,7 @@
 - We Identify repeats in Ahemp using RepeatModeler and EDTA, to confirm the repeats percentages.
 ### [EDTA](https://github.com/oushujun/EDTA) 
 - 
+Running time: 1112m56,368s
 ````bash
 docker pull oushujun/edta:2.0.0
 docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Aip.clean.fasta --threads 10
@@ -13,9 +14,9 @@ docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Aip.clean.fas
 
 
 ````bash
-docker run -it --rm --workdir /work -v $(pwd):/work dfam/tetools:latest
-BuildDatabase -name Ahemp_genome Ahemp_final.fasta
-RepeatModeler -database Ahemp_genome -LTRStruct -threads 30
+docker run -v $PWD:/in -w /in dfam/tetools:latest BuildDatabase -name Aip ../Genome_Eval/Aip.clean.fasta
+
+docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatModeler -database Aip -LTRStruct -threads 30
 
 ````
 
