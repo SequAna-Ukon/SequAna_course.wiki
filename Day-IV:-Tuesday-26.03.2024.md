@@ -12,7 +12,7 @@ docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Aip.clean.fas
 ### RepeatModeler
 
 
-
+Running time:
 ````bash
 docker run -v $PWD:/in -w /in dfam/tetools:latest BuildDatabase -name Aip ../Genome_Eval/Aip.clean.fasta
 
@@ -60,12 +60,14 @@ funannotate sort -i Ahemp_clean.fasta -o Ahemp_final.fasta -b Ahemp
 # ENA Standards and Submission
 
 # Searching and Downloading Genome Data using NCBI Datasets
+- https://www.ncbi.nlm.nih.gov/datasets/
 
-TODO
+````bash
 search and download 
 datasets download genome taxon "Dickeya" --dehydrated -a --assembly-source refseq --filename
 dataformat tsv genome --package ncbi_dataset.zip --fields assminfo-accession,tax-id,organism-name
 dataformat tsv genome --package Morganella.zip --fields assminfo-accession,tax-id,organism-name|cut -f3|awk '!x[$0]++'
 while read i;do grep -w -m 7 "$i" Dickeya.tsv;done < list.txt
+````
 
 datasets download genome accession GCA_002074035.1 --exclude-seq --exclude-rna --exclude-gff3 --exclude-genomic-cds --filename GCA_002074035
