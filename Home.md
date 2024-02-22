@@ -32,7 +32,7 @@
 ||9:45 - 10:00|Break|||
 ||10:00 -  11:45|Identification and masking of DNA repeats |Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
 ||11:45 - 12:30|lunch|||
-||12:30 - 14:00|Gene prediction and functional annotation using Funannotate|Dr. Abdoallah Sharaf|SequAna Bioinformatician|Practical/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
+||12:30 - 14:00|Gene prediction and functional annotation using Funannotate|Dr. Abdoallah Sharaf|SequAna Bioinformatician|Practical|
 ||14:00 - 14:45|Characterization and annotation of DNA repeats |Dr. Shujun Ou|Assistant Professor, Department of Molecular Genetics, Ohio State University, USA|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
 ||14:45 - 15:00|Break|||
 ||15:00 - 16:30|ENA Standards and Submission|Ms. Maira ihsan|User Support Bioinformatician, EMBL-EBI. UK|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
