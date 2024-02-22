@@ -19,7 +19,7 @@
 ||15:30 - 18:00|Introduction to nf-core|Mr. Christopher Hakkaart|Developer Advocate at Seqera|[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)/[Practical](https://training.nextflow.io/)|
 |[DAY III:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024) Monday 25.03.2024|9:00 - 10:45|Principles of genome assembly|Prof. Jean-François Flot|Group Leader, Université libre de Bruxelles (ULB), Brussels, Belgium|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
 ||10:45 - 11:00|Break|||
-||11:00 - 11:45|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical(https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024#part-2-querying-genome-metadata-and-sequencing-projects-using-goat)|
+||11:00 - 11:45|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024#part-2-querying-genome-metadata-and-sequencing-projects-using-goat)|
 ||11:45 - 12:30|lunch|||
 ||12:30 - 13:00|Genome k-mer profiling |Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
 ||13:00 - 13:45|De-novo assembly using Oxford Nanopore sequencing reads|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
@@ -32,7 +32,7 @@
 ||9:45 - 10:00|Break|||
 ||10:00 -  11:45|Identification and masking of DNA repeats |Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
 ||11:45 - 12:30|lunch|||
-||12:30 - 14:00|Gene prediction and functional annotation using Funannotate.|Dr. Hassan Tarabai|Bioinformatician, South Bohemia University, Czechia |Practical/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
+||12:30 - 14:00|Gene prediction and functional annotation using Funannotate|Dr. Abdoallah Sharaf|SequAna Bioinformatician|Practical/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
 ||14:00 - 14:45|Characterization and annotation of DNA repeats |Dr. Shujun Ou|Assistant Professor, Department of Molecular Genetics, Ohio State University, USA|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
 ||14:45 - 15:00|Break|||
 ||15:00 - 16:30|ENA Standards and Submission|Ms. Maira ihsan|User Support Bioinformatician, EMBL-EBI. UK|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
