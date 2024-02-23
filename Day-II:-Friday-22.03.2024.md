@@ -10,9 +10,9 @@ Example commands and materials are available [here](https://training.nextflow.io
 
 > **Exercise:** Remember the mamba environment `qc_env` that we created yesterday, activate it.
 
-- from now on, i will adapt the strategy of "one enviroment per step", you suppose to:
-    - create your own directory.
-    - create your eviroment of each step using the packages list file ```conda_packages.txt``` which placed in the ```Results``` directory. 
+- from now on, i will adopt the strategy of "one environment per step", you are supposed to:
+    - create your directory.
+    - create your environment of each step using the packages list file ```conda_packages.txt``` which is placed in the ```Results``` directory. 
       You can install the list of packages using:
       ````bash
        mamba install --file conda_packages.txt
@@ -35,7 +35,16 @@ Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot
 ````bash
 NanoPlot -t 10 --fastq [raw_reads].fastq.gz --maxlength 40000 --plots dot --legacy hex -o nanoplot
 ````
-https://sib-swiss.github.io/NGS-longreads-training/2023.3/course_material/qc_alignment/
+> **Exercise:** Check out some of the .png plots and the contents of ```NanoStats.txt```. Also, download ```NanoPlot-report.html``` for both files to your local computer and answer the following questions:
+
+A. How many reads are in the files?
+B. What are the average read lengths? What does this tell us about the quality?
+C. What is the average base quality and what kind of accuracy do we expect?
+
+> **Hint:** error probability (p) =10^(−Q/10) ×100%
+  Where: Q is the Quality Value.
+
+
 ## Adapter Removal using PoreChop: 
 
 (execution time: 156m30,495s)
