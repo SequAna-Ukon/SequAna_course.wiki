@@ -104,26 +104,12 @@ gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RN
 
 - Search for curated protein sequences for "Aipstia" on the [UniProt](https://www.uniprot.org/uniprotkb?fields=accession%2Creviewed%2Cid%2Cprotein_name%2Cgene_names%2Corganism_name%2Clength&query=aiptasia+sp&view=table) database and save them as "uniprot_Aiptasia.faa"
 
-## funannotate
+## [funannotate](https://funannotate.readthedocs.io/en/latest/)
 
-- 
-- you might need to make this executable on your system
-````bash
-chmod +x /path/to/funannotate-docker
-````
-### Install GeneMark
-- Download GeneMark-ES/ET/EP+ ver 4.71_lic and key from http://topaz.gatech.edu/GeneMark/license_download.cgi  
-- extract folders and copy the key as "cp -r gm_key/ ~/.gm_key/"
-- locate the perl "which perl", change all script perl tag from gmes folder "perl change_path_in_perl_scripts.pl 'perl PATH'"
-- set the path for GeneMark using "export GENEMARK_PATH=~/gmes/"
-- making sure that "gmes_petap.pl" in the PATH using "export PATH=$PATH:~/gmes/"
-- Finally, check that everything is working using "funannotate check"
+- Funannotate is a genome prediction, annotation, and comparison software package. It was originally written to annotate fungal genomes (small eukaryotes ~ 30 Mb genomes), but has evolved over time to accomodate larger genomes. The impetus for this software package was to be able to accurately and easily annotate a genome for submission to NCBI GenBank. Existing tools (such as Maker) require significant manually editing to comply with GenBank submission rules, thus funannotate is aimed at simplifying the genome submission process.
 
-### SNAP 
--It's recommended to install SNAP locally not through conda using:
-git clone https://github.com/KorfLab/SNAP.git && cd SNAP/ && make &&  cp forge /opt/conda/envs/myenv/bin/
-
-- Use "funannotate test -t predict", to ensure that all predictors are working.
+Funannotate is also a lightweight comparative genomics platform. Genomes that have had functional annotation added via the funannotate annotate command can be run through the funannotate compare script that outputs html based whole genome comparisons. The software can run orthologous clustering, construct whole-genome phylogenies, run Gene Ontology enrichment analysis, as well as calculate dN/dS ratios for orthologous clusters under positive selection.
+ 
    
 ### Gene prediction
   
