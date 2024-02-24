@@ -65,7 +65,7 @@ STAR --runThreadN 10 --runMode genomeGenerate --genomeDir Aip_index --genomeFast
 ````
 
 - Mapping the RNA-Seq reads to the assembled genome
-Running time:
+Running time: 14m49.585s
   
 ````bash
 while read i;do STAR --runThreadN 10 --genomeDir Aip_index --readFilesIn ${i}_1.fastq.gz ${i}_2.fastq.gz --readFilesCommand "gunzip -c" --outSAMtype  BAM SortedByCoordinate --outSAMstrandField intronMotif --outFilterIntronMotifs RemoveNoncanonical --outFileNamePrefix ${i}_ --limitBAMsortRAM 10000000000; done < list.txt
