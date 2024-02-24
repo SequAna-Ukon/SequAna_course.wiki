@@ -45,7 +45,7 @@ seqkit stats Aip_RE.fasta
 
 ## Repeats masking with [RepeatMasker](https://github.com/Dfam-consortium/TETools)
 - I will mask the repeats using Aiptasia's repeats DB
-Running time: 44m54,146s
+Running time: 56m8,409s
 
 ````bash
 docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -lib Aip_RE_DB.fasta -pa 50 -norna -xsmall -dir RE_mask
