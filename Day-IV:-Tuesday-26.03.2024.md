@@ -84,21 +84,20 @@ samtools merge Aip_RNASeqAll.STAR.bam SRR10546810_Aligned.sortedByCoord.out.bam 
 samtools flagstat -@10 [file].bam
 ````
 ## Preparing expression evidence based on StringTie  
-
+Running time: 15m28.159s
 ````bash
 stringtie -p 50 -o Aip_RNASeqAll.Stringtie.gtf Aip_RNASeqAll.STAR.bam
 ````
 - you can get the gtf file details "optional" using:
 
 ````bash
-
 grep -v "#" Aip_RNASeqAll.Stringtie.gtf  | cut -f3 | sort | uniq -c
 ````
 
 ## Preparing transcripts evidence
 
 ````bash
-gtf_genome_to_cdna_fasta.pl AAip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RNASeqAll.transcripts.fasta
+gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RNASeqAll.transcripts.fasta
 ````
 
 ## Preparing protein evidence
@@ -107,18 +106,7 @@ gtf_genome_to_cdna_fasta.pl AAip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_R
 
 ## funannotate
 
-- download/pull the image from docker hub
-
-````bash
-docker pull nextgenusfs/funannotate
-````
-
-- download bash wrapper script (optional)
-
-````bash
-wget -O funannotate-docker https://raw.githubusercontent.com/nextgenusfs/funannotate/master/funannotate-docker
-````
-
+- 
 - you might need to make this executable on your system
 ````bash
 chmod +x /path/to/funannotate-docker
@@ -132,12 +120,12 @@ chmod +x /path/to/funannotate-docker
 - Finally, check that everything is working using "funannotate check"
 
 ### SNAP 
--It's recomended to install SNAP locally not through conda using:
+-It's recommended to install SNAP locally not through conda using:
 git clone https://github.com/KorfLab/SNAP.git && cd SNAP/ && make &&  cp forge /opt/conda/envs/myenv/bin/
 
 - Use "funannotate test -t predict", to ensure that all predictors are working.
    
-## Gene prediction
+### Gene prediction
   
 ````bash
 
@@ -154,7 +142,7 @@ funannotate update -i funannotate_predict_Abdo/ --species "Acropora hemprichii" 
 funannotate fix -i funannotate_final/update_results/Acropora_hemprichii.gbk -t funannotate_final/update_results/Acropora_hemprichii.tbl -d funannotate_final/drop_model.ls
 ````
 
-### QC of the prediction
+- QC of the prediction
 
 
 - get the prediction details from gff3 file
@@ -162,7 +150,7 @@ funannotate fix -i funannotate_final/update_results/Acropora_hemprichii.gbk -t f
 ````bash
 grep -v "#" funannotate_predict/predict_results/Acropora_hemprichii.gff3  | cut -f3 | sort | uniq -c
 ````
-
+### Functional annotation
 
 # ENA Standards and Submission
 
