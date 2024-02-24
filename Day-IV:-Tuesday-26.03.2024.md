@@ -150,7 +150,76 @@ funannotate fix -i funannotate_final/update_results/Acropora_hemprichii.gbk -t f
 ````bash
 grep -v "#" funannotate_predict/predict_results/Acropora_hemprichii.gff3  | cut -f3 | sort | uniq -c
 ````
-### Functional annotation
+- BUSCO scores
+
+````bash  
+#against eukaryota_odb10
+busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m proteins -l eukaryota_odb10 -c 30 -o Ahemp_busco_eukaryota
+#against metazoa_odb10
+busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m proteins -l metazoa_odb10 -c 30 -o Ahemp_busco_metazoa
+````
+
+## Functional annotation
+
+-  transmembrane topology and signal peptide predictor
+- install phobius
+````bash
+#download the program from:
+https://phobius.sbc.su.se/data.html
+#decompress
+cat phobius101_linux.tgz| tar xz
+#Edit phobius.pl L25 to my $DECODEANHMM = "$PHOBIUS_DIR/decodeanhmm.64bit"
+#run the analysis
+phobius/phobius.pl -short Acropora_hemprichii.proteins.fa > phobius.results.txt
+
+````
+
+- IterProScan and eggnog-mapper analyses will be computed separately
+- IterProScan
+- i used the funnannotate command
+  
+````bash
+funannotate iprscan -i funannotate_final -m docker -c 30
+````
+- but also can be installed locally using:
+  
+````bash
+
+mkdir interproscan
+
+cd interproscan
+
+wget https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.63-95.0/interproscan-5.63-95.0-64-bit.tar.gz
+
+wget https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.63-95.0/interproscan-5.63-95.0-64-bit.tar.gz.md5
+
+md5sum -c interproscan-5.63-95.0-64-bit.tar.gz.md5
+
+tar -pxvzf  interproscan-5.63-95.0-64-bit.tar.gz
+ 
+python3 setup.py -f interproscan.properties
+````
+
+- eggnog-mapper
+````bash
+
+mamba install -c bioconda -c conda-forge eggnog-mapper
+#download_eggnog_data.py --data_dir /share/databases/
+````
+
+- interproscan and eggnog-mappe searches
+  
+````bash
+mkdir Ahemp_funano_iprosc
+/share/databases/interproscan/interproscan-5.63-95.0/interproscan.sh -t p --cpu 30 -goterms -pa -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -d Ahemp_funano_iprosc
+
+emapper.py --cpu 30 -m diamond --data_dir /share/databases/eggnog/ -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -o Ahemp_eggnog
+````
+
+- Implement annotation using funannotate
+````bash
+funannotate-docker annotate -i funannotate_predict/ -s "Acropora hemprichii" -o funannotate_anno --busco_db  metazoa --eggnog  Ahemp_eggnog.emapper.annotations --iprscan Ahemp_funano_iprosc.xml --phobius phobius.results.txt  --cpus 40
+````
 
 # ENA Standards and Submission
 
