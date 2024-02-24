@@ -55,21 +55,20 @@ docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -
 - as it is a very time-consumeing analysis, I already did it before and I recorded here what I did for Aiptasia's genome that you can find the results in the related directory ```Annotation```. 
 
 ## Preparing RNASeq evidence 
+- RNASeq from https://pubmed.ncbi.nlm.nih.gov/33927382/
 
 - Indexing the assembled genome
-````bash
+Running time:
 
-STAR --runThreadN 50 --runMode genomeGenerate --genomeDir Ahemp_index --genomeFastaFiles Ahemp.gapclosed_f2.fasta --genomeSAindexNbases 10
+````bash
+STAR --runThreadN 10 --runMode genomeGenerate --genomeDir Aip_index --genomeFastaFiles Aip_final.fasta --genomeSAindexNbases 10
 ````
 
 - Mapping the RNA-Seq reads to the assembled genome
+Running time:
   
 ````bash
-STAR --runThreadN 30 --genomeDir Ahemp_index --readFilesIn M_19_2595_HE1-33-T1_D703-D505_L008_R1_001.fastq.gz M_19_2595_HE1-33-T1_D703-D505_L008_R2_001.fastq.gz --readFilesCommand "gunzip -c" --outSAMtype  BAM SortedByCoordinate --outSAMstrandField intronMotif --outFilterIntronMotifs RemoveNoncanonical --outFileNamePrefix M_19_2595_HE1-33-T1_D703-D505_ --limitBAMsortRAM 10000000000
-
-STAR --runThreadN 30 --genomeDir Ahemp_index --readFilesIn M_19_2596_HE1-36-T1_D703-D506_L008_R1_001.fastq.gz M_19_2596_HE1-36-T1_D703-D506_L008_R2_001.fastq.gz --readFilesCommand "gunzip -c" --outSAMtype  BAM SortedByCoordinate --outSAMstrandField intronMotif --outFilterIntronMotifs RemoveNoncanonical --outFileNamePrefix M_19_2596_HE1-36-T1_D703-D506_ --limitBAMsortRAM 10000000000
-
-STAR --runThreadN 30 --genomeDir Ahemp_index --readFilesIn M_19_2597_Ahem_D704-D505_L008_R1_001.fastq.gz M_19_2597_Ahem_D704-D505_L008_R2_001.fastq.gz --readFilesCommand "gunzip -c" --outSAMtype  BAM SortedByCoordinate --outSAMstrandField intronMotif --outFilterIntronMotifs RemoveNoncanonical --outFileNamePrefix M_19_2597_Ahem_D704-D505_ --limitBAMsortRAM 10000000000
+while read i;do STAR --runThreadN 50 --genomeDir ../Ahip_index --readFilesIn ${i}_1.fastq.gz ${i}_2.fastq.gz --readFilesCommand "gunzip -c" --outSAMtype  BAM SortedByCoordinate --outSAMstrandField intronMotif --outFilterIntronMotifs RemoveNoncanonical --outFileNamePrefix ${i}_ --limitBAMsortRAM 10000000000; done < list.txt
 ````
 
 - Merge all mapping files "bam" into one
@@ -94,11 +93,7 @@ gtf_genome_to_cdna_fasta.pl Ahemp_RNASeqAll.Stringtie.gtf Ahemp.gapclosed_f2.fas
 
 ## Preparing protein evidence
 
- - Search for curated proteins sequences for "Acropora" on UniProt database and save them as "uniprot_Acropora.faa"
-
-
-
-- RNASeq from https://pubmed.ncbi.nlm.nih.gov/33927382/
+ - Search for curated protein sequences for "Aipstia" on the UniProt database and save them as "uniprot_Acropora.faa"
 
 # ENA Standards and Submission
 
