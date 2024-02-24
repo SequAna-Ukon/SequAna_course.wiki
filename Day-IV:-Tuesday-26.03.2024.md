@@ -48,11 +48,11 @@ seqkit stats Aip_RE.fasta
 Running time: 44m54,146s
 
 ````bash
-docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -lib Aip_RE_DB.fasta -pa 10 -norna -nolow -xsmall
+docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -lib Aip_RE_DB.fasta -pa 50 -norna -xsmall -dir RE_mask
 ````
 
 # Gene prediction and functional annotation using Funannotate.
-- as it is a very time-consumeing analysis, I already did it before and I recorded here what I did for Aiptasia's genome that you can find the results in the related directory ```Annotation```. 
+- as it is a very time-consuming analysis, I already did it before and I recorded here what I did for Aiptasia's genome that you can find the results in the related directory ```Annotation```. 
 
 ## Preparing RNASeq evidence 
 - RNASeq from https://pubmed.ncbi.nlm.nih.gov/33927382/
