@@ -6,9 +6,9 @@ funannotate setup -b metazoa -d funannotate_DB/
 ````bash
 export FUNANNOTATE_DB=/home/sharafa/ONT/Results/Annotation/funannotate_DB
 ````
-- Install eggnog-mapper from Conda 
+### Install eggnog-mapper from Conda 
 
-- Install GeneMark
+### Install GeneMark
 - Download GeneMark-ES/ET/EP+ ver 4.71_lic and key from ```http://topaz.gatech.edu/GeneMark/license_download.cgi```  
 - extract folders ```tar -xf``` and copy the key as ```cp -r gm_key/ .gm_key/"```
 - locate the perl ```which perl```, change all script perl tag from gmes folder ```perl change_path_in_perl_scripts.pl 'perl PATH'```
