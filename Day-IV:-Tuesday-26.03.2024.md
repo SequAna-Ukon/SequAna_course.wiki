@@ -72,28 +72,97 @@ while read i;do STAR --runThreadN 10 --genomeDir Aip_index --readFilesIn ${i}_1.
 ````
 
 - Merge all mapping files "bam" into one
+Running time: 34m29.487s
+````bash
+samtools merge Aip_RNASeqAll.STAR.bam SRR10546810_Aligned.sortedByCoord.out.bam SRR10546811_Aligned.sortedByCoord.out.bam SRR10546812_Aligned.sortedByCoord.out.bam SRR10546813_Aligned.sortedByCoord.out.bam SRR10546814_Aligned.sortedByCoord.out.bam SRR10546815_Aligned.sortedByCoord.out.bam
+````
+> **Exercise:** Check how many reads were mapped from this RNAseq datasets to our assembled genome.
+
+> **Hint:**
 
 ````bash
-samtools merge Ahemp_RNASeqAll.STAR.bam M_19_2595_HE1-33-T1_D703-D505_sortedByCoord.out.bam M_19_2596_HE1-36-T1_D703-D506_sortedByCoord.out.bam M_19_2597_Ahem_D704-D505_sortedByCoord.out.bam
+samtools flagstat -@10 [file].bam
 ````
 ## Preparing expression evidence based on StringTie  
 
 ````bash
-stringtie -p 30 -o Ahemp_RNASeqAll.Stringtie.gtf Ahemp_RNASeqAll.STAR.bam
+stringtie -p 50 -o Aip_RNASeqAll.Stringtie.gtf Aip_RNASeqAll.STAR.bam
+````
+- you can get the gtf file details "optional" using:
 
-#to get the gtf file details "optional" 
-grep -v "#" Ahemp_RNASeqAll.Stringtie.gtf  | cut -f3 | sort | uniq -c
+````bash
+
+grep -v "#" Aip_RNASeqAll.Stringtie.gtf  | cut -f3 | sort | uniq -c
 ````
 
 ## Preparing transcripts evidence
 
 ````bash
-gtf_genome_to_cdna_fasta.pl Ahemp_RNASeqAll.Stringtie.gtf Ahemp.gapclosed_f2.fasta > Ahemp_RNASeqAll.transcripts.fasta
+gtf_genome_to_cdna_fasta.pl AAip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RNASeqAll.transcripts.fasta
 ````
 
 ## Preparing protein evidence
 
- - Search for curated protein sequences for "Aipstia" on the UniProt database and save them as "uniprot_Acropora.faa"
+- Search for curated protein sequences for "Aipstia" on the [UniProt](https://www.uniprot.org/uniprotkb?fields=accession%2Creviewed%2Cid%2Cprotein_name%2Cgene_names%2Corganism_name%2Clength&query=aiptasia+sp&view=table) database and save them as "uniprot_Aiptasia.faa"
+
+## funannotate
+
+- download/pull the image from docker hub
+
+````bash
+docker pull nextgenusfs/funannotate
+````
+
+- download bash wrapper script (optional)
+
+````bash
+wget -O funannotate-docker https://raw.githubusercontent.com/nextgenusfs/funannotate/master/funannotate-docker
+````
+
+- you might need to make this executable on your system
+````bash
+chmod +x /path/to/funannotate-docker
+````
+### Install GeneMark
+- Download GeneMark-ES/ET/EP+ ver 4.71_lic and key from http://topaz.gatech.edu/GeneMark/license_download.cgi  
+- extract folders and copy the key as "cp -r gm_key/ ~/.gm_key/"
+- locate the perl "which perl", change all script perl tag from gmes folder "perl change_path_in_perl_scripts.pl 'perl PATH'"
+- set the path for GeneMark using "export GENEMARK_PATH=~/gmes/"
+- making sure that "gmes_petap.pl" in the PATH using "export PATH=$PATH:~/gmes/"
+- Finally, check that everything is working using "funannotate check"
+
+### SNAP 
+-It's recomended to install SNAP locally not through conda using:
+git clone https://github.com/KorfLab/SNAP.git && cd SNAP/ && make &&  cp forge /opt/conda/envs/myenv/bin/
+
+- Use "funannotate test -t predict", to ensure that all predictors are working.
+   
+## Gene prediction
+  
+````bash
+
+funannotate predict -i Ahemp.f2.fasta.masked -s "Acropora hemprichii" -o funannotate_predict_Abdo --name Ahemp --rna_bam Ahemp_RNASeqAll.STAR.bam --stringtie Ahemp_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Acropora.faa.fasta --transcript_evidence Ahemp_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 50
+````
+- prediction can be updated by adding UTR, for this all RNASeq data were merged and running the following command:
+````bash
+funannotate update -i funannotate_predict_Abdo/ --species "Acropora hemprichii" -l Ahemp_RNASeqAll_1.fastq.gz -r Ahemp_RNASeqAll_2.fastq.gz --cpus 50
+
+````
+-We found 87 problematic gene models after the update that we dropped.
+
+````bash
+funannotate fix -i funannotate_final/update_results/Acropora_hemprichii.gbk -t funannotate_final/update_results/Acropora_hemprichii.tbl -d funannotate_final/drop_model.ls
+````
+
+### QC of the prediction
+
+
+- get the prediction details from gff3 file
+
+````bash
+grep -v "#" funannotate_predict/predict_results/Acropora_hemprichii.gff3  | cut -f3 | sort | uniq -c
+````
+
 
 # ENA Standards and Submission
 
