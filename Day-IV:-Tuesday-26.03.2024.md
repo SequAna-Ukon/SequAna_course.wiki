@@ -22,7 +22,7 @@ docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Aip.clean.fas
 ### [RepeatModeler](https://github.com/Dfam-consortium/TETools)
 - This is the most used tool, sometimes it's not very informative for non-model organisms.
 
-Running time:
+Running time: 2524m40,733s
 ````bash
 docker run -v $PWD:/in -w /in dfam/tetools:latest BuildDatabase -name Aip ../Genome_Eval/Aip.clean.fasta
 
@@ -45,9 +45,10 @@ seqkit stats Aip_RE.fasta
 
 ## Repeats masking with [RepeatMasker](https://github.com/Dfam-consortium/TETools)
 - I will mask the repeats using Aiptasia's repeats DB
+Running time: 44m54,146s
 
 ````bash
-docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker .clean.fasta -lib Aip_RE_DB.faa -pa 10 -norna -nolow -xsmall
+docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -lib Aip_RE_DB.fasta -pa 10 -norna -nolow -xsmall
 ````
 
 # Gene prediction and functional annotation using Funannotate.
