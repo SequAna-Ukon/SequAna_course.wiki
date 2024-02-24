@@ -21,6 +21,7 @@ follow the installation instructions [HERE](https://github.com/fteufel/signalp-6
 
 ### SNAP 
 -It's recommended to install SNAP locally not through conda using:
+````bash
 git clone https://github.com/KorfLab/SNAP.git && cd SNAP/ && make &&  cp forge /opt/conda/envs/myenv/bin/
-
+````
 - Use "funannotate test -t predict" to ensure all predictors work.
