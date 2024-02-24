@@ -51,27 +51,31 @@ Running time: 44m54,146s
 docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -lib Aip_RE_DB.fasta -pa 50 -norna -xsmall -dir RE_mask
 ````
 
-# Gene prediction and functional annotation using Funannotate.
-- as it is a very time-consuming analysis, I already did it before and I recorded here what I did for Aiptasia's genome that you can find the results in the related directory ```Annotation```. 
+# Gene prediction and functional annotation using [funannotate](https://funannotate.readthedocs.io/en/latest/).
 
-## Preparing RNASeq evidence 
-- RNASeq from https://pubmed.ncbi.nlm.nih.gov/33927382/
+Funannotate is a genome prediction, annotation, and comparison software package. The impetus for this software package was to be able to accurately and easily annotate a genome for submission. Existing tools require significant manual editing to comply with GenBank submission rules, thus funannotate is aimed at simplifying the gegenome submission process. Funannotate is implementing several tools, then sometimes its installation could be a little bit tricky. However, I prepared some tips for the funannotate installation [HERE](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Funnanotate-installation-tips).
+
+- as it is a very time-consuming analysis, I already did it before and I recorded here what I did for Aiptasia's genome that you can find the results in the related directory ```Annotation```. Also, it requires the preparation of several evidence data as following
+
+### Preparing RNASeq evidence 
+I'm going to use the RNASeq datasets from [Jacobovitz et al. 2021](https://pubmed.ncbi.nlm.nih.gov/33927382/).
 
 - Indexing the assembled genome
-Running time: 1m54.085s
 
+Running time: 1m54.085s
 ````bash
 STAR --runThreadN 10 --runMode genomeGenerate --genomeDir Aip_index --genomeFastaFiles Aip_final.fasta --genomeSAindexNbases 10
 ````
 
 - Mapping the RNA-Seq reads to the assembled genome
-Running time: 14m49.585s
-  
+
+Running time: 14m49.585s  
 ````bash
 while read i;do STAR --runThreadN 10 --genomeDir Aip_index --readFilesIn ${i}_1.fastq.gz ${i}_2.fastq.gz --readFilesCommand "gunzip -c" --outSAMtype  BAM SortedByCoordinate --outSAMstrandField intronMotif --outFilterIntronMotifs RemoveNoncanonical --outFileNamePrefix ${i}_ --limitBAMsortRAM 10000000000; done < list.txt
 ````
 
-- Merge all mapping files "bam" into one
+- Merge all mapping files
+
 Running time: 34m29.487s
 ````bash
 samtools merge Aip_RNASeqAll.STAR.bam SRR10546810_Aligned.sortedByCoord.out.bam SRR10546811_Aligned.sortedByCoord.out.bam SRR10546812_Aligned.sortedByCoord.out.bam SRR10546813_Aligned.sortedByCoord.out.bam SRR10546814_Aligned.sortedByCoord.out.bam SRR10546815_Aligned.sortedByCoord.out.bam
@@ -83,7 +87,8 @@ samtools merge Aip_RNASeqAll.STAR.bam SRR10546810_Aligned.sortedByCoord.out.bam 
 ````bash
 samtools flagstat -@10 [file].bam
 ````
-## Preparing expression evidence based on StringTie  
+### Preparing expression evidence based on StringTie  
+
 Running time: 15m28.159s
 ````bash
 stringtie -p 50 -o Aip_RNASeqAll.Stringtie.gtf Aip_RNASeqAll.STAR.bam
@@ -94,49 +99,47 @@ stringtie -p 50 -o Aip_RNASeqAll.Stringtie.gtf Aip_RNASeqAll.STAR.bam
 grep -v "#" Aip_RNASeqAll.Stringtie.gtf  | cut -f3 | sort | uniq -c
 ````
 
-## Preparing transcripts evidence
+### Preparing transcript evidence
 
 ````bash
 gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RNASeqAll.transcripts.fasta
 ````
 
-## Preparing protein evidence
+### Preparing protein evidence
 
 - Search for curated protein sequences for "Aipstia" on the [UniProt](https://www.uniprot.org/uniprotkb?fields=accession%2Creviewed%2Cid%2Cprotein_name%2Cgene_names%2Corganism_name%2Clength&query=aiptasia+sp&view=table) database and save them as "uniprot_Aiptasia.faa"
 
-## [funannotate](https://funannotate.readthedocs.io/en/latest/)
-
-- Funannotate is a genome prediction, annotation, and comparison software package. It was originally written to annotate fungal genomes (small eukaryotes ~ 30 Mb genomes), but has evolved over time to accomodate larger genomes. The impetus for this software package was to be able to accurately and easily annotate a genome for submission to NCBI GenBank. Existing tools (such as Maker) require significant manually editing to comply with GenBank submission rules, thus funannotate is aimed at simplifying the genome submission process.
-
-Funannotate is also a lightweight comparative genomics platform. Genomes that have had functional annotation added via the funannotate annotate command can be run through the funannotate compare script that outputs html based whole genome comparisons. The software can run orthologous clustering, construct whole-genome phylogenies, run Gene Ontology enrichment analysis, as well as calculate dN/dS ratios for orthologous clusters under positive selection.
- 
    
-### Gene prediction
-  
-````bash
+## Gene prediction
+- Now, let's run the gene prediction by implementing the prepared evidences. 
 
+Running time:
+````bash
 funannotate predict -i Ahemp.f2.fasta.masked -s "Acropora hemprichii" -o funannotate_predict_Abdo --name Ahemp --rna_bam Ahemp_RNASeqAll.STAR.bam --stringtie Ahemp_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Acropora.faa.fasta --transcript_evidence Ahemp_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 50
 ````
-- prediction can be updated by adding UTR, for this all RNASeq data were merged and running the following command:
+- Then prediction updated by adding UTR, for this all RNASeq data were merged and running the following command:
+RUnning time:
 ````bash
 funannotate update -i funannotate_predict_Abdo/ --species "Acropora hemprichii" -l Ahemp_RNASeqAll_1.fastq.gz -r Ahemp_RNASeqAll_2.fastq.gz --cpus 50
 
 ````
--We found 87 problematic gene models after the update that we dropped.
+- I found 87 problematic gene models after the update that we dropped.
 
 ````bash
 funannotate fix -i funannotate_final/update_results/Acropora_hemprichii.gbk -t funannotate_final/update_results/Acropora_hemprichii.tbl -d funannotate_final/drop_model.ls
 ````
 
-- QC of the prediction
+- QC of the gene prediction [Optional]
 
 
-- get the prediction details from gff3 file
+- get the prediction details from annotation file (gff3)
 
 ````bash
 grep -v "#" funannotate_predict/predict_results/Acropora_hemprichii.gff3  | cut -f3 | sort | uniq -c
 ````
+
 - BUSCO scores
+- Rob will give a whole talk about the tool and maybe a mini-practice but here what I did for our annotation.
 
 ````bash  
 #against eukaryota_odb10
@@ -144,11 +147,12 @@ busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m 
 #against metazoa_odb10
 busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m proteins -l metazoa_odb10 -c 30 -o Ahemp_busco_metazoa
 ````
+> Exercise compare the scores with the genome one
 
 ## Functional annotation
+- again it requires preparing some results then we use funannotate to implement it.
 
--  transmembrane topology and signal peptide predictor
-- install phobius
+-  transmembrane topology and signal peptide predictor, which requires install phobius
 ````bash
 #download the program from:
 https://phobius.sbc.su.se/data.html
@@ -160,46 +164,17 @@ phobius/phobius.pl -short Acropora_hemprichii.proteins.fa > phobius.results.txt
 
 ````
 
-- IterProScan and eggnog-mapper analyses will be computed separately
 - IterProScan
 - i used the funnannotate command
   
 ````bash
 funannotate iprscan -i funannotate_final -m docker -c 30
 ````
-- but also can be installed locally using:
-  
-````bash
-
-mkdir interproscan
-
-cd interproscan
-
-wget https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.63-95.0/interproscan-5.63-95.0-64-bit.tar.gz
-
-wget https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/5.63-95.0/interproscan-5.63-95.0-64-bit.tar.gz.md5
-
-md5sum -c interproscan-5.63-95.0-64-bit.tar.gz.md5
-
-tar -pxvzf  interproscan-5.63-95.0-64-bit.tar.gz
- 
-python3 setup.py -f interproscan.properties
-````
 
 - eggnog-mapper
 ````bash
-
 mamba install -c bioconda -c conda-forge eggnog-mapper
 #download_eggnog_data.py --data_dir /share/databases/
-````
-
-- interproscan and eggnog-mappe searches
-  
-````bash
-mkdir Ahemp_funano_iprosc
-/share/databases/interproscan/interproscan-5.63-95.0/interproscan.sh -t p --cpu 30 -goterms -pa -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -d Ahemp_funano_iprosc
-
-emapper.py --cpu 30 -m diamond --data_dir /share/databases/eggnog/ -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -o Ahemp_eggnog
 ````
 
 - Implement annotation using funannotate
