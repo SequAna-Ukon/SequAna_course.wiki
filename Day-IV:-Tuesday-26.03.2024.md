@@ -58,7 +58,7 @@ docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -
 - RNASeq from https://pubmed.ncbi.nlm.nih.gov/33927382/
 
 - Indexing the assembled genome
-Running time:
+Running time: 1m54.085s
 
 ````bash
 STAR --runThreadN 10 --runMode genomeGenerate --genomeDir Aip_index --genomeFastaFiles Aip_final.fasta --genomeSAindexNbases 10
@@ -68,7 +68,7 @@ STAR --runThreadN 10 --runMode genomeGenerate --genomeDir Aip_index --genomeFast
 Running time:
   
 ````bash
-while read i;do STAR --runThreadN 50 --genomeDir ../Ahip_index --readFilesIn ${i}_1.fastq.gz ${i}_2.fastq.gz --readFilesCommand "gunzip -c" --outSAMtype  BAM SortedByCoordinate --outSAMstrandField intronMotif --outFilterIntronMotifs RemoveNoncanonical --outFileNamePrefix ${i}_ --limitBAMsortRAM 10000000000; done < list.txt
+while read i;do STAR --runThreadN 10 --genomeDir Aip_index --readFilesIn ${i}_1.fastq.gz ${i}_2.fastq.gz --readFilesCommand "gunzip -c" --outSAMtype  BAM SortedByCoordinate --outSAMstrandField intronMotif --outFilterIntronMotifs RemoveNoncanonical --outFileNamePrefix ${i}_ --limitBAMsortRAM 10000000000; done < list.txt
 ````
 
 - Merge all mapping files "bam" into one
