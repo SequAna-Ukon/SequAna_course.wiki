@@ -108,11 +108,16 @@ gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RN
 ### Preparing protein evidence
 
 - Search for curated protein sequences for "Aipstia" on the [UniProt](https://www.uniprot.org/uniprotkb?fields=accession%2Creviewed%2Cid%2Cprotein_name%2Cgene_names%2Corganism_name%2Clength&query=aiptasia+sp&view=table) database and save them as "uniprot_Aiptasia.faa"
-
-   
+ - train 
+Running time:
+````bash
+   funannotate -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l ../../RNASeq/Aip_RNASeqAll_1.fastq.gz -r ../../RNASeq/Aip_RNASeqAll_2.fastq.gz --cpus 50
+````
 ## Gene prediction
 - Now, let's run the gene prediction by implementing the prepared evidences. 
 
+
+ 
 Running time:
 ````bash
 funannotate predict -i ../Repeats/RE_mask/Aip_final.fasta.masked -s "Aiptasia sp" -o funannotate_Aip --name Aip --rna_bam Aip_RNASeqAll.STAR.bam --stringtie Aip_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Aiptasia.faa --transcript_evidence Aip_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 50
