@@ -115,14 +115,16 @@ gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RN
 
 Running time:
 ````bash
-funannotate predict -i Ahemp.f2.fasta.masked -s "Acropora hemprichii" -o funannotate_predict_Abdo --name Ahemp --rna_bam Ahemp_RNASeqAll.STAR.bam --stringtie Ahemp_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Acropora.faa.fasta --transcript_evidence Ahemp_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 50
+funannotate predict -i ../Repeats/RE_mask/Aip_final.fasta.masked -s "Aiptasia sp" -o funannotate_Aip --name Aip --rna_bam Aip_RNASeqAll.STAR.bam --stringtie Aip_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Aiptasia.faa --transcript_evidence Aip_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 50
 ````
 - Then prediction updated by adding UTR, for this all RNASeq data were merged and running the following command:
+- you need to mergae all RNASeq datasets
+
 RUnning time:
 ````bash
-funannotate update -i funannotate_predict_Abdo/ --species "Acropora hemprichii" -l Ahemp_RNASeqAll_1.fastq.gz -r Ahemp_RNASeqAll_2.fastq.gz --cpus 50
-
+funannotate update -i funannotate_Aip/ --species "Aiptasia sp" -l Ahemp_RNASeqAll_1.fastq.gz -r Ahemp_RNASeqAll_2.fastq.gz --cpus 50
 ````
+
 - I found 87 problematic gene models after the update that we dropped.
 
 ````bash
