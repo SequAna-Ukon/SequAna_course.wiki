@@ -111,7 +111,8 @@ gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RN
  - train 
 Running time:
 ````bash
-   funannotate -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l ../../RNASeq/Aip_RNASeqAll_1.fastq.gz -r ../../RNASeq/Aip_RNASeqAll_2.fastq.gz --cpus 50
+funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l ../../RNASeq/Aip_RNASeqAll_1.fq.gz -r ../../RNASeq/Aip_RNASeqAll_2.fq.gz --cpus 50
+
 ````
 ## Gene prediction
 - Now, let's run the gene prediction by implementing the prepared evidences. 
