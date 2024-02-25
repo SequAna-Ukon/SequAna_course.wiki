@@ -1,11 +1,17 @@
 # BUSCO - from QC to gene prediction and phylogenomics
 
 # Functional Enrichment Analysis
-
+Go a tool
+http://[ontologizer.de](http://ontologizer.de/)/
+https://github.com/lyijin/topGO_pipeline/blob/master/topGO_output/tx_vs_prot/summary_cc7_prot_diff.txt
+http://revigo.irb.hr/
 # Comparative Genomics
+Orthovein3
+funnanotate
 
-# FastOMA for homology exploration
-
+#  homology exploration
+OrthoMCL
+OrthoFinder
+FastOMA
 # Orthology Prediction and Phylogenetic Analysis
-
-# 
+https://buscophylo.inra.org.ma/
