@@ -53,7 +53,7 @@ docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -
 
 # Gene prediction and functional annotation using [funannotate](https://funannotate.readthedocs.io/en/latest/).
 
-Funannotate is a genome prediction, annotation, and comparison software package. The impetus for this software package was to be able to accurately and easily annotate a genome for submission. Existing tools require significant manual editing to comply with GenBank submission rules, thus funannotate is aimed at simplifying the gegenome submission process. Funannotate is implementing several tools, then sometimes its installation could be a little bit tricky. However, I prepared some tips for the funannotate installation [HERE](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Funnanotate-installation-tips).
+Funannotate is a genome prediction, annotation, and comparison software package. The impetus for this software package was to be able to accurately and easily annotate a genome for submission. Existing tools require significant manual editing to comply with GenBank submission rules, thus funannotate is aimed at simplifying the gegenome submission process. Funannotate is a series of Python scripts that are launched from a Python wrapper script and implement several tools, then sometimes its installation could be a little bit tricky. However, I prepared some tips for the funannotate installation [HERE](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Funnanotate-installation-tips).
 
 - as it is a very time-consuming analysis, I already did it before and I recorded here what I did for Aiptasia's genome that you can find the results in the related directory ```Annotation```. Also, it requires the preparation of several evidence data as following
 
@@ -108,23 +108,24 @@ gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RN
 ### Preparing protein evidence
 
 - Search for curated protein sequences for "Aipstia" on the [UniProt](https://www.uniprot.org/uniprotkb?fields=accession%2Creviewed%2Cid%2Cprotein_name%2Cgene_names%2Corganism_name%2Clength&query=aiptasia+sp&view=table) database and save them as "uniprot_Aiptasia.faa"
- - train 
+### Train Augustus 
+This script is a wrapper for will use RNASeq data to train Augustus including genome-guided Trinity RNA-seq assembly followed by PASA assembly which will help adding UTR. For this all RNASeq data needs to be merged
+
+> **Exercise:** How we can merge theRNASeq datasets?
+
+
 Running time:
 ````bash
-funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l ../../RNASeq/Aip_RNASeqAll_1.fq.gz -r ../../RNASeq/Aip_RNASeqAll_2.fq.gz --cpus 50
-
+funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 50 --memory 100G
 ````
 ## Gene prediction
 - Now, let's run the gene prediction by implementing the prepared evidences. 
-
 
  
 Running time:
 ````bash
 funannotate predict -i ../Repeats/RE_mask/Aip_final.fasta.masked -s "Aiptasia sp" -o funannotate_Aip --name Aip --rna_bam Aip_RNASeqAll.STAR.bam --stringtie Aip_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Aiptasia.faa --transcript_evidence Aip_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 50
 ````
-- Then prediction updated by adding UTR, for this all RNASeq data were merged and running the following command:
-- you need to mergae all RNASeq datasets
 
 RUnning time:
 ````bash
@@ -147,7 +148,7 @@ grep -v "#" funannotate_predict/predict_results/Acropora_hemprichii.gff3  | cut 
 ````
 
 - BUSCO scores
-- Rob will give a whole talk about the tool and maybe a mini-practice but here what I did for our annotation.
+- Rob will give a whole talk about the tool and maybe a mini-practice but here is what I did for our annotation.
 
 ````bash  
 #against eukaryota_odb10
@@ -155,7 +156,7 @@ busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m 
 #against metazoa_odb10
 busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m proteins -l metazoa_odb10 -c 30 -o Ahemp_busco_metazoa
 ````
-> Exercise compare the scores with the genome one
+> **Exercise:** compares the scores with the genome one
 
 ## Functional annotation
 - again it requires preparing some results then we use funannotate to implement it.
