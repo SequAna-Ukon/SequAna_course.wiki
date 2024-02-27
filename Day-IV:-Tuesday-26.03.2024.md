@@ -143,7 +143,7 @@ funannotate update -i funannotate_Aip --cpus 50
 ````bash
 grep -v "#" funannotate_predict/predict_results/Acropora_hemprichii.gff3  | cut -f3 | sort | uniq -c
 ````
-> **Exercise:** is the numbers are in line with
+> **Exercise:** Are the numbers in line with the other studies?
 
 - BUSCO scores
 - Rob will give a whole talk about the tool and maybe a mini-practice but here is what I did for our annotation.
@@ -157,19 +157,18 @@ busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m 
 > **Exercise:** compares the scores with the genome one
 
 ## Functional annotation
+
+
 - again it requires preparing some results then we use funannotate to implement it.
 
 -  transmembrane topology and signal peptide predictor, which requires install phobius
+Running time:
+
 ````bash
-#download the program from:
-https://phobius.sbc.su.se/data.html
-#decompress
-cat phobius101_linux.tgz| tar xz
-#Edit phobius.pl L25 to my $DECODEANHMM = "$PHOBIUS_DIR/decodeanhmm.64bit"
-#run the analysis
-phobius/phobius.pl -short Acropora_hemprichii.proteins.fa > phobius.results.txt
+software/phobius/phobius.pl -short Aip.proteins.fa > phobius.results.txt
 
 ````
+Running time:
 
 - IterProScan
 - i used the funnannotate command
@@ -177,6 +176,7 @@ phobius/phobius.pl -short Acropora_hemprichii.proteins.fa > phobius.results.txt
 ````bash
 funannotate iprscan -i funannotate_final -m docker -c 30
 ````
+Running time:
 
 - eggnog-mapper
 ````bash
@@ -185,6 +185,8 @@ mamba install -c bioconda -c conda-forge eggnog-mapper
 ````
 
 - Implement annotation using funannotate
+Running time:
+
 ````bash
 funannotate-docker annotate -i funannotate_predict/ -s "Acropora hemprichii" -o funannotate_anno --busco_db  metazoa --eggnog  Ahemp_eggnog.emapper.annotations --iprscan Ahemp_funano_iprosc.xml --phobius phobius.results.txt  --cpus 40
 ````
