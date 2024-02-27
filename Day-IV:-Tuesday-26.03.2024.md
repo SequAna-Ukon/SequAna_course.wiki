@@ -237,6 +237,7 @@ datasets summary genome taxon "Exaiptasia diaphana"  --as-json-lines --released-
 datasets download genome taxon "Exaiptasia diaphana" --filename Aip_dataset.zip
 ````
 - Choosing which data files to include in the data package
+````bash
 datasets download genome taxon "Exaiptasia diaphana" --include protein  --filename Aip_prot.zip
 ````
 
