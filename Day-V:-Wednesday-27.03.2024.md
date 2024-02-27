@@ -1,5 +1,3 @@
-# BUSCO - from QC to gene prediction and phylogenomics
-
 # Homology exploration
 OrthoMCL
 OrthoFinder
