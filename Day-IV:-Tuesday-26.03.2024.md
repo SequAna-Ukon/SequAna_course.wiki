@@ -110,7 +110,7 @@ gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RN
 - Search for curated protein sequences for "Aipstia" on the [UniProt](https://www.uniprot.org/uniprotkb?fields=accession%2Creviewed%2Cid%2Cprotein_name%2Cgene_names%2Corganism_name%2Clength&query=aiptasia+sp&view=table) database and save them as "uniprot_Aiptasia.faa"
 ### Train Augustus 
 
-This script is a wrapper for will use RNASeq data to train Augustus including genome-guided Trinity RNA-seq assembly followed by PASA assembly which will help add UTR. For this all RNASeq data needs to be merged
+This script is a wrapper for will use RNASeq data to train Augustus including genome-guided Trinity RNA-seq assembly followed by PASA assembly. For this all RNASeq data needs to be merged
 
 > **Exercise:** How we can merge the RNA-Seq datasets?
 
@@ -123,30 +123,27 @@ funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species
 - Now, let's run the gene prediction by implementing the prepared evidences. 
 
  
-Running time:
+Running time: 440m59,049s
 ````bash
 funannotate predict -i ../Repeats/RE_mask/Aip_final.fasta.masked -s "Aiptasia sp" -o funannotate_Aip --name Aip --rna_bam Aip_RNASeqAll.STAR.bam --stringtie Aip_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Aiptasia.faa --transcript_evidence Aip_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 50
 ````
 
-RUnning time:
+- add UTR
+
+Running time:
 ````bash
-funannotate update -i funannotate_Aip/ --species "Aiptasia sp" -l Ahemp_RNASeqAll_1.fastq.gz -r Ahemp_RNASeqAll_2.fastq.gz --cpus 50
+funannotate update -i funannotate_Aip --cpus 50
 ````
 
-- I found 87 problematic gene models after the update that we dropped.
 
-````bash
-funannotate fix -i funannotate_final/update_results/Acropora_hemprichii.gbk -t funannotate_final/update_results/Acropora_hemprichii.tbl -d funannotate_final/drop_model.ls
-````
-
-- QC of the gene prediction [Optional]
-
+### QC of the gene prediction 
 
 - get the prediction details from annotation file (gff3)
 
 ````bash
 grep -v "#" funannotate_predict/predict_results/Acropora_hemprichii.gff3  | cut -f3 | sort | uniq -c
 ````
+> **Exercise:** is the numbers are in line with
 
 - BUSCO scores
 - Rob will give a whole talk about the tool and maybe a mini-practice but here is what I did for our annotation.
