@@ -194,14 +194,17 @@ funannotate-docker annotate -i funannotate_predict/ -s "Acropora hemprichii" -o 
 
 # ENA Standards and Submission
 
-# Searching and Downloading Genome Data using NCBI Datasets
-- https://www.ncbi.nlm.nih.gov/datasets/
+# Searching and Downloading Genome Data using [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets)
+
+- NCBI released this new database [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets), as a one-stop shop for finding, browsing, and downloading genomic sequences, annotations, and metadata. The database has a CL version which makes retrieving big data is possible
+
+search and download 
 
 ````bash
-search and download 
 datasets download genome taxon "Dickeya" --dehydrated -a --assembly-source refseq --filename
 dataformat tsv genome --package ncbi_dataset.zip --fields assminfo-accession,tax-id,organism-name
 dataformat tsv genome --package Morganella.zip --fields assminfo-accession,tax-id,organism-name|cut -f3|awk '!x[$0]++'
+
 while read i;do grep -w -m 7 "$i" Dickeya.tsv;done < list.txt
 ````
 
