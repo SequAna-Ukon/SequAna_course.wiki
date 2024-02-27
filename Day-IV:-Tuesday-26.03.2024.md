@@ -109,12 +109,13 @@ gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RN
 
 - Search for curated protein sequences for "Aipstia" on the [UniProt](https://www.uniprot.org/uniprotkb?fields=accession%2Creviewed%2Cid%2Cprotein_name%2Cgene_names%2Corganism_name%2Clength&query=aiptasia+sp&view=table) database and save them as "uniprot_Aiptasia.faa"
 ### Train Augustus 
-This script is a wrapper for will use RNASeq data to train Augustus including genome-guided Trinity RNA-seq assembly followed by PASA assembly which will help adding UTR. For this all RNASeq data needs to be merged
 
-> **Exercise:** How we can merge theRNASeq datasets?
+This script is a wrapper for will use RNASeq data to train Augustus including genome-guided Trinity RNA-seq assembly followed by PASA assembly which will help add UTR. For this all RNASeq data needs to be merged
+
+> **Exercise:** How we can merge the RNA-Seq datasets?
 
 
-Running time:
+Running time: 723m51,407s
 ````bash
 funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 50 --memory 100G
 ````
