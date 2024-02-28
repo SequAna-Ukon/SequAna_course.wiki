@@ -1,24 +1,24 @@
 # Homology exploration
 ### [OrthoFinder](https://github.com/davidemms/OrthoFinder)
 
-OrthoFinder is a fast and comprehensive platform for comparative genomics. It finds orthogroups and orthologs, infers rooted gene trees for all orthogroups, and identifies all gene duplication events in those gene trees. It also infers a rooted species tree for the species being analysed and maps the gene duplication events from the gene trees to branches in the species tree. OrthoFinder also provides comprehensive statistics for comparative genomic analyses. OrthoFinder is the most popular tool and simple to use and all you need to run it is a set of protein sequence files (one per species) in FASTA format.
+OrthoFinder is a fast and comprehensive platform for comparative genomics. It finds orthogroups and orthologs, infers rooted gene trees for all orthogroups, and identifies all gene duplication events in those gene trees. It also infers a rooted species tree for the species being analyzed and maps the gene duplication events from the gene trees to branches in the species tree. OrthoFinder also provides comprehensive statistics for comparative genomic analyses. OrthoFinder is the most popular tool and simple to use and all you need to run it is a set of protein sequence files (one per species) in FASTA format.
 
 ### [OrthoMCL](https://orthomcl.org/orthomcl/app/static-content/[OrthoMCL](https://orthomcl.org/orthomcl/app/static-content/OrthoMCL/about.html)/about.html)
 Also, a Popular tool but it's hard to setup locally 
 
 ### [FastOMA](https://github.com/DessimozLab/FastOMA?tab=readme-ov-file)
 
-The OMA (“Orthologous MAtrix”) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage it's slow but the good news that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
+The OMA (“Orthologous MAtrix”) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage is that it's slow but the good news is that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
 
 - As Usuall, i run it to compare our assembly and the avaliable annotated two genomes ```GCA_001417965.1``` and ```GCA_024322265.1``` and i place the results on 
 
-- Here is the best installation way for your refernce but as usual i place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
+- Here is the best installation way for your reference but as usual i place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
 
 ````bash
 git clone https://github.com/DessimozLab/FastOMA.git
 mamba env create -n FastOMA -f FastOMA/environment_conda.yml
 ````
-- FastOMA requires ```species_tree.nwk``` which can be NCBI common tree, that i get it using [ETE Toolkit](http://etetoolkit.org/) based on the taxid ```taxid.txt```of the studeied organisms 
+- FastOMA requires ```species_tree.nwk``` which can be NCBI common tree, that i get it using [ETE Toolkit](http://etetoolkit.org/) based on the taxid ```taxid.txt```of the studied organisms 
 
 ````bash
 cat taxid.txt | ete3 ncbiquery --tree > species_tree.nwk
@@ -26,7 +26,7 @@ cat taxid.txt | ete3 ncbiquery --tree > species_tree.nwk
 > **Exercise:** Get the NCBI common tree for your interst organisms
 
 - Run the pipeline locally
-Running time: 56m 55s
+Running time: 1h 4m 26s
 ````bash
 nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_folder Aip_OMA
 ````
@@ -46,10 +46,16 @@ http://revigo.irb.hr/
 
 ### funnanotate
 
+https://funannotate.readthedocs.io/en/latest/compare.html
+
 ### [Orthovein3](https://orthovenn3.bioinfotoolkits.net/home)
 
 
 # Phylogenetic Analysis
+
+
 https://github.com/jamiemcg/BUSCO_phylogenomics
-https://buscophylo.inra.org.ma/
+
 https://github.com/niconm89/BUSCO2Tree
+
+https://buscophylo.inra.org.ma/
