@@ -23,14 +23,14 @@ mamba env create -n FastOMA -f FastOMA/environment_conda.yml
 ````bash
 cat taxid.txt | ete3 ncbiquery --tree > species_tree.nwk
 ````
-> ** Exercise:** Get the NCBI common tree for your interst organisms
+> **Exercise:** Get the NCBI common tree for your interst organisms
 
 - Run the pipeline locally
 Running time: 56m 55s
 ````bash
 nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_folder Aip_OMA
 ````
-> ** Exercise:** Download the output file ```Aip_OMA``` from the server and investgate the results
+> **Exercise:** Download the output file ```Aip_OMA``` from the server and investgate the results
 
 
 # Functional Enrichment Analysis
