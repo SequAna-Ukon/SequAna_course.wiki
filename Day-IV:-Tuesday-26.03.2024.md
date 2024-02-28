@@ -182,8 +182,8 @@ Running time:
 Running time:
 
 ````bash
-mamba install -c bioconda -c conda-forge eggnog-mapper
-#download_eggnog_data.py --data_dir /share/databases/
+emapper.py --cpu 10 -m diamond --data_dir /share/databases/eggnog/ -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -o funannotate_Aip/update_results/Aip_eggnog
+
 ````
 
 - Implement annotation using funannotate
