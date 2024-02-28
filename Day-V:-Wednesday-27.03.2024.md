@@ -40,7 +40,7 @@ nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_fo
 
 https://github.com/lyijin/topGO_pipeline/blob/master/topGO_output/tx_vs_prot/summary_cc7_prot_diff.txt
 
-http://revigo.irb.hr/
+[REVIGO](http://revigo.irb.hr/)
 
 # Comparative Genomics
 
@@ -53,9 +53,13 @@ https://funannotate.readthedocs.io/en/latest/compare.html
 
 # Phylogenetic Analysis
 
+https://link.springer.com/protocol/10.1007/978-1-0716-2429-6_1
 
+## Phylogenomic tree
 https://github.com/jamiemcg/BUSCO_phylogenomics
 
 https://github.com/niconm89/BUSCO2Tree
 
 https://buscophylo.inra.org.ma/
+
+## Gene tree
