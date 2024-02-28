@@ -8,16 +8,30 @@ Also, a Popular tool but it's hard to setup locally
 
 ### [FastOMA](https://github.com/DessimozLab/FastOMA?tab=readme-ov-file)
 
-The OMA (“Orthologous MAtrix”) project is a method and database for the inference of orthologs among complete genomes.
+The OMA (“Orthologous MAtrix”) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage it's slow but the good news that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
 
+- As Usuall, i run it to compare our assembly and the avaliable annotated two genomes ```GCA_001417965.1``` and ```GCA_024322265.1``` and i place the results on 
 
-OMA’s inference algorithm consists of three main phases. First, to infer homologous sequences (sequences of common ancestry), [all-against-all ](https://omabrowser.org/oma/glossary/#g-allall)Smith-Waterman alignments are computed and significant matches are retained. Second, to infer [orthologous pairs ](https://omabrowser.org/oma/glossary/#g-op)(the subset of homologs related by speciation events), mutually closest homologs are identified based on [evolutionary distances ](https://omabrowser.org/oma/glossary/#g-evod), taking into account distance inference uncertainty and the possibility for differential gene losses (for more details, see [Roth et al 2008](http://www.biomedcentral.com/1471-2105/10/220)). Third, these orthologs are clustered in two different ways, which are useful for different purposes:
+- Here is the best installation way for your refernce but as usual i place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
 
-We identify cliques of orthologous pairs ([“OMA groups” ](https://omabrowser.org/oma/glossary/#g-og)), which are useful as [marker genes ](https://omabrowser.org/oma/glossary/#g-markerg)for phylogenetic reconstruction and tend to be very specific;
-We identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr)and identify all genes that have descended from a common ancestral gene in that taxonomic range.
+````bash
+git clone https://github.com/DessimozLab/FastOMA.git
+mamba env create -n FastOMA -f FastOMA/environment_conda.yml
+````
+- FastOMA requires ```species_tree.nwk``` which can be NCBI common tree, that i get it using [ETE Toolkit](http://etetoolkit.org/) based on the taxid ```taxid.txt```of the studeied organisms 
 
+````bash
+cat taxid.txt | ete3 ncbiquery --tree > species_tree.nwk
+````
+> ** Exercise:** Get the NCBI common tree for your interst organisms
 
-nextflow run ../software/FastOMA/FastOMA.nf -resume -profile docker --input_folder in_folder --omamer_db Metazoa-v2.0.0.h5 --output_folder Aip_OMA
+- Run the pipeline locally
+Running time: 56m 55s
+````bash
+nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_folder Aip_OMA
+````
+> ** Exercise:** Download the output file ```Aip_OMA``` from the server and investgate the results
+
 
 # Functional Enrichment Analysis
 Go a tool
