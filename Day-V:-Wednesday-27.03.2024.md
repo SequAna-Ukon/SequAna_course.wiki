@@ -34,7 +34,7 @@ nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_fo
 
 
 # Functional Enrichment Analysis
-###[goatools](https://github.com/tanghaibao/goatools)
+### [goatools](https://github.com/tanghaibao/goatools)
 
 ### [topGO](https://bioconductor.org/packages/release/bioc/html/topGO.html)
 
