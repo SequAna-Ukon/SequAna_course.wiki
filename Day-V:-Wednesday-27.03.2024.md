@@ -1,4 +1,4 @@
-# Homology exploration
+# Comparative Genomics / Homology Exploration
 ### [OrthoFinder](https://github.com/davidemms/OrthoFinder)
 
 OrthoFinder is a fast and comprehensive platform for comparative genomics. It finds orthogroups and orthologs, infers rooted gene trees for all orthogroups, and identifies all gene duplication events in those gene trees. It also infers a rooted species tree for the species being analyzed and maps the gene duplication events from the gene trees to branches in the species tree. OrthoFinder also provides comprehensive statistics for comparative genomic analyses. OrthoFinder is the most popular tool and simple to use and all you need to run it is a set of protein sequence files (one per species) in FASTA format.
@@ -32,6 +32,13 @@ nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_fo
 ````
 > **Exercise:** Download the output file ```Aip_OMA``` from the server and investgate the results
 
+### funnanotate
+
+https://funannotate.readthedocs.io/en/latest/compare.html
+
+
+### [Orthovein3](https://orthovenn3.bioinfotoolkits.net/home)
+
 
 # Functional Enrichment Analysis
 ### [goatools](https://github.com/tanghaibao/goatools)
@@ -41,14 +48,6 @@ nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_fo
 https://github.com/lyijin/topGO_pipeline/blob/master/topGO_output/tx_vs_prot/summary_cc7_prot_diff.txt
 
 [REVIGO](http://revigo.irb.hr/)
-
-# Comparative Genomics
-
-### funnanotate
-
-https://funannotate.readthedocs.io/en/latest/compare.html
-
-### [Orthovein3](https://orthovenn3.bioinfotoolkits.net/home)
 
 
 # Phylogenetic Analysis
