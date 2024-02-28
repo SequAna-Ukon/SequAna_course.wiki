@@ -176,7 +176,7 @@ Running time:
 ````bash
 funannotate iprscan -i funannotate_Aip -m docker -c 10
 ````
-Running time:
+Running time: 20m18,770s
 
 - eggnog-mapper
 Running time:
@@ -190,7 +190,7 @@ emapper.py --cpu 10 -m mmseqs --data_dir software/  -i funannotate_Aip/update_re
 Running time:
 
 ````bash
-funannotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --eggnog Ahemp_eggnog.emapper.annotations --iprscan Ahemp_funano_iprosc.xml --phobius phobius.results.txt  --cpus 40
+funannotate  annotation-i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --eggnog Ahemp_eggnog.emapper.annotations --iprscan Ahemp_funano_iprosc.xml --phobius phobius.results.txt  --cpus 40
 ````
 
 # ENA Standards and Submission
