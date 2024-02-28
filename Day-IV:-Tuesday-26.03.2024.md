@@ -186,7 +186,7 @@ emapper.py --cpu 10 -m mmseqs --data_dir software/  -i funannotate_Aip/update_re
 ````
 
 - Implement annotation using funannotate
-Running time:
+Running time: 20m23,667s
 
 ````bash
 funannotate annotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --eggnog funannotate_Aip/Aip_eggnog.emapper.annotations --iprscan funannotate_Aip/annotate_misc/iprscan.xml --phobius funannotate_Aip/phobius.results.txt --cpus 50
