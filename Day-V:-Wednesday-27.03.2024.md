@@ -17,7 +17,7 @@ We identify cliques of orthologous pairs ([“OMA groups” ](https://omabrowser
 We identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr)and identify all genes that have descended from a common ancestral gene in that taxonomic range.
 
 
-
+nextflow run ../software/FastOMA/FastOMA.nf -resume -profile docker --input_folder in_folder --omamer_db Metazoa-v2.0.0.h5 --output_folder Aip_OMA
 
 # Functional Enrichment Analysis
 Go a tool
