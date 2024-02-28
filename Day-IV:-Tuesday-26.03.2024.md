@@ -182,7 +182,7 @@ Running time:
 Running time:
 
 ````bash
-emapper.py --cpu 10 -m mmseq --data_dir /share/databases/eggnog/ -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -o funannotate_Aip/update_results/Aip_eggnog
+emapper.py --cpu 10 -m mmseqs --data_dir software/  -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -o funannotate_Aip/update_results/Aip_eggnog
 
 ````
 
