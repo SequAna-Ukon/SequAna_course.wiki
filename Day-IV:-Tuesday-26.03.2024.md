@@ -171,26 +171,25 @@ software/phobius/phobius.pl -short funannotate_Aip/update_results/Aiptasia_sp.pr
 
 - IterProScan
 - i used the funnannotate command
-Running time:
+
+Running time: 630m56,386s
   
 ````bash
 funannotate iprscan -i funannotate_Aip -m docker -c 10
 ````
-Running time: 20m18,770s
 
 - eggnog-mapper
-Running time:
+Running time: 20m18,770s
 
 ````bash
 emapper.py --cpu 10 -m mmseqs --data_dir software/  -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -o funannotate_Aip/update_results/Aip_eggnog
-
 ````
 
 - Implement annotation using funannotate
 Running time:
 
 ````bash
-funannotate  annotation-i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --eggnog Ahemp_eggnog.emapper.annotations --iprscan Ahemp_funano_iprosc.xml --phobius phobius.results.txt  --cpus 40
+funannotate annotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --eggnog funannotate_Aip/Aip_eggnog.emapper.annotations --iprscan funannotate_Aip/annotate_misc/iprscan.xml --phobius funannotate_Aip/phobius.results.txt --cpus 50
 ````
 
 # ENA Standards and Submission
