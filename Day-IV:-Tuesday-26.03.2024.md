@@ -130,7 +130,8 @@ funannotate predict -i ../Repeats/RE_mask/Aip_final.fasta.masked -s "Aiptasia sp
 
 - add UTR
 
-Running time:
+Running time: 897m8,114s
+
 ````bash
 funannotate update -i funannotate_Aip --cpus 50
 ````
@@ -165,20 +166,21 @@ busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m 
 Running time:
 
 ````bash
-software/phobius/phobius.pl -short Aip.proteins.fa > phobius.results.txt
-
+software/phobius/phobius.pl -short funannotate_Aip/update_results/Aiptasia_sp.proteins.fa > funannotate_Aip/phobius.results.txt
 ````
-Running time:
 
 - IterProScan
 - i used the funnannotate command
+Running time:
   
 ````bash
-funannotate iprscan -i funannotate_final -m docker -c 30
+funannotate iprscan -i funannotate_Aip -m docker -c 10
 ````
 Running time:
 
 - eggnog-mapper
+Running time:
+
 ````bash
 mamba install -c bioconda -c conda-forge eggnog-mapper
 #download_eggnog_data.py --data_dir /share/databases/
