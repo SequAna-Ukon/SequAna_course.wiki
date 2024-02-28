@@ -142,7 +142,7 @@ funannotate update -i funannotate_Aip --cpus 50
 - get the prediction details from annotation file (gff3)
 
 ````bash
-grep -v "#" funannotate_predict/predict_results/Acropora_hemprichii.gff3  | cut -f3 | sort | uniq -c
+grep -v "#" funannotate_Aip/update_results/Aiptasia_sp.gff3  | cut -f3 | sort | uniq -c
 ````
 > **Exercise:** Are the numbers in line with the other studies?
 
@@ -151,9 +151,9 @@ grep -v "#" funannotate_predict/predict_results/Acropora_hemprichii.gff3  | cut 
 
 ````bash  
 #against eukaryota_odb10
-busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m proteins -l eukaryota_odb10 -c 30 -o Ahemp_busco_eukaryota
+busco -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -m proteins -l eukaryota_odb10 -c 10 -o funannotate_Aip/Aip_busco_euka
 #against metazoa_odb10
-busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m proteins -l metazoa_odb10 -c 30 -o Ahemp_busco_metazoa
+busco -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -m proteins -l metazoa_odb10 -c 10 -o funannotate_Aip/Aip_busco_meta
 ````
 > **Exercise:** compares the scores with the genome one
 
@@ -163,7 +163,7 @@ busco -i funannotate_predict/predict_results/Acropora_hemprichii.proteins.fa -m 
 - again it requires preparing some results then we use funannotate to implement it.
 
 -  transmembrane topology and signal peptide predictor, which requires install phobius
-Running time:
+Running time: 49m10,758s
 
 ````bash
 software/phobius/phobius.pl -short funannotate_Aip/update_results/Aiptasia_sp.proteins.fa > funannotate_Aip/phobius.results.txt
@@ -182,7 +182,7 @@ Running time:
 Running time:
 
 ````bash
-emapper.py --cpu 10 -m diamond --data_dir /share/databases/eggnog/ -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -o funannotate_Aip/update_results/Aip_eggnog
+emapper.py --cpu 10 -m mmseq --data_dir /share/databases/eggnog/ -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -o funannotate_Aip/update_results/Aip_eggnog
 
 ````
 
@@ -190,7 +190,7 @@ emapper.py --cpu 10 -m diamond --data_dir /share/databases/eggnog/ -i funannotat
 Running time:
 
 ````bash
-funannotate-docker annotate -i funannotate_predict/ -s "Acropora hemprichii" -o funannotate_anno --busco_db  metazoa --eggnog  Ahemp_eggnog.emapper.annotations --iprscan Ahemp_funano_iprosc.xml --phobius phobius.results.txt  --cpus 40
+funannotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --eggnog Ahemp_eggnog.emapper.annotations --iprscan Ahemp_funano_iprosc.xml --phobius phobius.results.txt  --cpus 40
 ````
 
 # ENA Standards and Submission
