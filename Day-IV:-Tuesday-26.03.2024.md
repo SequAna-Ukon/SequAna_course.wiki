@@ -191,6 +191,9 @@ Running time: 20m23,667s
 ````bash
 funannotate annotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --eggnog funannotate_Aip/Aip_eggnog.emapper.annotations --iprscan funannotate_Aip/annotate_misc/iprscan.xml --phobius funannotate_Aip/phobius.results.txt --cpus 50
 ````
+- Congrats, now you have a fully functionally annotated genome.
+
+> **Exercise:** Investigate the final annotations files on the directory ```annotate_results```
 
 # ENA Standards and Submission
 
