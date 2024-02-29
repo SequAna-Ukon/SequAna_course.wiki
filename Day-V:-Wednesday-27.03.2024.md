@@ -10,7 +10,7 @@ Also, a Popular tool but it's hard to setup locally
 
 The OMA (“Orthologous MAtrix”) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage is that it's slow but the good news is that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
 
-- As usual, i run it to compare our assembly and the available annotated two genomes ```GCA_001417965.1``` and ```GCA_024322265.1``` and i place the results on 
+- As usual, i run it to compare our assembly and the available annotated genome, as the tool requires the total predicted proteins and there are only one genome ```[Aiptasia genome 1.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001417965.1/)``` with protein dataset available then I will use the different protein datasets of the same genome inferred from annotation source GenBank ```GCA_001417965.1``` and RefSeq ```GCF_001417965.1``` and i place the results on ```Comparative``` directory
 
 - Here is the best installation way for your reference but as usual i place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
 
@@ -40,8 +40,7 @@ Another funnanotate script to compare your newly sequenced/assembled/annotated g
 
 OrthoVenn3 is a powerful tool for comparative genomics analysis, a user-friendly web for full genome comparisons, annotation, and evolutionary analysis of orthologous clusters across multiple species. 
 
-> **Exercise:** use OrthoVenn3 to compare our genome and the available annotated two genomes ```GCA_001417965.1``` and ```GCA_024322265.1```
-
+> **Exercise:** use OrthoVenn3 to compare our annotated genome and the available annotations ```GCA_001417965.1``` and ```GCF_001417965.1```
 # Functional Enrichment Analysis
 ### [goatools](https://github.com/tanghaibao/goatools)
 
