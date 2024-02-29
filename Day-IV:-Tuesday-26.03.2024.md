@@ -154,6 +154,11 @@ grep -v "#" funannotate_Aip/update_results/Aiptasia_sp.gff3  | cut -f3 | sort | 
 busco -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -m proteins -l eukaryota_odb10 -c 10 -o funannotate_Aip/Aip_busco_euka
 #against metazoa_odb10
 busco -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -m proteins -l metazoa_odb10 -c 10 -o funannotate_Aip/Aip_busco_meta
+#plot the results
+makdir funannotate_Aip/BUSCO_summaries
+cp funannotate_Aip/Aip_busco_euka/short_summary.*.txt funannotate_Aip/BUSCO_summaries/
+cp funannotate_Aip/Aip_busco_meta/short_summary.*.txt funannotate_Aip/BUSCO_summaries/
+generate_plot.py –wd BUSCO_summaries
 ````
 > **Exercise:** compares the scores with the genome one
 
