@@ -66,4 +66,6 @@ https://github.com/niconm89/BUSCO2Tree
 
 https://buscophylo.inra.org.ma/
 
+https://gitlab.com/ezlab/busco_usecases
+
 ## Gene tree
