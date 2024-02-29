@@ -155,10 +155,10 @@ busco -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -m proteins -l e
 #against metazoa_odb10
 busco -i funannotate_Aip/update_results/Aiptasia_sp.proteins.fa -m proteins -l metazoa_odb10 -c 10 -o funannotate_Aip/Aip_busco_meta
 #plot the results
-makdir funannotate_Aip/BUSCO_summaries
+mkdir funannotate_Aip/BUSCO_summaries
 cp funannotate_Aip/Aip_busco_euka/short_summary.*.txt funannotate_Aip/BUSCO_summaries/
 cp funannotate_Aip/Aip_busco_meta/short_summary.*.txt funannotate_Aip/BUSCO_summaries/
-generate_plot.py –wd BUSCO_summaries
+generate_plot.py -wd funannotate_Aip/BUSCO_summaries/
 ````
 > **Exercise:** compares the scores with the genome one
 
