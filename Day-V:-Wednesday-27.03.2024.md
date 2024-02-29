@@ -52,8 +52,9 @@ Process over- and under-representation of certain GO terms, based on Fisher's ex
 
 https://github.com/lyijin/topGO_pipeline/blob/master/topGO_output/tx_vs_prot/summary_cc7_prot_diff.txt
 
-[REVIGO](http://revigo.irb.hr/)
+- Another handy tool to summarize and visualize the produced long lists of Gene Ontology terms is [REVIGO](http://revigo.irb.hr/). 
 
+> **Exercise:** summaries the ists of Gene Ontology terms produced from goatools `````` using REVIGO
 
 # Phylogenetic Analysis
 
