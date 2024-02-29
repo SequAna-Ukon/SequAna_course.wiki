@@ -30,15 +30,17 @@ Running time: 1h 4m 26s
 ````bash
 nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_folder Aip_OMA
 ````
-> **Exercise:** Download the output file ```Aip_OMA``` from the server and investgate the results
+> **Exercise:** Download the output file ```Aip_OMA``` from the server and investigate the results.
 
-### funnanotate
-
-https://funannotate.readthedocs.io/en/latest/compare.html
-
+### [funnanotate compare](https://funannotate.readthedocs.io/en/latest/compare.html)
+ 
+Another funnanotate script to compare your newly sequenced/assembled/annotated genome to other organisms. The impetus behind funannotate compare was that there was previously no way to easily compare multiple genomes. The disadvantage that it requires a GenBank flat file format as input while GFF3 is the common output of many annotation tools.
 
 ### [Orthovein3](https://orthovenn3.bioinfotoolkits.net/home)
 
+OrthoVenn3 is a powerful tool for comparative genomics analysis, used as a web server for full genome comparisons, annotation, and evolutionary analysis of orthologous clusters across multiple species. It has already been used by thousands of users from over 60 countries.
+
+> **Exercise:**
 
 # Functional Enrichment Analysis
 ### [goatools](https://github.com/tanghaibao/goatools)
