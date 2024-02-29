@@ -44,6 +44,10 @@ OrthoVenn3 is a powerful tool for comparative genomics analysis, a user-friendly
 # Functional Enrichment Analysis
 ### [goatools](https://github.com/tanghaibao/goatools)
 
+This package contains a Python library to
+
+Process over- and under-representation of certain GO terms, based on Fisher's exact test. With numerous multiple correction routines including locally implemented routines for Bonferroni, Sidak, Holm, and false discovery rate. Also included are multiple test corrections from [statsmodels](http://www.statsmodels.org/stable/index.html): FDR Benjamini/Hochberg, FDR Benjamini/Yekutieli, Holm-Sidak, Simes-Hochberg, Hommel, FDR 2-stage Benjamini-Hochberg, FDR 2-stage Benjamini-Krieger-Yekutieli, FDR adaptive Gavrilov-Benjamini-Sarkar, Bonferroni, Sidak, and Holm.
+
 ### [topGO](https://bioconductor.org/packages/release/bioc/html/topGO.html)
 
 https://github.com/lyijin/topGO_pipeline/blob/master/topGO_output/tx_vs_prot/summary_cc7_prot_diff.txt
