@@ -10,7 +10,7 @@ Also, a Popular tool but it's hard to setup locally
 
 The OMA (“Orthologous MAtrix”) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage is that it's slow but the good news is that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
 
-- As Usuall, i run it to compare our assembly and the avaliable annotated two genomes ```GCA_001417965.1``` and ```GCA_024322265.1``` and i place the results on 
+- As usual, i run it to compare our assembly and the available annotated two genomes ```GCA_001417965.1``` and ```GCA_024322265.1``` and i place the results on 
 
 - Here is the best installation way for your reference but as usual i place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
 
@@ -18,7 +18,7 @@ The OMA (“Orthologous MAtrix”) project is a method and database for the infe
 git clone https://github.com/DessimozLab/FastOMA.git
 mamba env create -n FastOMA -f FastOMA/environment_conda.yml
 ````
-- FastOMA requires ```species_tree.nwk``` which can be NCBI common tree, that i get it using [ETE Toolkit](http://etetoolkit.org/) based on the taxid ```taxid.txt```of the studied organisms 
+- FastOMA requires ```species_tree.nwk``` which can be NCBI common tree, that i get it using [ETE Toolkit](http://etetoolkit.org/) based on the taxid ```taxid.txt``` of the studied organisms 
 
 ````bash
 cat taxid.txt | ete3 ncbiquery --tree > species_tree.nwk
@@ -38,9 +38,9 @@ Another funnanotate script to compare your newly sequenced/assembled/annotated g
 
 ### [Orthovein3](https://orthovenn3.bioinfotoolkits.net/home)
 
-OrthoVenn3 is a powerful tool for comparative genomics analysis, used as a web server for full genome comparisons, annotation, and evolutionary analysis of orthologous clusters across multiple species. It has already been used by thousands of users from over 60 countries.
+OrthoVenn3 is a powerful tool for comparative genomics analysis, a user-friendly web for full genome comparisons, annotation, and evolutionary analysis of orthologous clusters across multiple species. 
 
-> **Exercise:**
+> **Exercise:** use OrthoVenn3 to compare our genome and the available annotated two genomes ```GCA_001417965.1``` and ```GCA_024322265.1```
 
 # Functional Enrichment Analysis
 ### [goatools](https://github.com/tanghaibao/goatools)
