@@ -48,6 +48,27 @@ This package contains a Python library to
 
 Process over- and under-representation of certain GO terms, based on Fisher's exact test. With numerous multiple correction routines including locally implemented routines for Bonferroni, Sidak, Holm, and false discovery rate. Also included are multiple test corrections from [statsmodels](http://www.statsmodels.org/stable/index.html): FDR Benjamini/Hochberg, FDR Benjamini/Yekutieli, Holm-Sidak, Simes-Hochberg, Hommel, FDR 2-stage Benjamini-Hochberg, FDR 2-stage Benjamini-Krieger-Yekutieli, FDR adaptive Gavrilov-Benjamini-Sarkar, Bonferroni, Sidak, and Holm.
 
+Running time: 2m20,394s 
+````bash
+find_enrichment.py study.txt population.txt association.txt --pval=0.05 --method=fdr_bh --pval_field=fdr_bh --outfile=Aip_goatool.tsv
+````
+Where:
+
+study.txt is the gene names list in a study, I will use the 
+population.txt  all predicted protein id names  
+association.txt an association file that maps a gene name to a GO category.
+
+--pval=0.05             # print pvalue's < 0.05
+--method=fdr_bh         # Use Benjamini-Hochberg multiple test correction on uncorrected p-values
+--pval_field=fdr_bh     # print fdr_bh values < 0.05 (rather than uncorrected pvalues)
+--outfile=FILENAME.xlsx # Write to an Excel spreadsheet
+
+and can filter on the significance of (e)nrichment or (p)urification. it can report various multiple testing corrected p-values as well as the false discovery rate.
+
+The e in the "Enrichment" column means "enriched" - the concentration of GO term in the study group is significantly higher than those in the population. The "p" stands for "purified" - significantly lower concentration of the GO term in the study group than in the population.
+
+Important note: by default, find_enrichment.py propagates counts to all the parents of a GO term. As a result, users may find terms in the output that are not present in their association file. Use --no_propagate_counts to disable this behavior.
+
 ### [topGO](https://bioconductor.org/packages/release/bioc/html/topGO.html)
 
 https://github.com/lyijin/topGO_pipeline/blob/master/topGO_output/tx_vs_prot/summary_cc7_prot_diff.txt
