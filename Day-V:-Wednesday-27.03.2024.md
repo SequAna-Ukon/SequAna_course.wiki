@@ -88,9 +88,30 @@ grep 'MF' file.tsv | cut -f1,10|grep -w '0.0'
 # Phylogenetic Analysis
 This session is inferred from my methodology [CHAPTER](https://link.springer.com/protocol/10.1007/978-1-0716-2429-6_1)
 
+For a robust phylogenetic analysis, more sequences standing for a wide range of taxonomic groups with a balanced number of sequences from each group are recommended practices. In this chapter and for an easier presentation, we will use only the predicted homologs from the last step to compute the phylogeny analysis. Moreover, we will present two strategies of computing
+the phylogeny as follows.
+
 
 ## Phylogenomic tree
 Sometimes, it is called species tree 
+
+Species tree would usefully resolve any ambiguities within evolutionary relationships [6]. There are two approaches to infer a
+species tree: (1) the aligned genes can be concatenated into a supermatrix, which is analyzed to produce the species tree. A supermatrix
+can be generated, in the case of genes with one identified homolog
+in all studied species. (2) a separate gene tree based on each gene
+alignment that can be inferred and the different trees can then be
+coalesced to produce the species tree, known as the super-tree
+approach [6]. A coalescence phylogenetic tree can be generated if
+multiple homologs (paralogs) were identified in one or more species, which is the case in our example.
+Alignment concatenation can be done using various software or
+online tools such as T-coffee server (Combine) (http://tcoffee.crg.
+cat/apps/tcoffee/do:combine). While, we will use ASTRAL-III
+tool (https://github.com/smirarab/ASTRAL/tree/MP) for estimating a super “coalescence” tree given a set of gene trees.
+ASTRAL is statistically consistent under the multispecies coalescent
+model [35]. We can compute coalescence phylogenetic tree from
+the ML trees of the genes “rbcL and matK” using the following
+command.
+
 https://github.com/jamiemcg/BUSCO_phylogenomics
 
 https://github.com/niconm89/BUSCO2Tree
@@ -101,5 +122,12 @@ https://gitlab.com/ezlab/busco_usecases
 
 ## Gene tree
 
-
+Maximum Likelihood (ML) and Bayesian Inference (BI) are the
+most accurate and recommended algorithms for phylogenetic analysis [33]. We chose IQ-TREE and PhyloBayes software for phylogenetic analysis using ML and BI methods respectively. These
+software identify and automatically remove genes or taxa that
+show compositional bias from the analysis [6, 34].
+Phylogenetic analysis for each gene (rbcL and matK) can be
+computed separately using the edited trimmed-alignment file
+“rbcl_final.fasta” with ML and BI methods respectively with the
+following commands.
 
