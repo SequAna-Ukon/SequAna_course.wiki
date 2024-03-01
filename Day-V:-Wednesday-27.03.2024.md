@@ -75,7 +75,7 @@ topGO is a popular R Bioconductor package that provides tools for testing GO ter
 
 - Another handy tool to summarize and visualize the produced long lists of Gene Ontology terms is [REVIGO](http://revigo.irb.hr/). 
 
-> **Exercise:** summaries the top Molecular Function (MF) Gene Ontology terms with fdr_bh values ```0.0``` produced from goatools using REVIGO
+> **Exercise:** summarize the top Molecular Function (MF) Gene Ontology terms with fdr_bh values ```0.0``` produced from goatools using REVIGO
 
 <details>
 <summary>Hint</summary>
