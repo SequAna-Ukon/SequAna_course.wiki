@@ -83,6 +83,7 @@ topGO is a popular R Bioconductor package that provides tools for testing GO ter
 ````bash
 grep 'MF' file.tsv | cut -f1,10|grep -w '0.0'
 ````
+</details>
 
 # Phylogenetic Analysis
 This session is inferred from my methodology [CHAPTER](https://link.springer.com/protocol/10.1007/978-1-0716-2429-6_1)
