@@ -54,7 +54,7 @@ flye --nano-raw  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_raw -
 
 ## [NECAT](https://github.com/xiaochuanle/NECAT)
 - The software installed from the source and placed in the path ```/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/```
-- first we need to create a configuration file
+- first, we need to create a configuration file
 
 ````bash
 /ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl config aip_config.txt 
@@ -130,11 +130,15 @@ gfastats Aip_canu/Aip.contigs.fasta -o gfa > Aip.contigs.gfa
 ````bash
 get_organelle_config.py --add  animal_mt
 ````
+Running time: 2m41,742s
 
 - finally, run the analysis
 ````bash
-
+get_organelle_from_assembly.py -F animal_mt -g Aip.contigs.gfa -t 10 -o animal_mt_out
 ````
+> **Exercise:** visualize ```animal_mt_out/slimmed_assembly_graph.gfa``` and load ```animal_mt_out/slimmed_assembly_graph.csv``` to confirm the incomplete result.
+- If the result is nearly complete, you can try ```join_spades_fastg_by_blast.py``` to fill N-gaps in between contigs with a closely related reference.
+
 
 ## Visualizing genome assembly cobionts by running BlobToolKit locally
 
