@@ -6,7 +6,7 @@
 ````bash
 docker run hello-world  
 ````
-- Let's try to pull and work with one of publicly available container with ```fastqc``` tool
+- Let's try to pull and work with one of the publicly available containers with ```fastqc``` tool
 
 ````bash
 docker pull staphb/fastqc
@@ -16,6 +16,22 @@ docker pull staphb/fastqc
 ````bash
 docker images
 ````
+- Run a container
+    - images can be run directly
+    ````bash
+    docker run staphb/fastqc fastqc -h
+    ````
+   - Also, images can be run interax=crtively
+   ```bash
+    docker run -it staphb/fastqc
+   ````
+   - in the interactive mode you should consider mounting the current directory 
+   ````bash
+   docker run -v $PWD:$PWD -w $PWD -it staphb/fastqc
+   ````
+> **Exercise:** Pull and run interactively  he publicly available containers with ```trimmomatic``` software
+
+
 # Part 2: Querying genome metadata and sequencing projects using GoaT
 
 # Part 3: Sequencing reads pre-processing and quality control
@@ -30,12 +46,12 @@ docker images
       ````bash
        mamba install --file conda_packages.txt
       ````
-    - i palced the pre-produced results for each step to save time.  
+    - i placed the pre-produced results for each step to save time.  
  
 
 > **Exercise:** Check the number of the raw reads 
 
-- as we dealing with very high number of reads, then i subset ```22``` of reads to run the analysis over it while the pre-produced results are based on the full set of data
+- as we dealing with a very high number of reads, then I subset ```22``` of reads to run the analysis over it while the pre-produced results are based on the full set of data
 
 ## Quality Control: 
 
