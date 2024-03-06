@@ -21,7 +21,7 @@ ls ../../raw_ONT/20240206_Apo_Aip_02/Apo_fastq_pass.fastq.gz > FILES
 L=$(./software/smudgeplot/bin/smudgeplot.py cutoff kmcdb_k21.hist L)
 U=$(./software/smudgeplot/bin/smudgeplot.py cutoff kmcdb_k21.hist U)
 echo $L $U
-````
+
 ./software/KMC/bin/kmc_tools transform kmcdb -ci"$L" -cx"$U" dump -s kmcdb_L"$L"_U"$U".dump
 
 ./software/smudge/smudgeplot.py hetkmers -o kmcdb_L"$L"_U"$U" < kmcdb_L"$L"_U"$U".dump
