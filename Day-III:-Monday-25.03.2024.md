@@ -1,5 +1,6 @@
 - Very Important note, starting today, we going to use the SequAna server for the analysis. For simplicity, we installed all the necessary tools and in some cases, you need only to activate the target environment. If you are interested in performing the analyses in your Laptop, we provide links to all the tool sources and the SequAna team will help with installation.    
 
+- 
 
 # Genome Kmer profiling
 
