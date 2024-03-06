@@ -14,35 +14,35 @@
 ||9:45 - 11:15|Querying genome metadata and sequencing projects using GoaT|Dr. Cibele Sotero-Caio|Genomic Data Curator - Tree of Life Genomics, Welcome Sanger Institute, UK|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||11:15 - 11:45|Working with Docker images|Dr. Abdoallah Sharaf|SequAna Bioinformatician|[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024#part-1-working-with-docker-images)|
 ||11:45 - 12:30|lunch|||
-||12:30 - 15:00|Workflow management with Nextflow|Mr. Christopher Hakkaart|Developer Advocate at Seqera|[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)/[Practical](https://training.nextflow.io/)|
+||12:30 - 15:00|Workflow management with Nextflow|Mr. Christopher Hakkaart|Developer Advocate at Seqera|[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)/[Practical](https://training.nextflow.io/)|
 ||15:00 - 15:30|Break|||
-||15:30 - 18:00|Introduction to nf-core|Mr. Christopher Hakkaart|Developer Advocate at Seqera|[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)/[Practical](https://training.nextflow.io/)|
-|[DAY III:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024) Monday 25.03.2024|9:00 - 10:45|Principles of genome assembly|Prof. Jean-François Flot|Group Leader, Université libre de Bruxelles (ULB), Brussels, Belgium|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
+||15:30 - 18:00|Introduction to nf-core|Mr. Christopher Hakkaart|Developer Advocate at Seqera|[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)/[Practical](https://training.nextflow.io/)|
+|[DAY III:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024) Monday 25.03.2024|9:00 - 10:45|Principles of genome assembly|Prof. Jean-François Flot|Group Leader, Université libre de Bruxelles (ULB), Brussels, Belgium|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||10:45 - 11:00|Break|||
-||11:00 - 11:45|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024#part-2-querying-genome-metadata-and-sequencing-projects-using-goat)|
+||11:00 - 11:45|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024#part-3-sequencing-reads-pre-processing-and-quality-control)|
 ||11:45 - 12:30|lunch|||
-||12:30 - 13:00|Genome k-mer profiling |Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
-||13:00 - 13:45|De-novo assembly using Oxford Nanopore sequencing reads|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
+||12:30 - 13:00|Genome k-mer profiling |Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#genome-kmer-profiling)|
+||13:00 - 13:45|De-novo assembly using Oxford Nanopore sequencing reads|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#de-novo-assembly-using-ont-reads)|
 ||13:45 - 14:00|Break|||
-||14:00 - 15:30|Genome assembly assessment|Dr. Giulio Formenti|Lead Bioinformatician, Vertebrate Genome Laboratory, Rockefeller University, USA|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
+||14:00 - 15:30|Genome assembly assessment|Dr. Giulio Formenti|Lead Bioinformatician, Vertebrate Genome Laboratory, Rockefeller University, USA|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||15:30 - 16:00|Break|||
-||16:00 - 17:00|Visualizing genome assembly cobionts by running BlobToolKit locally|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
-||17:00- 18:00|Assembling organelle genomes|Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
-|[Day IV:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-IV:-Tuesday-26.03.2024) Tuesday 26.03.2024|9:00 - 9:45|Gene prediction concept|Dr. Swati Sinha|Senior Bioinformatician, Ensembl Genome Annotation Project, EMBL-EBI, UK|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
+||16:00 - 17:00|Visualizing genome assembly cobionts by running BlobToolKit locally|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#visualizing-genome-assembly-cobionts-by-running-blobtoolkit-locally)|
+||17:00- 18:00|Assembling organelle genomes|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#assembling-organelle-genomes)|
+|[Day IV:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-IV:-Tuesday-26.03.2024) Tuesday 26.03.2024|9:00 - 9:45|Gene prediction concept|Dr. Swati Sinha|Senior Bioinformatician, Ensembl Genome Annotation Project, EMBL-EBI, UK|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||9:45 - 10:00|Break|||
-||10:00 -  11:45|Identification and masking of DNA repeats |Dr. Abdoallah Sharaf|SequAna Bioinformatician |Practical|
+||10:00 -  11:45|Identification and masking of DNA repeats |Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-IV:-Tuesday-26.03.2024#identification-and-masking-of-dna-repeats)|
 ||11:45 - 12:30|lunch|||
-||12:30 - 14:00|Gene prediction and functional annotation using Funannotate|Dr. Abdoallah Sharaf|SequAna Bioinformatician|Practical|
-||14:00 - 14:45|Characterization and annotation of DNA repeats |Dr. Shujun Ou|Assistant Professor, Department of Molecular Genetics, Ohio State University, USA|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
+||12:30 - 14:00|Gene prediction and functional annotation using Funannotate|Dr. Abdoallah Sharaf|SequAna Bioinformatician|[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-IV:-Tuesday-26.03.2024#gene-prediction-and-functional-annotation-using-funannotate)|
+||14:00 - 14:45|Characterization and annotation of DNA repeats |Dr. Shujun Ou|Assistant Professor, Department of Molecular Genetics, Ohio State University, USA|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||14:45 - 15:00|Break|||
-||15:00 - 16:30|ENA Standards and Submission|Ms. Maira ihsan|User Support Bioinformatician, EMBL-EBI. UK|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
+||15:00 - 16:30|ENA Standards and Submission|Ms. Maira ihsan|User Support Bioinformatician, EMBL-EBI. UK|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||16:30 - 16:45|Break|||
-||16:45 - 18:00|Searching and Downloading Genome Data using NCBI Datasets|Dr. Abdoallah Sharaf|SequAna Bioinformatician | Practical|
-|[Day V:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-V:-Wednesday-27.03.2024) Wednesday 27.03.2024|9:00 - 9:45|BUSCO - from QC to gene prediction and phylogenomics|Dr. Robert M. Waterhouse|Group Leader, SIB Swiss Institute of Bioinformatics,  Lausanne, Switzerland|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
+||16:45 - 18:00|Searching and Downloading Genome Data using NCBI Datasets|Dr. Abdoallah Sharaf|SequAna Bioinformatician | [Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-IV:-Tuesday-26.03.2024#searching-and-downloading-genome-data-using-ncbi-datasets)|
+|[Day V:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-V:-Wednesday-27.03.2024) Wednesday 27.03.2024|9:00 - 9:45|BUSCO - from QC to gene prediction and phylogenomics|Dr. Robert M. Waterhouse|Group Leader, SIB Swiss Institute of Bioinformatics,  Lausanne, Switzerland|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||9:45 - 10:00|Break|||
-||10:00 -  11:45|FastOMA for homology exploration|Dr. Sina Majidian/Dr. Yannis Nevers|Postdoctoral Fellows, Dessimoz’s lab, University of Lausanne|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09)|
+||10:00 -  11:45|FastOMA for homology exploration|Dr. Sina Majidian/Dr. Yannis Nevers|Postdoctoral Fellows, Dessimoz’s lab, University of Lausanne|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||11:45 - 12:30|lunch|||
-||12:30 - 14:45|Orthology Prediction and Phylogenetic Analysis|Dr. Abdoallah Sharaf|SequAna Bioinformatician |lecture/mini-practice|
-||14:45 - 15:00|Break|||
+||12:30 - 13:30| Functional Enrichment Analysis|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-V:-Wednesday-27.03.2024#functional-enrichment-analysis)|
+||13:30 - 14:45| Comparative Genomic and Phylogenetic Analysis|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-V:-Wednesday-27.03.2024#comparative-genomics--homology-exploration)|
 ||15:00 - 16:00|Troubleshooting session with all the participants.|SequAna's Instructors||
 ||16:00 - 16:30|Closing.|Prof. Christian Voolstra|SequAna Director |
