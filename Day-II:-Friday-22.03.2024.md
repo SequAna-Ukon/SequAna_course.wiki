@@ -51,7 +51,7 @@ docker images
 
 > **Exercise:** Check the number of the raw reads 
 
-- as we dealing with a very high number of reads, then I subset ```22``` of reads to run the analysis over it while the pre-produced results are based on the full set of data
+- as we dealing with a very high number of reads ``````, then I subset ```22``` of reads so that you can run each analysis over it while the pre-produced results are based on the full set of data. Then don't expect that all analysis would work for you.
 
 ## Quality Control: 
 
