@@ -127,8 +127,8 @@ trimal -in Aip_HOGD0437242.fas -out Aip_HOGD0437242.phy -phylip -gappyout
 ````bash
 iqtree2 -s Aip_HOGD0437242.phy -m TEST -bb 1000 -nt AUTO
 ````
-
-> **Exercise:** Visualize the computed tree file `````` on ```Phylogeny``` using 
+Running time: 28m59,543s
+> **Exercise:** Visualize the computed tree file ```Aip_HOGD0437242.treefile``` on ```Phylogeny``` using 
 
 <details>
 <summary>Hint</summary>
