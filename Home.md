@@ -24,7 +24,7 @@
 ||12:30 - 13:00|Genome k-mer profiling |Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#genome-kmer-profiling)|
 ||13:00 - 13:45|De-novo assembly using Oxford Nanopore sequencing reads|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#de-novo-assembly-using-ont-reads)|
 ||13:45 - 14:00|Break|||
-||14:00 - 15:30|Genome assembly assessment|Dr. Giulio Formenti|Lead Bioinformatician, Vertebrate Genome Laboratory, Rockefeller University, USA|lecture/mini-practice/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
+||14:00 - 15:30|Genome assembly assessment|Dr. Giulio Formenti|Lead Bioinformatician, Vertebrate Genome Laboratory, Rockefeller University, USA|lecture/[mini-practice](https://github.com/BGAcademy23/gfastar)/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||15:30 - 16:00|Break|||
 ||16:00 - 17:00|Visualizing genome assembly cobionts by running BlobToolKit locally|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#visualizing-genome-assembly-cobionts-by-running-blobtoolkit-locally)|
 ||17:00- 18:00|Assembling organelle genomes|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#assembling-organelle-genomes)|
