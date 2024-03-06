@@ -35,6 +35,8 @@ docker images
 # Part 2: Querying genome metadata and sequencing projects using GoaT
 
 # Part 3: Sequencing reads pre-processing and quality control
+- Starting from today, we going to work on SequAna server.
+ 
 > **Exercise:** Check the mini-ONT output directory structure and run's report. Let's see if you'd be able to use your CL skills to navigate through the output directory, check data size, and final merge sequencing raw reads.
 
 > **Exercise:** Remember the mamba environment `qc_env` that we created yesterday, activate it.
@@ -51,7 +53,9 @@ docker images
 
 > **Exercise:** Check the number of the raw reads 
 
-- as we dealing with a very high number of reads ```7636000```, then I subset ```400000``` of reads so that you can run each analysis over it while the pre-produced results are based on the full set of data. Then don't expect that all analysis would work for you.
+- As we dealing with a very high number of reads, then I subset ```400000``` of reads so that you can run each analysis over it while the pre-produced results are based on the full set of data. Then don't expect that all analysis would work for you.
+
+> **Exercise:** Create a directory with your name and copy the subseted reads ```Aip_sub_400K.fastq.gz``` in it.
 
 ## Quality Control: 
 
