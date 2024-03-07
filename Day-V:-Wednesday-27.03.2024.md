@@ -1,46 +1,3 @@
-# Comparative Genomics / Homology Exploration
-### [OrthoFinder](https://github.com/davidemms/OrthoFinder)
-
-OrthoFinder is a fast and comprehensive platform for comparative genomics. It finds orthogroups and orthologs, infers rooted gene trees for all orthogroups, and identifies all gene duplication events in those gene trees. It also infers a rooted species tree for the species being analyzed and maps the gene duplication events from the gene trees to branches in the species tree. OrthoFinder also provides comprehensive statistics for comparative genomic analyses. OrthoFinder is the most popular tool and simple to use and all you need to run it is a set of protein sequence files (one per species) in FASTA format.
-
-### [OrthoMCL](https://orthomcl.org/orthomcl/app/static-content/[OrthoMCL](https://orthomcl.org/orthomcl/app/static-content/OrthoMCL/about.html)/about.html)
-Also, a Popular tool but it's hard to setup locally 
-
-### [FastOMA](https://github.com/DessimozLab/FastOMA?tab=readme-ov-file)
-
-The OMA (“Orthologous MAtrix”) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage is that it's slow but the good news is that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
-
-- As usual, i run it to compare our assembly and the available annotated genome, as the tool requires the total predicted proteins and there is only one genome ```Aiptasia genome 1.1``` with the protein dataset available then I will use the different protein datasets of the same genome inferred from annotation source GenBank ```GCA_001417965.1``` and RefSeq ```GCF_001417965.1``` and i place the results on ```Comparative``` directory
-
-- Here is the best installation way for your reference but as usual i place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
-
-````bash
-git clone https://github.com/DessimozLab/FastOMA.git
-mamba env create -n FastOMA -f FastOMA/environment_conda.yml
-````
-- FastOMA requires ```species_tree.nwk``` which can be NCBI common tree, that i get it using [ETE Toolkit](http://etetoolkit.org/) based on the taxid ```taxid.txt``` of the studied organisms 
-
-````bash
-cat taxid.txt | ete3 ncbiquery --tree > species_tree.nwk
-````
-> **Exercise:** Get the NCBI common tree for your interst organisms
-
-- Run the pipeline locally
-Running time: 1h 4m 26s
-````bash
-nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_folder Aip_OMA
-````
-> **Exercise:** Download the output file ```Aip_OMA``` from the server and investigate the results.
-
-### [funnanotate compare](https://funannotate.readthedocs.io/en/latest/compare.html)
- 
-Another funnanotate script to compare your newly sequenced/assembled/annotated genome to other organisms. The impetus behind funannotate compare was that there was previously no way to compare multiple genomes easily. The disadvantage is that it requires a GenBank flat file format as input while GFF3 is the common output of many annotation tools.
-
-### [Orthovein3](https://orthovenn3.bioinfotoolkits.net/home)
-
-OrthoVenn3 is a powerful tool for comparative genomics analysis, a user-friendly web for full genome comparisons, annotation, and evolutionary analysis of orthologous clusters across multiple species. 
-
-> **Exercise:** use OrthoVenn3 to compare our annotated genome and the available annotations ```GCA_001417965.1``` and ```GCF_001417965.1```
 # Functional Enrichment Analysis
 ### [goatools](https://github.com/tanghaibao/goatools)
 
@@ -91,6 +48,50 @@ This session is inferred from my methodology [CHAPTER](https://link.springer.com
 For a robust phylogenetic analysis, more sequences standing for a wide range of taxonomic groups with a balanced number of sequences from each group are recommended practices. In this chapter and for an easier presentation, we will use only the predicted homologs from the last step to compute the phylogeny analysis. Moreover, we will present two strategies of computing
 the phylogeny as follows.
 
+# Comparative Genomics / Homology Exploration
+### [OrthoFinder](https://github.com/davidemms/OrthoFinder)
+
+OrthoFinder is a fast and comprehensive platform for comparative genomics. It finds orthogroups and orthologs, infers rooted gene trees for all orthogroups, and identifies all gene duplication events in those gene trees. It also infers a rooted species tree for the species being analyzed and maps the gene duplication events from the gene trees to branches in the species tree. OrthoFinder also provides comprehensive statistics for comparative genomic analyses. OrthoFinder is the most popular tool and simple to use and all you need to run it is a set of protein sequence files (one per species) in FASTA format.
+
+### [OrthoMCL](https://orthomcl.org/orthomcl/app/static-content/[OrthoMCL](https://orthomcl.org/orthomcl/app/static-content/OrthoMCL/about.html)/about.html)
+Also, a Popular tool but it's hard to setup locally 
+
+### [FastOMA](https://github.com/DessimozLab/FastOMA?tab=readme-ov-file)
+
+The OMA (“Orthologous MAtrix”) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage is that it's slow but the good news is that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
+
+- As usual, i run it to compare our assembly and the available annotated genome, as the tool requires the total predicted proteins and there is only one genome ```Aiptasia genome 1.1``` with the protein dataset available then I will use the different protein datasets of the same genome inferred from annotation source GenBank ```GCA_001417965.1``` and RefSeq ```GCF_001417965.1``` and i place the results on ```Comparative``` directory
+
+- Here is the best installation way for your reference but as usual i place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
+
+````bash
+git clone https://github.com/DessimozLab/FastOMA.git
+mamba env create -n FastOMA -f FastOMA/environment_conda.yml
+````
+- FastOMA requires ```species_tree.nwk``` which can be NCBI common tree, that i get it using [ETE Toolkit](http://etetoolkit.org/) based on the taxid ```taxid.txt``` of the studied organisms 
+
+````bash
+cat taxid.txt | ete3 ncbiquery --tree > species_tree.nwk
+````
+> **Exercise:** Get the NCBI common tree for your interst organisms
+
+- Run the pipeline locally
+Running time: 1h 4m 26s
+````bash
+nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_folder Aip_OMA
+````
+> **Exercise:** Download the output file ```Aip_OMA``` from the server and investigate the results.
+
+### [funnanotate compare](https://funannotate.readthedocs.io/en/latest/compare.html)
+ 
+Another funnanotate script to compare your newly sequenced/assembled/annotated genome to other organisms. The impetus behind funannotate compare was that there was previously no way to compare multiple genomes easily. The disadvantage is that it requires a GenBank flat file format as input while GFF3 is the common output of many annotation tools.
+
+### [Orthovein3](https://orthovenn3.bioinfotoolkits.net/home)
+
+OrthoVenn3 is a powerful tool for comparative genomics analysis, a user-friendly web for full genome comparisons, annotation, and evolutionary analysis of orthologous clusters across multiple species. 
+
+> **Exercise:** use OrthoVenn3 to compare our annotated genome and the available annotations ```GCA_001417965.1``` and ```GCF_001417965.1```
+
 
 ## Phylogenomic tree
 Sometimes, it is called a species tree that would usefully resolve any ambiguities within evolutionary relationships [Kapli et al. 2020](https://www.nature.com/articles/s41576-020-0233-0). There are two approaches to infer a species tree: 
@@ -134,3 +135,4 @@ Running time: 28m59,543s
 <summary>Hint</summary>
 
 - You can use [FigTree](http://tree.bio.ed.ac.uk/software/figtree/) or [iTOL](https://itol.embl.de/).
+
