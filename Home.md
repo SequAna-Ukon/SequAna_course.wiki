@@ -4,7 +4,7 @@
 |[DAY I:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-I:-Thursday-21.03.2024) Thursday 21.03.2024|9:00 - 9:15|Opening |Prof. Christian Voolstra|SequAna Director |lecture|
 ||9:15 - 10:00|Course instructions|SequAna's Instructors||lecture|
 ||10:00 - 10:15|Break|||
-||10:15 - 11:00|Design of a genome sequencing experiment.|Ms. Verena Ras|Bioinformatics Program Manager, University of Cape Town, South Africa |lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
+||10:15 - 11:00|Design of a genome sequencing experiment|Mr. Acclaim Moila​​​​|Applications Specialist , inqaba biotech, South Africa  |lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Nicolai Stoye|Senior Account Manager, Oxford Nanpore|lecture|
 ||11:45 - 12:30|lunch|||
 ||12:30 - 13:30|Working on the command line interface (CLI) and using package managers to install programs|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-I:-Thursday-21.03.2024)|
@@ -26,9 +26,9 @@
 ||13:45 - 14:00|Break|||
 ||14:00 - 15:30|Genome assembly assessment|Dr. Giulio Formenti|Lead Bioinformatician, Vertebrate Genome Laboratory, Rockefeller University, USA|lecture/[mini-practice](https://github.com/BGAcademy23/gfastar)/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||15:30 - 16:00|Break|||
-||16:00 - 17:00|Visualizing genome assembly cobionts by running BlobToolKit locally|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#visualizing-genome-assembly-cobionts-by-running-blobtoolkit-locally)|
+||16:00 - 17:00|Visualizing genome assembly cobionts by running BlobToolKit locally|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-V:-Wednesday-27.03.2024#functional-enrichment-analysis25.03.2024#visualizing-genome-assembly-cobionts-by-running-blobtoolkit-locally)|
 ||17:00- 18:00|Assembling organelle genomes|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#assembling-organelle-genomes)|
-|[Day IV:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-IV:-Tuesday-26.03.2024) Tuesday 26.03.2024|9:00 - 9:45|Gene prediction concept|Dr. Swati Sinha|Senior Bioinformatician, Ensembl Genome Annotation Project, EMBL-EBI, UK|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
+|[Day IV:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-IV:-Tuesday-26.03.2024) Tuesday 26.03.2024|9:00 - 9:45|Eukaryotic Genome Annotation|Dr. Swati Sinha|Senior Bioinformatician, Ensembl Genome Annotation Project, EMBL-EBI, UK|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||9:45 - 10:00|Break|||
 ||10:00 -  11:45|Identification and masking of DNA repeats |Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-IV:-Tuesday-26.03.2024#identification-and-masking-of-dna-repeats)|
 ||11:45 - 12:30|lunch|||
