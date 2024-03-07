@@ -42,12 +42,6 @@ grep 'MF' file.tsv | cut -f1,10|grep -w '0.0'
 ````
 </details>
 
-# Phylogenetic Analysis
-This session is inferred from my methodology [CHAPTER](https://link.springer.com/protocol/10.1007/978-1-0716-2429-6_1)
-
-For a robust phylogenetic analysis, more sequences standing for a wide range of taxonomic groups with a balanced number of sequences from each group are recommended practices. In this chapter and for an easier presentation, we will use only the predicted homologs from the last step to compute the phylogeny analysis. Moreover, we will present two strategies of computing
-the phylogeny as follows.
-
 # Comparative Genomics / Homology Exploration
 ### [OrthoFinder](https://github.com/davidemms/OrthoFinder)
 
@@ -91,6 +85,14 @@ Another funnanotate script to compare your newly sequenced/assembled/annotated g
 OrthoVenn3 is a powerful tool for comparative genomics analysis, a user-friendly web for full genome comparisons, annotation, and evolutionary analysis of orthologous clusters across multiple species. 
 
 > **Exercise:** use OrthoVenn3 to compare our annotated genome and the available annotations ```GCA_001417965.1``` and ```GCF_001417965.1```
+
+
+
+# Phylogenetic Analysis
+This session is inferred from my methodology [CHAPTER](https://link.springer.com/protocol/10.1007/978-1-0716-2429-6_1)
+
+For a robust phylogenetic analysis, more sequences standing for a wide range of taxonomic groups with a balanced number of sequences from each group are recommended practices. In this chapter and for an easier presentation, we will use only the predicted homologs from the last step to compute the phylogeny analysis. Moreover, we will present two strategies of computing
+the phylogeny as follows.
 
 
 ## Phylogenomic tree
