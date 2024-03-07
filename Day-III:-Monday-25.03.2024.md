@@ -1,13 +1,13 @@
 # Genome Kmer profiling
 
-- Usually, this is for short-reads or high-accurate long reads as "HiFi technology". 
-- SO, i used this short reads dataset?PRJNA261862
-- The developer of [Smudgeplot](https://github.com/KamilSJaron/smudgeplot) already gave a full talk and mini practice about it but I share here what i did with Aiptasia's reads.
+- Usually, this is for short-reads or high-accurate long reads as "HiFi technology" but let's give it a try.
+
+- The developer of [Smudgeplot](https://github.com/KamilSJaron/smudgeplot) already gave a full talk and mini practice about it but I share here i used profile Kmer using [genomescope2.0](https://github.com/tbenavi1/genomescope2.0).
 
 
 -  we need first to compute the histogram of k-mer frequencies. For this we will use [KMC](http://sun.aei.polsl.pl/REFRESH/index.php?page=projects&project=kmc&subpage=download), but you can use [jellyfish](http://www.genome.umd.edu/jellyfish.html).
  
-
+> **Exercise:** Download the output folder ```Aip_ONT_GS``` and dicuss the plots.
 
 ````bash
 mkdir tmp
@@ -16,21 +16,10 @@ ls ../../raw_ONT/20240206_Apo_Aip_02/Apo_fastq_pass.fastq.gz > FILES
 ./software/KMC/bin/kmc -k21 -t50 -m64 -ci1 -cs10000 @FILES kmcdb tmp
 ./software/KMC/bin/kmc_tools transform kmcdb histogram kmcdb_k21.hist -cx10000
 ````
-
-- The next step is to extract genomic kmers using reasonable coverage thresholds. You can either inspect the kmer spectra and choose the L (lower) and U (upper) coverage thresholds via visual inspection.
-
-````bash
-L=$(./software/smudgeplot/bin/smudgeplot.py cutoff kmcdb_k21.hist L)
-U=$(./software/smudgeplot/bin/smudgeplot.py cutoff kmcdb_k21.hist U)
-echo $L $U
-
-./software/KMC/bin/kmc_tools transform kmcdb -ci"$L" -cx"$U" dump -s kmcdb_L"$L"_U"$U".dump
-
-./software/smudge/smudgeplot.py hetkmers -o kmcdb_L"$L"_U"$U" < kmcdb_L"$L"_U"$U".dump
-
-./software/smudgesmudgeplot.py plot kmcdb_L"$L"_U"$U"_coverages.tsv
+- The next step is to  run the modeling with the R script ```genomescope.R```
+````bash 
+./software/genomescope2.0/genomescope.R -i kmcdb_k21.hist -o Aip_ONT_GS -k 21
 ````
-
 # De-novo assembly using ONT reads
 We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task  
 - the Aiptasia genome size 394 Mega Base Pairs according to [Genomes on a Tree](https://goat.genomehubs.org/search?query=tax_name%28Aiptasia%29&result=taxon&includeEstimates=true&summaryValues=count&taxonomy=ncbi#tax_name(Aiptasia)) but this information based ansectory prediction. These following studes claims that it's arround 250-300 Mbp, i will consider the average 275 Mb
