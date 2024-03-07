@@ -6,8 +6,6 @@
 
 
 -  we need first to compute the histogram of k-mer frequencies. For this we will use [KMC](http://sun.aei.polsl.pl/REFRESH/index.php?page=projects&project=kmc&subpage=download), but you can use [jellyfish](http://www.genome.umd.edu/jellyfish.html).
- 
-> **Exercise:** Download the output folder ```Aip_ONT_GS``` and dicuss the plots.
 
 ````bash
 mkdir tmp
@@ -20,6 +18,10 @@ ls ../../raw_ONT/20240206_Apo_Aip_02/Apo_fastq_pass.fastq.gz > FILES
 ````bash 
 ./software/genomescope2.0/genomescope.R -i kmcdb_k21.hist -o Aip_ONT_GS -k 21
 ````
+ 
+> **Exercise:** Download the output folder ```Aip_ONT_GS``` and dicuss the plots.
+
+
 # De-novo assembly using ONT reads
 We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task  
 - the Aiptasia genome size 394 Mega Base Pairs according to [Genomes on a Tree](https://goat.genomehubs.org/search?query=tax_name%28Aiptasia%29&result=taxon&includeEstimates=true&summaryValues=count&taxonomy=ncbi#tax_name(Aiptasia)) but this information based ansectory prediction. These following studes claims that it's arround 250-300 Mbp, i will consider the average 275 Mb
