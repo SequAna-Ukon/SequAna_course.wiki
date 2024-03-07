@@ -1,6 +1,8 @@
 # Genome Kmer profiling
 
-- Usually, this is for short-reads or high-accurate long reads as "HiFi technology" but we could try. The developer of [Smudgeplot](https://github.com/KamilSJaron/smudgeplot) will give a full talk and mini practice about it but i share here what i did with Aiptasia's reads.
+- Usually, this is for short-reads or high-accurate long reads as "HiFi technology". 
+- SO, i used this short reads dataset?PRJNA261862
+- The developer of [Smudgeplot](https://github.com/KamilSJaron/smudgeplot) already gave a full talk and mini practice about it but I share here what i did with Aiptasia's reads.
 
 
 -  we need first to compute the histogram of k-mer frequencies. For this we will use [KMC](http://sun.aei.polsl.pl/REFRESH/index.php?page=projects&project=kmc&subpage=download), but you can use [jellyfish](http://www.genome.umd.edu/jellyfish.html).
