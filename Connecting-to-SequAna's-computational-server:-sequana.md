@@ -8,9 +8,9 @@ To connect to sequana we will use ssh.
 
 To connect using ssh, we will use ssh-keys.
 
-What are ssh-keys?(https://jumpcloud.com/blog/what-are-ssh-keys)
+What are [ssh-keys](https://jumpcloud.com/blog/what-are-ssh-keys)?
 
-> **Exercise:** Generate a pair of ssh-keys. Send the public key to Ben for installation on the server along with your username. N.B. if working on Windows, try to use the Open SSH Client on the command line with the command: `ssh-keygen`. For both Windows and mac, the key should be saved to the default location which should be a hidden folder called `.ssh` inside your user's base directory.
+> **Exercise:** Generate a pair of ssh-keys. Send the public key to Abdo for installation on the server. N.B. if working on Windows, try to use the Open SSH Client on the command line with the command: `ssh-keygen`. For both Windows and mac, the key should be saved to the default location which should be a hidden folder called `.ssh` inside your user's base directory.
 
 > **Exercise:** ssh into the SequAna server once Ben has installed your SSH keys. Ask Abdo for SequAna's IP. (optional) [set up](https://linuxize.com/post/using-the-ssh-config-file/) a 'config' file in '.ssh' so that you don't have to enter your IP and username every time you want to 
 
