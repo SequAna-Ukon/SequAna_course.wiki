@@ -40,7 +40,7 @@ flye --nano-hq  Apo_aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_hq --s
 ````
 Running time: 185m47,878s
 ````bash
-flye --nano-corr  Apo_aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_corr --scaffold -t 50
+flye --nano-corr  Apo_aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_corr --scaffold -t 10
 ````
 
 Running time: 184m37,942s
