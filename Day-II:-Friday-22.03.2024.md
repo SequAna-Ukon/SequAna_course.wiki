@@ -71,12 +71,20 @@ NanoPlot -t 10 --fastq [raw_reads].fastq.gz --maxlength 40000 --plots dot --lega
 > **Exercise:** Check out some of the .png plots and the contents of ```NanoStats.txt```. Also, download ```NanoPlot-report.html``` for both files to your local computer and answer the following questions:
 
 A. How many reads are in the files?
+
 B. What are the average read lengths? What does this tell us about the quality?
+
 C. What is the average base quality and what kind of accuracy do we expect?
 
-> **Hint:** error probability (p) =10^(−Q/10) ×100%
-  Where: Q is the Quality Value.
 
+<details>
+<summary>Hint</summary>
+
+```
+error probability (p) =10^(−Q/10) ×100%
+  Where: Q is the Quality Value.
+```
+</details>
 
 ## Adapter Removal using PoreChop: 
 
