@@ -36,17 +36,17 @@ We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task
 Running time: 156m9,730s
 
 ````bash
-flye --nano-hq  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_hq --scaffold -t 10
+flye --nano-hq  Apo_aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_hq --scaffold -t 10
 ````
 Running time: 185m47,878s
 ````bash
-flye --nano-corr  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_corr --scaffold -t 50
+flye --nano-corr  Apo_aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_corr --scaffold -t 50
 ````
 
 Running time: 184m37,942s
 
 ````bash
-flye --nano-raw  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_raw --scaffold -t 10
+flye --nano-raw  Apo_aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_raw --scaffold -t 10
 ````
 
 
@@ -63,7 +63,7 @@ flye --nano-raw  Apo_aip_clean.fq.gz --genome-size 394m --out-dir aip_flye_raw -
 ````bash
 PROJECT=Aip_NECAT
 ONT_READ_LIST=/ONT/Results/Assembly/read_list.txt
-GENOME_SIZE=394000000
+GENOME_SIZE=275000000
 THREADS=10
 MIN_READ_LENGTH=1000
 ````
