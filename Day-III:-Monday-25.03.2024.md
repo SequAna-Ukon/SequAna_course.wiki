@@ -94,7 +94,7 @@ Running time: 4m30,344s
 Running time: 310m6,996s
 
 ````bash
-canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct-assemble Apo_aip_clean.fastq.gz gridOptions="--cpus=50"
+canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct-assemble Apo_aip_clean.fastq.gz gridOptions="--cpus=10"
 ````
 # Genome assembly assessment
 ## [gfastats](https://github.com/vgl-hub/gfastats)
