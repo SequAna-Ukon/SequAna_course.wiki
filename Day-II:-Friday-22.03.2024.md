@@ -46,7 +46,7 @@ docker images
     - create your environment of each step using the packages list file ```conda_packages.txt``` which is placed in the ```Results``` directory. 
       You can install the list of packages using:
       ````bash
-       mamba install --file conda_packages.txt
+      mamba env create -n [eviroment_name] -f conda_packages.txt
       ````
     - i placed the pre-produced results for each step to save time.  
  
