@@ -43,10 +43,10 @@ docker images
 
 - from now on, i will adopt the strategy of "one environment per step", you are supposed to:
     - create your directory.
-    - create your environment of each step using the packages list file ```conda_packages.txt``` which is placed in the ```Results``` directory. 
+    - create your environment of each step using the packages list file ```conda_packages.yml``` which is placed in the ```Results``` directory. 
       You can install the list of packages using:
       ````bash
-      mamba env create -n [eviroment_name] -f conda_packages.txt
+      mamba env create -n [eviroment_name] -f conda_packages.yml
       ````
     - i placed the pre-produced results for each step to save time.  
  
