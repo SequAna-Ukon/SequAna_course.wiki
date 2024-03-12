@@ -39,19 +39,20 @@ docker images
  
 > **Exercise:** Check the mini-ONT output directory structure and run's report. Let's see if you'd be able to use your CL skills to navigate through the output directory, check data size, and final merge sequencing raw reads.
 
-> **Exercise:** Remember the mamba environment `qc_env` that we created yesterday, activate it.
 
-- from now on, i will adopt the strategy of "one environment per step", you are supposed to:
-    - create your directory.
+- from now on, i will adopt the strategy of "one environment per step", if you will work on your PC then you supposed to:
+    
     - create your environment of each step using the packages list file ```conda_packages.yml``` which is placed in the ```Results``` directory. 
       You can install the list of packages using:
       ````bash
       mamba env create -n [eviroment_name] -f conda_packages.yml
       ````
-    - i placed the pre-produced results for each step to save time.  
+     
+    - I placed the pre-produced results for each step to save time. Also, i created all the necessary environments, you need just to activate them following the tutorial.   
  
 
 > **Exercise:** Check the number of the raw reads 
+
 
 - As we dealing with a very high number of reads, then I subset ```400000``` of reads so that you can run each analysis over it while the pre-produced results are based on the full set of data. Then don't expect that all analysis would work for you.
 
@@ -63,7 +64,7 @@ Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot
 
 - We will Use [NanoPlot](https://github.com/wdecoster/NanoPlot) to test the quality of the sequencing read. 
 
-(execution time: 25m47,291s ) 
+Running time: 25m47,291s 
 
 ````bash
 NanoPlot -t 10 --fastq [raw_reads].fastq.gz --maxlength 40000 --plots dot --legacy hex -o nanoplot
