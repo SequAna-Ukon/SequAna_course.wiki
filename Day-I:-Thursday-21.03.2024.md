@@ -82,7 +82,7 @@ Let's meet another option for installing programs: [Conda](https://conda.io/proj
 
 See [here](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) for managing environments with conda. Conda can be installed in your home directory without root access (sudo access) and enables you to install programs locally.
 
-Recently, another faster package manager has been developed named [mamba](https://mamba.readthedocs.io/en/latest/index.html). mamba, can be installed using [THIS](https://mamba.readthedocs.io/en/latest/micromamba-installation.html) guide but it can be installed through conda as well.  
+Recently, another faster package manager has been developed named [mamba](https://mamba.readthedocs.io/en/latest/index.html). mamba, can be installed through [conda](https://anaconda.org/conda-forge/mamba) as well.   
 
 > **Exercise:** Install [miniconda](https://docs.conda.io/en/latest/miniconda.html) in your home directory. If you're not sure which options to select, ask! Once it's installed you'll need to start a new ssh session.
 
