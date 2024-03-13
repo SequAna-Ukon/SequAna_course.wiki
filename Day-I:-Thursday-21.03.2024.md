@@ -43,12 +43,15 @@ There are a few key formats that you should be familiar with in the realm of com
 
 [What are sam and bam files?](https://www.zymoresearch.com/blogs/blog/what-are-sam-and-bam-files#:~:text=SAM%20files%20are%20a%20type,the%20examples%20for%20this%20section.)
 
-> **Exercise:** Go take a look at the sequencing raw data in "TODO". How big is the data?
+> **Exercise:** Go take a look at the directory ```CL_data```. How big is the data?
 
-For emergencies, I've already placed the sequencing data generated from ONT. It's in the following directory on sequana: `/home/SequAna_course24/raw_reads`.
+<details>
+<summary>Hint</summary>
 
-
-> **Exercise**: Take a look at the permissions for the data directory. What does it tell you about access to the directory? What is a group in Linux? Which groups are you a member of?
+```
+du -sh 
+```
+</details>
 
 Now you know where the data is, you can either work directly with that data, or an easier way is to create a shortcut to that data in your directory. For this purpose, Linux has symbolic links.
 
@@ -56,7 +59,13 @@ Now you know where the data is, you can either work directly with that data, or 
 
 > **Exercise**: Create a directory structure in your directory to hold the data. Create symlinks to populate the directories with symlinks to the sequencing file.
 
+<details>
+<summary>Hint</summary>
 
+```
+man ln
+```
+</details>
 # Part 2: Using package managers to install programs
 
 ## Installing software in your directory
