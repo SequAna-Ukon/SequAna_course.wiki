@@ -96,9 +96,9 @@ Recently, another faster package manager has been developed named [mamba](https:
 
 > **Exercise:** Install [miniconda](https://docs.conda.io/en/latest/miniconda.html) in your home directory. If you're not sure which options to select, ask! Once it's installed you'll need to start a new ssh session.
 
-> **Exercise:** mamba using conda and try to use both and determine their performance deferences.
+> **Exercise:** Try to use both mamba and conda, to determine their performance deferences.
 
-Great! We now have the ability to create environments and install programs locally using the 'conda' or 'mamba' command.
+Great! We now can create environments and install programs locally using the 'conda' or 'mamba' command.
 
 > **Exercise**: Create a new environment called `qc_env` and in it install: 
 > - [fastqc](https://anaconda.org/bioconda/fastqc)
