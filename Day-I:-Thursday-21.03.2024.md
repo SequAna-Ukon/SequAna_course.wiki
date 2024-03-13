@@ -66,6 +66,7 @@ Now you know where the data is, you can either work directly with that data, or 
 man ln
 ```
 </details>
+
 # Part 2: Using package managers to install programs
 
 ## Installing software in your directory
