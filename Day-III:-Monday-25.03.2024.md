@@ -125,16 +125,17 @@ flye --nano-raw  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_raw --sca
 - It's recommended to use different assemblers on your data to compare assembles, CANU, Unicycler, or MaSuRCA are popular options but I will try a new interesting option NECAT
 
 ## [NECAT](https://github.com/xiaochuanle/NECAT)
-- The software installed from the source and placed in the path ```/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/```
+- The software installed from the source and placed in the path ```/home/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/```
 - first, we need to create a configuration file
 
 ````bash
-/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl config aip_config.txt 
+/home/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl config aip_config.txt 
 ````
+- put the clean read path in file ```read_list.txt```
 - you need to edit the following information using any text editor
 ````bash
 PROJECT=Aip_NECAT
-ONT_READ_LIST=/bio16840/Results/Assembly/read_list.txt
+ONT_READ_LIST=/home/bio16840/Abdo/read_list.txt
 GENOME_SIZE=275000000
 THREADS=10
 MIN_READ_LENGTH=1000
@@ -144,31 +145,35 @@ MIN_READ_LENGTH=1000
 
 running time: 125m49,472s
 ````bash
-/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl correct aip_config.txt 
+/home/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl correct aip_config.txt 
 ````
-- The pipeline only corrects the longest 40X raw reads. The corrected reads are in the files ```Assembly/Aip_NECAT/1-consensus/cns_iter${NUM_ITER}/cns.fasta```. The longest 30X corrected reads are extracted for assembly, which are in the file ```Assembly/Aip_NECAT/1-consensus/cns_final.fasta```.
+- The pipeline only corrects the longest 40X raw reads. The corrected reads are in the files ```Results/Assembly/Aip_NECAT/1-consensus/cns_iter${NUM_ITER}/cns.fasta```. The longest 30X corrected reads are extracted for assembly, which are in the file ```Assembly/Aip_NECAT/1-consensus/cns_final.fasta```.
 
 - Now, time for assembly
 Running time: 53m24,029s
 ````bash
-/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl assemble aip_config.txt 
+/home/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl assemble aip_config.txt 
+
 ````
-- The assembled contigs are in the file ```Assembly/Aip_NECAT/ecoli/4-fsa/contigs.fasta```.
+- The assembled contigs are in the file ```Results/Assembly/Aip_NECAT/ecoli/4-fsa/contigs.fasta```.
 
 - Finally, contigs can be bridged (scaffolded) with
 Running time: 4m30,344s
 ````bash
-/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl bridge aip_config.txt 
+/home/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl bridge aip_config.txt 
 ````
-- The bridged contigs are in the file ```Assembly/Aip_NECAT6-bridge_contigs/bridged_contigs.fasta```.
+- The bridged contigs are in the file ```Results/Assembly/Aip_NECAT6-bridge_contigs/bridged_contigs.fasta```.
 
 ## [CANU](https://github.com/marbl/canu)
 Running time: 310m6,996s
 
 ````bash
-canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct -assemble Apo_aip_clean.fastq.gz gridOptions="--cpus=10"
+canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct -assemble Aip_clean.fq.gz gridOptions="--cpus=10"
 ````
 # Genome assembly assessment
+````bash
+mamba activate eval_env 
+````
 ## [gfastats](https://github.com/vgl-hub/gfastats)
 - Let's first get some assembly statistics to compare the different assemblies and decide which one will carry on the downstream analysis
 ````bash
@@ -181,41 +186,18 @@ gfastats [assembly].fasta
 
 ## [Bandage](https://rrwick.github.io/Bandage/)
 - Time to Visually check your assembly, Bandage is GUI software then you need to run it locally.
-- Download the software and retrieve the assembly graph file in [.gfa] for the selected assembly format from the server.
+- Download the software and retrieve the assembly graph file in [.gfa] or [.fasta] for the selected assembly format from the server.
 - Open file ----> choose the assembly graph file ----> Draw graph
 
-> **Exercise:** Export the visualized picture if the assembly.
+> **Exercise:** Export the visualized picture of the assembly.
 
 ## busco 
 - You can run BUSCO on genome sequence but i prefer to do it based on the predicted protein sequences and the BTK tool will implement this information. However, you will  learn about these tools on the last day with Rob
 
-# Assembling organelle genomes.
-- I will use [GetOrganelle](https://github.com/Kinggerm/GetOrganelle)
-- I will be going for this before the BTK tool as it will allow us to distinguish between cobionts and organelle contigs which is important during the assembly decontamination.
-
-- if the assembly graph file is not available, then you need to convert it from the assembly file (.fasta) 
-````bash
-gfastats Aip_canu/Aip.contigs.fasta -o gfa > Aip.contigs.gfa
-````
-- You need to re-activate the assembly environment once again, then configure the tool as we search for Animal mitogenome
-
-````bash
-get_organelle_config.py --add  animal_mt
-````
-Running time: 2m41,742s
-
-- finally, run the analysis
-````bash
-get_organelle_from_assembly.py -F animal_mt -g Aip.contigs.gfa -t 10 -o animal_mt_out
-````
-> **Exercise:** visualize ```animal_mt_out/slimmed_assembly_graph.gfa``` and load ```animal_mt_out/slimmed_assembly_graph.csv``` to confirm the incomplete result.
-- If the result is nearly complete, you can try ```join_spades_fastg_by_blast.py``` to fill N-gaps in between contigs with a closely related reference.
-
-
 ## Visualizing genome assembly cobionts by running BlobToolKit locally
 
 - BlobToolKit (BTK) is an amazing tool to assess assembly quality and visualize to check potential cobionts, a full handout for how to run it can be found [HERE](https://github.com/blobtoolkit/tutorials/tree/main/futurelearn). Also, a full online course for BTK is available as well for future reference [HERE](https://www.futurelearn.com/courses/eukaryotic-genome-assembly-how-to-use-blobtoolkit-for-quality-assessment). 
-For the second round, i used the new [nextflow pipeline](https://pipelines.tol.sanger.ac.uk/blobtoolkit/0.2.0) for BTK .
+For the second round, i used the new [nextflow pipeline](https://pipelines.tol.sanger.ac.uk/blobtoolkit/0.2.0) for BTK.
 
 - But i will try the very recent Nextflow version of the tool, for this we need to prepare the following first
 
@@ -226,9 +208,6 @@ samtools sort aligned_reads.bam -o sorted_aligned_reads.bam
 samtools index sorted_aligned_reads.bam
 samtools view -@ 40 -T Results/Assembly/Aip_canu/Aip.contigs.fasta -C -o Aip.cram sorted_aligned_reads.bam
 ````
-
-
-
 - Prepare a metadata [.yaml] [file](https://github.com/SequAna-Ukon/SequAna_course2024/blob/main/Aip.yaml)  
 
 - Prepare a (csv) input [sheet](https://github.com/SequAna-Ukon/SequAna_course2024/blob/main/aip.csv)
@@ -240,7 +219,7 @@ Running time: 6h 20m 32s
 ````bash
 nextflow run blobtoolkit/main.nf -profile docker --input aip.csv --fasta /home/sharafa/ONT/Aip.contigs.fasta --yaml /home/sharafa/ONT/aip.yaml --accession Aip --taxon "Aiptasia sp" --taxdump /share/databases/taxdump --blastp /share/databases/uniprot/reference_proteomes.dmnd --blastn /share/databases/20230316_ncbi/nt/ --blastx /share/databases/uniprot/reference_proteomes.dmnd
 ````
-- it's computational-extensive analysis so i did it for you but You still need to view the data, i will start hosting the data and all what you need to do is:
+- it's a computational-extensive analysis so i did it for you but You still need to view the data, i will start hosting the data and all what you need to do is:
 
 ````bash
 #log out the server
@@ -264,3 +243,25 @@ blobtools view --remote aip_btk_be
 > **Exercise:** navigate the results and test the different options. which contigs we should filter-out?
 
 - Double check results after decontamination ````aip_btk_aft````
+
+# Assembling organelle genomes.
+- I will use [GetOrganelle](https://github.com/Kinggerm/GetOrganelle)
+- I will be going for this before the BTK tool as it will allow us to distinguish between cobionts and organelle contigs which is important during the assembly decontamination.
+
+- if the assembly graph file is not available, then you need to convert it from the assembly file (.fasta) 
+````bash
+gfastats Aip_canu/Aip.contigs.fasta -o gfa > Aip.contigs.gfa
+````
+- You need to re-activate the assembly environment once again, then configure the tool as we search for Animal mitogenome
+
+````bash
+get_organelle_config.py --add  animal_mt
+````
+Running time: 2m41,742s
+
+- finally, run the analysis
+````bash
+get_organelle_from_assembly.py -F animal_mt -g Aip.contigs.gfa -t 10 -o animal_mt_out
+````
+> **Exercise:** visualize ```animal_mt_out/slimmed_assembly_graph.gfa``` and load ```animal_mt_out/slimmed_assembly_graph.csv``` to confirm the incomplete result.
+- If the result is nearly complete, you can try ```join_spades_fastg_by_blast.py``` to fill N-gaps in between contigs with a closely related reference.
