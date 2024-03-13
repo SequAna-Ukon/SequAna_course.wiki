@@ -12,7 +12,7 @@ This online cloud environment will mainly used for the scripting basic demonstra
 gitpod.io/#https://github.com/SequAna-Ukon/SequAna_course2024/
 ````
 
-If somehow, all previous were failed, we already give you access to SequAna's computational server: sequana_. connections details can be found [HERE.](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Connecting-to-SequAna's-computational-server:-SequAna_Students)
+If somehow, all previous were failed, we already give you access to SequAna's computational server: SequAna_Students. connections details can be found [HERE.](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Connecting-to-SequAna_Students'-computational-server:-sequana)
 
 ##  Bash scripting introduction
 
