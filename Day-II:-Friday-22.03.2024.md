@@ -64,6 +64,9 @@ Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot
 
 - We will Use [NanoPlot](https://github.com/wdecoster/NanoPlot) to test the quality of the sequencing read. 
 
+````bash
+conda activate qc_env
+````
 Running time: 25m47,291s 
 
 ````bash
