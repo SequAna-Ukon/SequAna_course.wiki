@@ -29,7 +29,7 @@ Assess the quality of the raw nanopore reads using tools like FastQC or NanoPlot
 - We will Use [NanoPlot](https://github.com/wdecoster/NanoPlot) to test the quality of the sequencing read. 
 
 ````bash
-conda activate qc_env
+mamba activate qc_env
 ````
 Running time: 25m47,291s 
 
@@ -75,18 +75,19 @@ gzip [clean_reads].fq
 -  we need first to compute the histogram of k-mer frequencies. For this we will use [KMC](http://sun.aei.polsl.pl/REFRESH/index.php?page=projects&project=kmc&subpage=download), but you can use [jellyfish](http://www.genome.umd.edu/jellyfish.html).
 
 ````bash
+mamba activate kmer_env
 mkdir tmp
 
-ls ../../raw_ONT/20240206_Apo_Aip_02/Apo_fastq_pass.fastq.gz > FILES
-./software/KMC/bin/kmc -k21 -t50 -m64 -ci1 -cs10000 @FILES kmcdb tmp
-./software/KMC/bin/kmc_tools transform kmcdb histogram kmcdb_k21.hist -cx10000
+ls Aip_sub_400K.fastq.gz > FILES
+../Results/Kmer/software/KMC/bin/kmc -k21 -t10 -m64 -ci1 -cs10000 @FILES kmcdb tmp
+../Results/Kmer/software/KMC/bin/kmc_tools transform kmcdb histogram kmcdb_k21.hist -cx10000
 ````
 - The next step is to  run the modeling with the R script ```genomescope.R```
 ````bash 
-./software/genomescope2.0/genomescope.R -i kmcdb_k21.hist -o Aip_ONT_GS -k 21
+../Results/Kmer/software/genomescope2.0/genomescope.R -i kmcdb_k21.hist -o Aip_ONT_GS -k 21
 ````
  
-> **Exercise:** Download the output folder ```Aip_ONT_GS``` and dicuss the plots.
+> **Exercise:** Download the output folder ```Aip_ONT_GS``` from the ```Results/Kmer``` directory and dicuss the plots.
 
 
 # De-novo assembly using ONT reads
@@ -100,36 +101,40 @@ We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task
 - we going to try three different setups for flye and let's see the differences
 > **Exercise:** Double-check the log file for each run. Go to the software page and try to understand the difference between the three options.
 
+````bash
+mamba activate assem_env
+````
+
 Running time: 156m9,730s
 
 ````bash
-flye --nano-hq  Apo_aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_hq --scaffold -t 10
+flye --nano-hq  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_hq --scaffold -t 10
 ````
 Running time: 185m47,878s
 ````bash
-flye --nano-corr  Apo_aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_corr --scaffold -t 10
+flye --nano-corr  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_corr --scaffold -t 10
 ````
 
 Running time: 184m37,942s
 
 ````bash
-flye --nano-raw  Apo_aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_raw --scaffold -t 10
+flye --nano-raw  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_raw --scaffold -t 10
 ````
 
 
 - It's recommended to use different assemblers on your data to compare assembles, CANU, Unicycler, or MaSuRCA are popular options but I will try a new interesting option NECAT
 
 ## [NECAT](https://github.com/xiaochuanle/NECAT)
-- The software installed from the source and placed in the path ```/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/```
+- The software installed from the source and placed in the path ```/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/```
 - first, we need to create a configuration file
 
 ````bash
-/ONT/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl config aip_config.txt 
+/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl config aip_config.txt 
 ````
 - you need to edit the following information using any text editor
 ````bash
 PROJECT=Aip_NECAT
-ONT_READ_LIST=/ONT/Results/Assembly/read_list.txt
+ONT_READ_LIST=/bio16840/Results/Assembly/read_list.txt
 GENOME_SIZE=275000000
 THREADS=10
 MIN_READ_LENGTH=1000
