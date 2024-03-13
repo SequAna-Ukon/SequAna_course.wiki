@@ -1,4 +1,4 @@
-# Part 1: Command Line interface (CLI)
+# Command Line interface (CLI)
 ## Requirements
 You should already be familiar with working in bash on the command line.
 See [HERE](https://rnabio.org/module-00-setup/0000/08/01/Unix/) for an excellent resource.
@@ -67,7 +67,7 @@ man ln
 ```
 </details>
 
-# Part 2: Using package managers to install programs
+# Using package managers to install programs
 
 ## Installing software in your directory
 
