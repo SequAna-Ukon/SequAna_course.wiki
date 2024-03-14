@@ -122,7 +122,7 @@ flye --nano-raw  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_raw --sca
 ````
 
 
-- It's recommended to use different assemblers on your data to compare assembles, CANU, Unicycler, or MaSuRCA are popular options but I will try a new interesting option NECAT
+- It's recommended to use different assemblers on your data to compare assembles, CANU, Unicycler, or MaSuRCA are popular options but I will run CANU and try a new assembler NECAT
 
 ## [NECAT](https://github.com/xiaochuanle/NECAT)
 - The software installed from the source and placed in the path ```/home/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/```
