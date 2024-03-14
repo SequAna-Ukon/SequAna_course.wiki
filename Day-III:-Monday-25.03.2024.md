@@ -250,7 +250,7 @@ blobtools view --remote aip_btk_be
 
 - if the assembly graph file is not available, then you need to convert it from the assembly file (.fasta) 
 ````bash
-gfastats ../Results/Assembly/Aip_canu/Aip.contigs.fasta -o gfa > Aip.contigs.gfa
+gfastats ../Results/Assembly/aip_flye_raw/assembly.fasta -o gfa > Aip.contigs.gfa
 ````
 - You need to re-activate the assembly environment once again, then configure the tool as we search for Animal mitogenome
 
