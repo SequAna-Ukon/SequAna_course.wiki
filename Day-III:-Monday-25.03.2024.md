@@ -79,7 +79,7 @@ mamba activate kmer_env
 mkdir tmp
 
 ls Aip_sub_400K.fastq.gz > FILES
-../Results/Kmer/software/KMC/bin/kmc -k21 -t10 -m64 -ci1 -cs10000 @FILES kmcdb tmp
+../Results/Kmer/software/KMC/bin/kmc -k21 -m64 -ci1 -cs10000 @FILES kmcdb tmp
 ../Results/Kmer/software/KMC/bin/kmc_tools transform kmcdb histogram kmcdb_k21.hist -cx10000
 ````
 - The next step is to  run the modeling with the R script ```genomescope.R```
@@ -108,17 +108,17 @@ mamba activate assem_env
 Running time: 156m9,730s
 
 ````bash
-flye --nano-hq  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_hq --scaffold -t 10
+flye --nano-hq  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_hq --scaffold
 ````
 Running time: 185m47,878s
 ````bash
-flye --nano-corr  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_corr --scaffold -t 10
+flye --nano-corr  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_corr --scaffold
 ````
 
 Running time: 184m37,942s
 
 ````bash
-flye --nano-raw  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_raw --scaffold -t 10
+flye --nano-raw  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_raw --scaffold
 ````
 
 
@@ -137,7 +137,7 @@ flye --nano-raw  Aip_clean.fq.gz --genome-size 275m --out-dir aip_flye_raw --sca
 PROJECT=Aip_NECAT
 ONT_READ_LIST=/home/bio16840/Abdo/read_list.txt
 GENOME_SIZE=275000000
-THREADS=10
+THREADS=1
 MIN_READ_LENGTH=1000
 ````
 
@@ -168,7 +168,7 @@ Running time: 4m30,344s
 Running time: 310m6,996s
 
 ````bash
-canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct -assemble Aip_clean.fq.gz gridOptions="--cpus=10"
+canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct -assemble Aip_clean.fq.gz gridOptions="--cpus=1"
 ````
 # Genome assembly assessment
 ````bash
@@ -263,7 +263,7 @@ Running time: 2m41,742s
 - finally, run the analysis
 
 ````bash
-get_organelle_from_assembly.py -F animal_mt -g ../Results/Assembly/Aip.contigs.gfa -t 10 -o animal_mt_out
+get_organelle_from_assembly.py -F animal_mt -g ../Results/Assembly/Aip.contigs.gfa -o animal_mt_out
 ````
 > **Exercise:** visualize ```animal_mt_out/slimmed_assembly_graph.gfa``` and load ```animal_mt_out/slimmed_assembly_graph.csv``` to confirm the incomplete result.
 - If the result is nearly complete, you can try ```join_spades_fastg_by_blast.py``` to fill N-gaps in between contigs with a closely related reference.
