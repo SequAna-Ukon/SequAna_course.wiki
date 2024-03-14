@@ -87,7 +87,7 @@ samtools merge Aip_RNASeqAll.STAR.bam SRR10546810_Aligned.sortedByCoord.out.bam 
 ````bash
 samtools flagstat -@10 [file].bam
 ````
-### Preparing expression evidence based on StringTie  
+### Preparing expression evidence based on [StringTie2](https://ccb.jhu.edu/software/stringtie/)  
 
 Running time: 15m28.159s
 ````bash
