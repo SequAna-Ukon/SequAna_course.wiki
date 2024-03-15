@@ -117,7 +117,7 @@ This script is a wrapper for will use RNASeq data to train Augustus including ge
 
 Running time: 723m51,407s
 ````bash
-funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 1 --memory 100G
+funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 1 --memory 1G
 ````
 ## Gene prediction
 - Now, let's run the gene prediction by implementing the prepared evidences. 
