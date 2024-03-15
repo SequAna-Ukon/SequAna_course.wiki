@@ -48,7 +48,7 @@ grep '>' Aip_RE.fasta | sed -r 's/.+#//' | sed -r 's/\s+.+//' | sort | uniq -c
 Running time: 56m8,409s
 
 ````bash
-docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -lib Aip_RE_DB.fasta -pa 50 -norna -xsmall -dir RE_mask
+docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -lib Aip_RE_DB.fasta -pa 1 -norna -xsmall -dir RE_mask
 ````
 
 # Gene prediction and functional annotation using [funannotate](https://funannotate.readthedocs.io/en/latest/).
@@ -91,7 +91,7 @@ samtools flagstat -@10 [file].bam
 
 Running time: 15m28.159s
 ````bash
-stringtie -p 50 -o Aip_RNASeqAll.Stringtie.gtf Aip_RNASeqAll.STAR.bam
+stringtie -p 10 -o Aip_RNASeqAll.Stringtie.gtf Aip_RNASeqAll.STAR.bam
 ````
 - you can get the gtf file details "optional" using:
 
@@ -117,7 +117,7 @@ This script is a wrapper for will use RNASeq data to train Augustus including ge
 
 Running time: 723m51,407s
 ````bash
-funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 50 --memory 100G
+funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 1 --memory 100G
 ````
 ## Gene prediction
 - Now, let's run the gene prediction by implementing the prepared evidences. 
@@ -125,7 +125,7 @@ funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species
  
 Running time: 440m59,049s
 ````bash
-funannotate predict -i ../Repeats/RE_mask/Aip_final.fasta.masked -s "Aiptasia sp" -o funannotate_Aip --name Aip --rna_bam Aip_RNASeqAll.STAR.bam --stringtie Aip_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Aiptasia.faa --transcript_evidence Aip_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 50
+funannotate predict -i ../Repeats/RE_mask/Aip_final.fasta.masked -s "Aiptasia sp" -o funannotate_Aip --name Aip --rna_bam Aip_RNASeqAll.STAR.bam --stringtie Aip_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Aiptasia.faa --transcript_evidence Aip_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 1
 ````
 
 - add UTR
@@ -133,7 +133,7 @@ funannotate predict -i ../Repeats/RE_mask/Aip_final.fasta.masked -s "Aiptasia sp
 Running time: 897m8,114s
 
 ````bash
-funannotate update -i funannotate_Aip --cpus 50
+funannotate update -i funannotate_Aip --cpus 1
 ````
 
 
