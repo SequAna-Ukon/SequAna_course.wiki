@@ -8,9 +8,11 @@ It can filter on the significance of (e)nrichment or (p)urification. it can repo
 
 Running time: 2m20,394s 
 ````bash
-find_enrichment.py study.txt population.txt association.txt --pval=0.05 --method=fdr_bh --pval_field=fdr_bh --outfile=Aip_goatool.tsv
+mamba activate enrich_env
+find_enrichment.py ../Results/Enrichment/study.txt ../Results/Enrichment/population.txt ../Results/Enrichment/association.txt --pval=0.05 --method=fdr_bh --pval_field=fdr_bh --outfile=Aip_goatool.tsv
 ````
 Where:
+
 ```
 study.txt               # the predicted protein id in a study, I will use all annotated proteins with GO term but you could use any subset 
 population.txt          # all predicted protein id names.  
@@ -28,7 +30,7 @@ association.txt         # an association file that maps a protein id names to a 
 
 ### [topGO](https://bioconductor.org/packages/release/bioc/html/topGO.html)
 
-topGO is a popular R Bioconductor package that provides tools for testing GO terms while accounting for the topology of the GO graph. Different test statistics and different methods for eliminating local similarities and dependencies between GO terms can be implemented and applied. I find [THIS](https://github.com/lyijin/topGO_pipeline/tree/master?tab=readme-ov-file) pipeline with ready-to-use scripts but I never tr it. 
+topGO is a popular R Bioconductor package that provides tools for testing GO terms while accounting for the topology of the GO graph. Different test statistics and different methods for eliminating local similarities and dependencies between GO terms can be implemented and applied. I find [THIS](https://github.com/lyijin/topGO_pipeline/tree/master?tab=readme-ov-file) pipeline with ready-to-use scripts but I never try it. 
 
 - Another handy tool to summarize and visualize the produced long lists of Gene Ontology terms is [REVIGO](http://revigo.irb.hr/). 
 
@@ -56,7 +58,7 @@ The OMA (“Orthologous MAtrix”) project is a method and database for the infe
 
 - As usual, i run it to compare our assembly and the available annotated genome, as the tool requires the total predicted proteins and there is only one genome ```Aiptasia genome 1.1``` with the protein dataset available then I will use the different protein datasets of the same genome inferred from annotation source GenBank ```GCA_001417965.1``` and RefSeq ```GCF_001417965.1``` and i place the results on ```Comparative``` directory
 
-- Here is the best installation way for your reference but as usual i place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
+- Here is the best installation way for your reference but as usual I place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
 
 ````bash
 git clone https://github.com/DessimozLab/FastOMA.git
@@ -74,6 +76,7 @@ Running time: 1h 4m 26s
 ````bash
 nextflow run ../software/FastOMA/FastOMA.nf --input_folder in_folder --output_folder Aip_OMA
 ````
+
 > **Exercise:** Download the output file ```Aip_OMA``` from the server and investigate the results.
 
 ### [funnanotate compare](https://funannotate.readthedocs.io/en/latest/compare.html)
@@ -104,7 +107,7 @@ tool](https://github.com/smirarab/ASTRAL/tree/MP) can be used for estimating a s
 
 #### II. The supermatrix approach
 
-It's the most popular approach, sometimes referred also as the Single-copy genes or phylogenomic approach. In this approach, the Single-copy
+It's the most popular approach, sometimes referred also as the single-copy genes or phylogenomic approach. In this approach, the Single-copy
 genes are aligned and concatenated into a supermatrix, which is analyzed to produce the species tree. Routinely, the identified BUSCO single-copy genes in all studied species can be used for this approach. The BUSCO developers provide [phylogenomics scripts](https://gitlab.com/ezlab/busco_usecases/-/tree/master/phylogenomics?ref_type=heads)to benchmark this analysis. Also, other interesting pipelines are available such as [BUSCO2Tree](https://github.com/niconm89/BUSCO2Tree) and [BUSCO Phylogenomics](https://github.com/jamiemcg/BUSCO_phylogenomics). Recently, a web-based tool also became available [BuscoPhylo](https://buscophylo.inra.org.ma/)
 
 
@@ -118,7 +121,9 @@ Usually, this is done for the genes of interesting and/or significant biological
 - You need to align the sequences of interest first using [Mafft](https://mafft.cbrc.jp/alignment/software/) or any other software.
 
 ````bash
-mafft --thread 10 --auto Aip_HOGD0437242.faa > Aip_HOGD0437242.fas
+mamba activate phylo_env
+
+mafft --thread 1 --auto ../Results/Phylogeny/Aip_HOGD0437242.faa > Aip_HOGD0437242.fas
 ````
 - It is necessary to infer the phylogeny based on the conserved regions. Homologous proteins can include some unaligned regions which are not inherited, and some other regions that may have evolved so fast that the correct multiple alignments will be difficult to infer. To remove these poorly aligned regions, the software [trimAl](http://trimal.cgenomics.org/) will be used.
 
@@ -128,7 +133,7 @@ trimal -in Aip_HOGD0437242.fas -out Aip_HOGD0437242.phy -phylip -gappyout
 - Phylogenetic Inference, For a robust phylogenetic analysis, more sequences standing for a wide range of taxonomic groups with a balanced number of sequences from each group are recommended practices. I used [IQ-TREE](http://www.iqtree.org/) it's the most popular software for this.
 
 ````bash
-iqtree2 -s Aip_HOGD0437242.phy -m TEST -bb 1000 -nt AUTO
+iqtree2 -s Aip_HOGD0437242.phy -m TEST -bb 1000 -nt 1
 ````
 Running time: 28m59,543s
 > **Exercise:** Visualize the computed tree file ```Aip_HOGD0437242.treefile``` on ```Phylogeny``` using 
