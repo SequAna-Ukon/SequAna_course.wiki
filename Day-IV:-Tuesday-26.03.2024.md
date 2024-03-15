@@ -117,7 +117,7 @@ This script is a wrapper for will use RNASeq data to train Augustus including ge
 
 Running time: 723m51,407s
 ````bash
-funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 1 --memory 1G
+funannotate train -i Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 10 --memory 50G
 ````
 ## Gene prediction
 - Now, let's run the gene prediction by implementing the prepared evidences. 
@@ -125,7 +125,7 @@ funannotate train -i ../Genome_Eval/Aip_final.fasta -o funannotate_Aip --species
  
 Running time: 440m59,049s
 ````bash
-funannotate predict -i ../Repeats/RE_mask/Aip_final.fasta.masked -s "Aiptasia sp" -o funannotate_Aip --name Aip --rna_bam Aip_RNASeqAll.STAR.bam --stringtie Aip_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Aiptasia.faa --transcript_evidence Aip_RNASeqAll.transcripts.fasta  --organism other --busco_db metazoa --min_protlen 100 --cpus 1
+funannotate predict -i RE_mask/Aip_final.fasta.masked -s "Aiptasia sp" -o funannotate_Aip --name Aip --rna_bam ../Results/Annotation/Aip_RNASeqAll.STAR.bam --stringtie ../Results/Annotation/Aip_RNASeqAll.Stringtie.gtf --protein_evidence ../Results/Annotation/uniprot_Aiptasia.faa --transcript_evidence ../Results/Annotation/Aip_RNASeqAll.transcripts.fasta  --organism other --database ../Results/Annotation/software/ --busco_db metazoa --min_protlen 100 --cpus 10
 ````
 
 - add UTR
@@ -139,7 +139,9 @@ funannotate update -i funannotate_Aip --cpus 1
 
 ### QC of the gene prediction 
 
-- get the prediction details from annotation file (gff3)
+> **Exercise:** Since it's not possible to reproduce the previous commands due to time and computational resource limitations, we going to work on the results that i produced earlier ```Results/Annotation/funannotate_Aip```. Copy it in your directory
+
+- Get the prediction details from the annotation file (gff3)
 
 ````bash
 grep -v "#" funannotate_Aip/update_results/Aiptasia_sp.gff3  | cut -f3 | sort | uniq -c
@@ -171,7 +173,7 @@ generate_plot.py -wd funannotate_Aip/BUSCO_summaries/
 Running time: 49m10,758s
 
 ````bash
-software/phobius/phobius.pl -short funannotate_Aip/update_results/Aiptasia_sp.proteins.fa > funannotate_Aip/phobius.results.txt
+../Results/Annotation/software/phobius/phobius.pl -short funannotate_Aip/update_results/Aiptasia_sp.proteins.fa > phobius.results.txt
 ````
 
 - IterProScan
@@ -194,7 +196,7 @@ emapper.py --cpu 10 -m mmseqs --data_dir software/  -i funannotate_Aip/update_re
 Running time: 20m23,667s
 
 ````bash
-funannotate annotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --eggnog funannotate_Aip/Aip_eggnog.emapper.annotations --iprscan funannotate_Aip/annotate_misc/iprscan.xml --phobius funannotate_Aip/phobius.results.txt --cpus 50
+funannotate annotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --eggnog funannotate_Aip/Aip_eggnog.emapper.annotations --iprscan funannotate_Aip/annotate_misc/iprscan.xml --phobius funannotate_Aip/phobius.results.txt --cpus 1
 ````
 - Congrats, now you have a fully functionally annotated genome.
 
@@ -204,14 +206,15 @@ funannotate annotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --
 
 # Searching and Downloading Genome Data using [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets)
 
-- NCBI released this new database [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets), as a one-stop shop for finding, browsing, and downloading genomic sequences, annotations, and metadata. The database has a CL version which makes retrieving big data is possible
+- NCBI released this new database [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets), as a one-stop shop for finding, browsing, and downloading genomic sequences, annotations, and metadata. The database has a CL version which makes retrieving big data possible.
 
 ### Get genome metadata
 
 ````bash
+mamba activate compar_env
 datasets summary genome taxon "Exaiptasia diaphana" 
 ````
-- let's have the output in more human-readable style
+- let's have the output in a more human-readable style
 ````bash
 datasets summary genome taxon "Exaiptasia diaphana"  --as-json-lines | dataformat tsv genome --fields accession,assminfo-name,annotinfo-name,annotinfo-release-date,organism-name
 
