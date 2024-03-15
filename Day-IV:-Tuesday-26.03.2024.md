@@ -18,7 +18,7 @@ funannotate sort -i Aip.clean.fna -o Aip_final.fasta -b Aip
 Running time: 1112m56,368s
 ````bash
 mamba activate RE_env
-docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Aip_final.fasta --threads 10
+docker run -v $PWD:/in -w /in oushujun/edta:2.0.0 EDTA.pl --genome Aip_final.fasta
 ````
 ### [RepeatModeler](https://github.com/Dfam-consortium/TETools)
 - This is the most used tool, sometimes it's not very informative for non-model organisms.
@@ -27,7 +27,7 @@ Running time: 2524m40,733s
 ````bash
 docker run -v $PWD:/in -w /in dfam/tetools:latest BuildDatabase -name Aip Aip_final.fasta
 
-docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatModeler -database Aip -LTRStruct -threads 30
+docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatModeler -database Aip -LTRStruct
 
 ````
 
