@@ -203,10 +203,9 @@ For the second round, i used the new [nextflow pipeline](https://pipelines.tol.s
 
 - converts sequencing data to CRAM format
 ````bash
-minimap2 -ax map-ont Results/Assembly/Aip_canu/Aip.contigs.fasta raw_ONT/20240206_Apo_Aip_02/Apo_fastq_pass.fastq.gz -t 40 | samtools view -@ 40 -b - > aligned_reads.bam
-samtools sort aligned_reads.bam -o sorted_aligned_reads.bam
-samtools index sorted_aligned_reads.bam
-samtools view -@ 40 -T Results/Assembly/Aip_canu/Aip.contigs.fasta -C -o Aip.cram sorted_aligned_reads.bam
+minimap2 -ax map-ont assembly.fasta raw_ONT/20240206_Apo_Aip_02/Apo_fastq_pass.fastq.gz -t 10 | samtools sort -@10 -O BAM -o coverage.bam -
+samtools index coverage.bam
+samtools view -@ 10 -T assembly.fasta -C -o Aip.cram coverage.bam
 ````
 - Prepare a metadata [.yaml] [file](https://github.com/SequAna-Ukon/SequAna_course2024/blob/main/Aip.yaml)  
 
@@ -217,7 +216,7 @@ samtools view -@ 40 -T Results/Assembly/Aip_canu/Aip.contigs.fasta -C -o Aip.cra
 
 Running time: 6h 20m 32s
 ````bash
-nextflow run blobtoolkit/main.nf -profile docker --input aip.csv --fasta /home/sharafa/ONT/Aip.contigs.fasta --yaml /home/sharafa/ONT/aip.yaml --accession Aip --taxon "Aiptasia sp" --taxdump /share/databases/taxdump --blastp /share/databases/uniprot/reference_proteomes.dmnd --blastn /share/databases/20230316_ncbi/nt/ --blastx /share/databases/uniprot/reference_proteomes.dmnd
+nextflow run blobtoolkit/main.nf -profile docker --input aip.csv --fasta assembly.fasta --yaml aip.yaml --accession Aip --taxon "Aiptasia sp" --taxdump taxdump --blastp reference_proteomes.dmnd --blastn ncbi/nt/ --blastx eference_proteomes.dmnd
 ````
 - it's a computational-extensive analysis so i did it for you but You still need to view the data, i will start hosting the data and all what you need to do is:
 
