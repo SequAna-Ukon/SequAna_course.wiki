@@ -19,7 +19,7 @@
 ||15:30 - 18:00|Introduction to nf-core|Mr. Christopher Hakkaart|Developer Advocate at Seqera|[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)/[Practical](https://training.nextflow.io/)|
 |[DAY III:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024) Monday 25.03.2024|9:00 - 10:45|Principles of genome assembly|Prof. Jean-François Flot|Group Leader, Université libre de Bruxelles (ULB), Brussels, Belgium|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
 ||10:45 - 11:00|Break|||
-||11:00 - 11:45|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024#part-3-sequencing-reads-pre-processing-and-quality-control)|
+||11:00 - 11:45|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#sequencing-reads-pre-processing-and-quality-control)|
 ||11:45 - 12:30|lunch|||
 ||12:30 - 13:00|Genome k-mer profiling |Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#genome-kmer-profiling)|
 ||13:00 - 13:45|De-novo assembly using Oxford Nanopore sequencing reads|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#de-novo-assembly-using-ont-reads)|
