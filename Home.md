@@ -4,7 +4,7 @@
 |[DAY I:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-I:-Thursday-21.03.2024) Thursday 21.03.2024|9:00 - 9:15|Opening |Prof. Christian Voolstra|SequAna Director |lecture|
 ||9:15 - 10:00|Course instructions|SequAna's Instructors||lecture|
 ||10:00 - 10:15|Break|||
-||10:15 - 11:00|Design of a genome sequencing experiment|Mr. Acclaim Moila​​​​|Applications Specialist , inqaba biotech, South Africa  |lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/3861276555?pwd=dkZEYTkvR1dDLzdRQkhHcGxDeTNiUT09&omn=97992862552)|
+||10:15 - 11:00|Design of a genome sequencing experiment|Dr. Abdoallah Sharaf|SequAna Bioinformatician |lecture|
 ||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Nicolai Stoye|Senior Account Manager, Oxford Nanpore|lecture|
 ||11:45 - 12:30|lunch|||
 ||12:30 - 13:30|Working on the command line interface (CLI) and using package managers to install programs|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-I:-Thursday-21.03.2024)|
