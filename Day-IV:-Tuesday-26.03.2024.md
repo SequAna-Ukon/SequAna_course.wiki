@@ -203,6 +203,21 @@ funannotate annotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --
 > **Exercise:** Investigate the final annotations files on the directory ```annotate_results```
 
 # ENA Standards and Submission
+Maira will run her own practice, all the material can be found in [THIS](https://drive.google.com/drive/u/0/folders/14FmCYEkORROpVWMtMuTmsKeb37EaB8sb) drive folde
+
+
+All the practical instructions are in the Workshop_exercises.docx file in the Practical folder. I should be around for some of the practical and will eventually drop off so would be good if anyone present there could try this out beforehand. I am running another workshop this morning so my only request is to not use the Webin accounts between 11:30 and 2pm CET time today just so nothing crashes during the workshop.
+
+To successfully complete this practical, the participants will need:
+
+Java: https://www.java.com/en/download/
+
+Webin-CLI: https://github.com/enasequence/webin-cli/releases/tag/7.1.1
+
+on their computers.
+
+
+
 
 # Searching and Downloading Genome Data using [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets)
 
