@@ -1,3 +1,5 @@
+© 2024 Abdoallah Sharaf
+
 We will perform much of our analyses on SequAna_Students's
 computational server that is creatively named 'SequAna_Students'.
 
