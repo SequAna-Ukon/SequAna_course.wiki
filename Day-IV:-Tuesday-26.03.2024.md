@@ -1,3 +1,5 @@
+© 2024 Abdoallah Sharaf
+
 # Identification and masking of DNA repeats 
 
 - We Identify repeats in Ahemp using RepeatModeler and EDTA, to confirm the repeats percentages.
