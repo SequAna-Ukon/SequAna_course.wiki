@@ -1,3 +1,5 @@
+© 2024 Abdoallah Sharaf
+
 - After installing Funannotate through Conda, the first thing to do is set up the databases.
 ````bash
 funannotate setup -b metazoa -d funannotate_DB/
