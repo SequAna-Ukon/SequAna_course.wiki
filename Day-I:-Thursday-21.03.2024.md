@@ -1,3 +1,4 @@
+© 2024 Abdoallah Sharaf
 # Command Line interface (CLI)
 ## Requirements
 You should already be familiar with working in bash on the command line.
