@@ -1,3 +1,4 @@
+© 2024 Abdoallah Sharaf
 # Querying genome metadata and sequencing projects using GoaT
 This session will give you a hands-on opportunity to learn how the Genomes on a Tree (GoaT) database is used to extract genomic information, including estimates for a wide range of genome features (e.g. chromosome number and genome size), as well as sequencing status of genome sequencing projects globally.
 
