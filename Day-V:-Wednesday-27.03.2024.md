@@ -1,3 +1,5 @@
+© 2024 Abdoallah Sharaf
+
 # Functional Enrichment Analysis
 ### [goatools](https://github.com/tanghaibao/goatools)
 
