@@ -1,3 +1,4 @@
+© 2024 Abdoallah Sharaf
 ## basic shell scripting commands
 - present directory
 ````bash
