@@ -1,3 +1,5 @@
+© 2024 Abdoallah Sharaf
+
 # Sequencing reads pre-processing and quality control
 - Starting from today, we going to work on SequAna server.
  
