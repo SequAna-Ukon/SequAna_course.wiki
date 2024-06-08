@@ -121,10 +121,10 @@ Running time: 723m51,407s
 ````bash
 funannotate train -i Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 10 --memory 50G
 ````
-- In case of the long reads only
+- In the case of the long reads only
 
 ````bash
-funannotate train -i AiptasiaF003_V1.fasta -o funannotate_Aip_lRNA --species "Aiptasia sp" --nanopore_cdna Aip_lRNA.transcripts.fasta --nanopore_mrna ../sym.fastq.gz --cpus 60 --memory 100G
+funannotate train -i AiptasiaF003_V1.fasta -o funannotate_Aip_lRNA --species "Aiptasia sp" --nanopore_cdna Aip_lRNA.transcripts.fasta --cpus 60 --memory 100G
 ````
 - of course you can both if they are avaliable
 
