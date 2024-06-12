@@ -121,12 +121,6 @@ Running time: 723m51,407s
 ````bash
 funannotate train -i Aip_final.fasta -o funannotate_Aip --species "Aiptasia sp" -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --cpus 10 --memory 50G
 ````
-- In the case of the long reads only
-
-````bash
-funannotate train -i AiptasiaF003_V1.fasta -o funannotate_Aip_lRNA --species "Aiptasia sp" --nanopore_cdna Aip_lRNA.transcripts.fasta --cpus 60 --memory 100G
-````
-- of course you can both if they are avaliable
 
 ## Gene prediction
 - Now, let's run the gene prediction by implementing the prepared evidences. 
@@ -172,6 +166,24 @@ cp funannotate_Aip/Aip_busco_meta/short_summary.*.txt funannotate_Aip/BUSCO_summ
 generate_plot.py -wd funannotate_Aip/BUSCO_summaries/
 ````
 > **Exercise:** compares the scores with the genome one
+
+- In the case of the RNA long read avaliability
+
+````bash
+funannotate train -i AiptasiaF003_V1.fasta -o funannotate_Aip_lRNA -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --species "Aiptasia sp" --cpus 60 --memory 100G 
+
+funannotate train -i AiptasiaF003_V1.fasta -o funannotate_Aip_lRNA --species "Aiptasia sp" --nanopore_mrna Aip_lRNA.transcripts.fasta  --cpus 60 --memory 100G 
+
+funannotate predict -i RE_mask/AiptasiaF003_V1.fasta.masked -s "Exaiptasia diaphna" -o funannotate_Aip_lRNA --name Aip --stringtie Aip_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Aiptasia.faa --transcript_evidence Aip_RNASeqAll.transcripts.fasta  --organism other --database ./funannotate_DB/ --busco_db metazoa --trnascan tRNA/trnascan_final.out --min_protlen 100 --cpus 60
+
+funannotate update -i funannotate_Aip_lRNA --cpus 60
+
+funannotate species -s aiptasia_sp -a funannotate_Aip_lRNA/predict_results/aiptasia_sp.parameters.json
+````
+
+
+
+
 
 ## Functional annotation
 
