@@ -180,7 +180,7 @@ generate_plot.py -wd funannotate_Aip/BUSCO_summaries/
 ````bash
 funannotate train -i AiptasiaF003_V1.fasta -o funannotate_Aip_lRNA -l Aip_RNASeqAll_1.fq -r Aip_RNASeqAll_2.fq --species "Exaiptasia diaphana" --cpus 60 --memory 100G 
 
-funannotate train -i AiptasiaF003_V1.fasta -o funannotate_Aip_lRNA --species "Exaiptasia diaphana" --nanopore_mrna Aip_lRNA.transcripts.fasta  --cpus 60 --memory 100G 
+funannotate train -i AiptasiaF003_V1.fasta -o funannotate_Aip_lRNA --species "Exaiptasia diaphana" --nanopore_mrna apo_F003_trans_filtered.fastq.gz  --cpus 60 --memory 100G 
 
 funannotate predict -i RE_mask/AiptasiaF003_V1.fasta.masked -s "Exaiptasia diaphna" -o funannotate_Aip_lRNA --name Aip --stringtie Aip_RNASeqAll.Stringtie.gtf --protein_evidence uniprot_Aiptasia.faa --transcript_evidence Aip_RNASeqAll.transcripts.fasta  --organism other --database ./funannotate_DB/ --busco_db metazoa --trnascan tRNA/trnascan_final.out --min_protlen 100 --cpus 60
 
