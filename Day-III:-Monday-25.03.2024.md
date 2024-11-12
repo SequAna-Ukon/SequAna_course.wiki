@@ -94,7 +94,7 @@ ls Aip_sub_400K.fastq.gz > FILES
 
 # De-novo assembly using ONT reads
 We will use [Flye assemblyer](https://github.com/fenderglass/Flye) for this task  
-- the Aiptasia genome size 394 Mega Base Pairs according to [Genomes on a Tree](https://goat.genomehubs.org/search?query=tax_name%28Aiptasia%29&result=taxon&includeEstimates=true&summaryValues=count&taxonomy=ncbi#tax_name(Aiptasia)) but this information based ansectory prediction. These following studes claims that it's arround 250-300 Mbp, i will consider the average 275 Mb
+- the Aiptasia genome size 394 Mega Base Pairs according to [Genomes on a Tree](https://goat.genomehubs.org/search?query=tax_name%28Aiptasia%29&result=taxon&includeEstimates=true&summaryValues=count&taxonomy=ncbi#tax_name(Aiptasia)) but this information based ansectory prediction. The following studes claims that it's arround 250-300 Mbp, i will consider the average 275 Mb
 
 - [Baumgarten](https://www.pnas.org/doi/epdf/10.1073/pnas.1513318112)
 - [Zimmermann](https://www.biorxiv.org/content/10.1101/2020.10.30.359448v1.full)
