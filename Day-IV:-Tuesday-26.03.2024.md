@@ -20,7 +20,7 @@ funannotate sort -i Aip.clean.fna -o Aip_final.fasta -b Aip
 Running time: 1112m56,368s
 ````bash
 mamba activate RE_env
-docker run -v $PWD:/in -w /in quay.io/biocontainers/edta:2.2.2--hdfd78af_0 EDTA.pl --genome Aip_final.fasta
+docker run -v $PWD:/in -w /in quay.io/biocontainers/edta:2.2.0--hdfd78af_0 EDTA.pl --genome Aip_final.fasta
 ````
 ### [RepeatModeler](https://github.com/Dfam-consortium/TETools)
 - This is the most used tool, sometimes it's not very informative for non-model organisms.
