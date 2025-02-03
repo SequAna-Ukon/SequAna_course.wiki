@@ -1,6 +1,6 @@
 © 2025 Abdoallah Sharaf
 
-# Nextflow!
+# Nextflow
 Let's be honest, running fastp once on each of the samples is super annoying. I guess we could generate a bash script to do it for us, but that would be pretty complicated and it would likely run in parallel, and we'd still have to manually take care of the directory structures for the results, and keep track of which versions of the software we used etc. etc. etc. And this was just for one bioinformatic tool! A typical pipeline may have upwards of 10 tools used in sequence, with the outputs combined in certain ways.
 
 What if I told you there was a better way?!
