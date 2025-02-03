@@ -10,7 +10,7 @@
 ||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Ibrahim Cemel|Senior Account Manager, Oxford Nanpore|lecture|
 ||11:45 - 12:45|lunch|||
 ||12:45 - 15:00|Practice on library prep strategies and sequencing|Ms. Anna Fiesinger|PhD student, Voolstra's Lab.|
-||15:30 - 15:15|Break|||
+||15:00 - 15:15|Break|||
 ||15:15 - 16:45|ENA Standards and Submission|Ms. Maira ihsan|User Support Bioinformatician, EMBL-EBI. UK|[lecture](https://docs.google.com/presentation/d/1_4c5qNQS77LAfBwPy2CSNNsX6hDh7K7H/edit)/[mini-practice](https://drive.google.com/drive/u/0/folders/135fd7Vym64wReIqPp-iZ4GHTt8bbAzF_)/[Zoom](https://uni-konstanz-de.zoom.us/j/93441127918?pwd=L2VqTjlpamNnUytDakNiK3hLeW5WUT09)|
 |[DAY II:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024) Friday 21.03.2025|9:45 - 11:15|Querying genome metadata and sequencing projects using GoaT|Dr. Cibele Sotero-Caio|Genomic Data Curator - Tree of Life Genomics, Welcome Sanger Institute, UK|[lecture](https://docs.google.com/presentation/d/1S4deT4LbYH1KesFjVVfTQUPCKxLFDqyNf2w47PdxRjE/edit#slide=id.p)/[mini-practice](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-II:-Friday-22.03.2024#querying-genome-metadata-and-sequencing-projects-using-goat)/[Zoom](https://uni-konstanz-de.zoom.us/j/93441127918?pwd=L2VqTjlpamNnUytDakNiK3hLeW5WUT09)|
 ||11:15 - 11:30|Break|||
