@@ -1,4 +1,4 @@
-# Program of the SequAna_course2024
+# Program of the SequAna_course2025
 © 2024 Abdoallah Sharaf
 
 |Day|Time (CET)|Session Title|instructor|Affiliation|Notes|
