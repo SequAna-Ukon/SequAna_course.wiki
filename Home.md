@@ -51,4 +51,4 @@
 ||13:45 - 14:00|Break|||
 ||14:00 -  14:45|FastOMA for homology exploration|Dr. Sina Majidian/Dr. Yannis Nevers|Postdoctoral Fellows, Dessimoz’s lab, University of Lausanne|[lecture](https://docs.google.com/presentation/d/1Z-IVkMHyln-UhzVwRSeJE8W4jm76ISKWuOVFvu9qylk/edit#slide=id.g2c6469605be_0_0)/[mini-practice](https://oma-stage.vital-it.ch/oma/academy/)/[Zoom](https://uni-konstanz-de.zoom.us/j/93441127918?pwd=L2VqTjlpamNnUytDakNiK3hLeW5WUT09)|
 ||14:45 - 15:30|Troubleshooting session with all the participants.|SequAna's Instructors||
-||15:30 - 16:00|Closing.|Prof. Christian Voolstra|SequAna Director |
+||15:30 - 16:00|Closing|Prof. Christian Voolstra|SequAna Director |
