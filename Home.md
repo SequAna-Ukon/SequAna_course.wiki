@@ -6,8 +6,8 @@
 |[DAY I](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-I:-Thuresday-20.03.2025): Thursday 20.03.2025|9:00 - 9:15|Opening |Prof. Christian Voolstra|SequAna Director |lecture|
 ||9:15 - 10:00|Course instructions|SequAna's Instructors||lecture|
 ||10:00 - 10:15|Break|||
-||10:15 - 11:00|Design of a genome sequencing experiment|Dr. Abdoallah Sharaf|Field Applications Scientist, Oxford Nanopore |[lecture](https://prezi.com/view/T6SYkAbeLQanDOwNh5lC/)|
-||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Ibrahim Cemel|Senior Account Manager, Oxford Nanpore|lecture|
+||10:15 - 11:00|Design of a genome sequencing experiment|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[lecture](https://prezi.com/view/T6SYkAbeLQanDOwNh5lC/)|
+||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Ibrahim Cemel|Field Applications Scientist, Oxford Nanopore|lecture|
 ||11:45 - 12:45|lunch|||
 ||12:45 - 15:00|Practice on library prep strategies and sequencing|Ms. Anna Fiesinger|PhD student, Voolstra's Lab.|
 ||15:00 - 15:15|Break|||
