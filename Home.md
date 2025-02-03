@@ -6,7 +6,7 @@
 |[DAY I:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-I:-Thursday-21.03.2024) Thursday 20.03.2025|9:00 - 9:15|Opening |Prof. Christian Voolstra|SequAna Director |lecture|
 ||9:15 - 10:00|Course instructions|SequAna's Instructors||lecture|
 ||10:00 - 10:15|Break|||
-||10:15 - 11:00|Design of a genome sequencing experiment|Dr. Abdoallah Sharaf|Field Applications Scientist, Oxford Nanpore |[lecture](https://prezi.com/view/T6SYkAbeLQanDOwNh5lC/)|
+||10:15 - 11:00|Design of a genome sequencing experiment|Dr. Abdoallah Sharaf|Field Applications Scientist, Oxford Nanopore |[lecture](https://prezi.com/view/T6SYkAbeLQanDOwNh5lC/)|
 ||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Ibrahim Cemel|Senior Account Manager, Oxford Nanpore|lecture|
 ||11:45 - 12:45|lunch|||
 ||12:45 - 15:00|Practice on library prep strategies and sequencing|Ms. Anna Fiesinger|PhD student, Voolstra's Lab.|
@@ -25,7 +25,7 @@
 ||10:45 - 11:00|Break|||
 ||11:00 - 11:45|Introduction to nf-core|Dr. Abdoallah Sharaf|SequAna Bioinformatician|[Practical](https://training.nextflow.io/)|
 ||11:45 - 12:30|lunch|||
-||12:30 - 13:15|sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#sequencing-reads-pre-processing-and-quality-control)|
+||12:30 - 13:15|Sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#sequencing-reads-pre-processing-and-quality-control)|
 ||13:15 - 13:30|Break|||
 ||13:30 - 14:15|Genome k-mer profiling |Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-III:-Monday-25.03.2024#genome-kmer-profiling)|
 ||14:15 - 15:30|Break|||
