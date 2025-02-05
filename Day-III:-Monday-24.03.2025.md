@@ -7,7 +7,7 @@ What if I told you there was a better way?!
 
 There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.html).
 
-## Hello Nextflow
+### Hello Nextflow
 
 - As i'm a Nextflow ambassador, I'm going to use the official training hands-on [Hello Nextflow](https://training.nextflow.io/hello_nextflow/)
 
