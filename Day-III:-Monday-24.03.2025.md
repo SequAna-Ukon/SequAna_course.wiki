@@ -7,18 +7,13 @@ What if I told you there was a better way?!
 
 There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.html).
 
-## Running Nextflow script(needs to edit)
+## Running Nextflow script
+
+- As i'm a nextflow ambassador, i'm going to use the offcial training hands-on [Hello Nextflow](https://training.nextflow.io/hello_nextflow/)
 
 
-> **Exercise**: Install Nextflow and I have written [this](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom/bostrom.nf) Nextflow script and its [config file](https://github.com/SequAna-Ukon/VTK2023/blob/main/bostrom/nextflow.config) that will do preprocessing step using fastp. Run it and try to edit it in a way that it can perform the indexing step as well. What do you think? If you were to continue with bioinformatics, would you invest the time to learn Nextflow. What are some of the other benefits of working with Nextflow?
-
-- You can run the nextflow script using:
-
-````bash
-nextflow run bostrom.nf
-````
-
-- Double check the other nextflow commands such as ````clean````, ````list```` and options such as ````-bg```` , ````-config```` and ````-resume````
+- Double-check the other nextflow sub-commands such as ````clean````, ````list```` and options such as ````-bg```` , ````-config```` and 
+````-resume````
 
 ### nextflow Direct Acyclic Graph (DAG)
 
