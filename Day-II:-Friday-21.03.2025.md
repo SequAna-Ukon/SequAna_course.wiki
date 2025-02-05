@@ -159,7 +159,9 @@ docker images
    docker run -v $PWD:$PWD -w $PWD -it staphb/fastqc
    ````
 - Build your docker image
+
 Docker images are created by using a so-called Dockerfile,a simple text file containing a list of commands to assemble and configure the image with the software packages required. For example, a Dockerfile to create a container with curl installed could be as simple as this:
+
 ````
 FROM ubuntu:latest
 
@@ -169,7 +171,8 @@ LABEL image.author.email "your@email.here"
 RUN apt-get update && apt-get install -y fastqc
 
 ````
-- Once your Dockerfile is ready, you can build the image by using the build command.
+- Once your Dockerfile is ready, you can build the image using the build command.
+
 ````bash 
 docker build -t my-image .
 ````
