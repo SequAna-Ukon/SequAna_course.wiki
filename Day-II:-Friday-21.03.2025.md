@@ -29,7 +29,7 @@ If you don't yet have access to a Unix-based operating system i.e Windows, you c
 This online cloud environment will mainly used for the scripting basic demonstration and the mini practice, we will use Gitpod for the practice based on this GitHub, you can start Gitpod using:
 
 ````bash
-https://github.com/SequAna-Ukon/SequAna_course.git
+http://gitpod.io/#https://github.com/SequAna-Ukon/SequAna_course.git
 ````
 
 If somehow, all previous were failed, we already give you access to SequAna's computational server: SequAna_Students. connections details can be found [HERE.](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Connecting-to-SequAna_Students'-computational-server:-sequana)
