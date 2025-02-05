@@ -7,24 +7,24 @@ What if I told you there was a better way?!
 
 There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.html).
 
-## Running Nextflow script
+## Hello Nextflow
 
-- As i'm a nextflow ambassador, i'm going to use the offcial training hands-on [Hello Nextflow](https://training.nextflow.io/hello_nextflow/)
+- As i'm a Nextflow ambassador, I'm going to use the official training hands-on [Hello Nextflow](https://training.nextflow.io/hello_nextflow/)
 
+- Because of the time limitation I will go through Parts 1, 2, 4, and 5 of the hands-on.
 
-- Double-check the other nextflow sub-commands such as ````clean````, ````list```` and options such as ````-bg```` , ````-config```` and 
-````-resume````
+- Also, double-check the other nextflow sub-commands such as ````clean````, ````list```` and options such as ````-bg```` 
 
 ### nextflow Direct Acyclic Graph (DAG)
 
 Nextflow can implicitly modeled by a direct acyclic graph (DAG). You can generate a DAG without having to run your pipeline script by using the ````-with-dag```` flag. It creates a file containing a DOT format representation of the DAG. Graphviz can render the resulting ````.dot```` file.
 
-> **Exercise**: Install Graphviz tool and generate the DAG of your developed/edited bostrom.nf script.
+> **Exercise**: Generate the DAG of main.nf script.
 
 ````bash
 
-nextflow run bostrom.nf -preview -with-dag bostrom.dot --outdir bostrom_DAG
-dot -Tpng -o bostrom_dag.png bostrom.dot
+nextflow run main.nf -preview -with-dag nextflow_DAG.dot
+dot -Tpng -o nextflow_DAG.png nextflow_DAG.dot
 ````
 
 
