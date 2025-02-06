@@ -32,17 +32,17 @@ dot -Tpng -o nextflow_DAG.png nextflow_DAG.dot
 
 If you are not generally excited by Nextflow or programming, then the good news is that it will still be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
 
-Sure, not all analysis pipelines are available, but the good news is that bulk RNASeq is available, which can be used for our data. Then, let's take a look at it. 
+Sure, not all analysis pipelines are available including genome assembly, but the good news is that a couple of raw reads-related pipelines are available, which can be used for our data. Then, let's take a look at it. 
 
-> **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [rnaseq pipeline](https://nf-co.re/rnaseq/3.17.0/)
+> **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [taxprofiler pipeline](https://nf-co.re/taxprofiler/1.2.2/)
 
 i believe that after reading the pipeline documentation, you can run it by yourself but here i will brief some hands-out
 
-Let's start from the very beginning using nf-core. We can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.10.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline rnaseq````
+Let's start from the very beginning using nf-core. We can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline taxprofiler````
 
 
 ````bash
-nextflow run nf-core/fetchngs  -profile mamba --input ids.csv --nf_core_pipeline rnaseq  --outdir raw_reads
+nextflow run nf-core/fetchngs  -profile docker --input input.csv --nf_core_pipeline taxprofiler --outdir raw_reads
 ````
 
 - Did you notice that we can use the conda package management system by using the flag ````-profile mamba````, which is another advantage of using Nextflow. 
