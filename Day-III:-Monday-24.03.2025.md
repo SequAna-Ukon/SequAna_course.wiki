@@ -41,16 +41,17 @@ i believe that after reading the pipeline documentation, you can run it by yours
 Let's start from the very beginning using nf-core. We can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline taxprofiler````
 
 
-> **Exercise** Try to download our sequencing raw reads for Aiptasia, which should now be available in the NCBI Sequence Read Archive (SRA) under the accession ```SRR32136522```, using the fetching pipeline. Feel free to download any raw reads that you may interested in.
+> **Exercise** Try to download our sequencing raw reads for Aiptasia, which should now be available in the NCBI Sequence Read Archive (SRA) under the accession ```SRR32136522``` using the fetching pipeline. Feel free to download any raw reads that you may interested in.
+- if somehow it doesn't worked or takes longer time then we going to use this one ````SRX27526683```` for the Gram-positive bacteria Bordetella pertussis.
 
 ````bash
-nextflow run nf-core/fetchngs  -profile conda--input input.csv --nf_core_pipeline taxprofiler --outdir raw_reads
+nextflow run nf-core/fetchngs  -profile conda --input input.csv --nf_core_pipeline taxprofiler --outdir raw_reads
 ````
 
 - Did you notice that we can use the conda package management system by using the flag ````-profile conda````, which is another advantage of using Nextflow. 
 
-
 - Now, let's run the nf-core [taxprofiler pipeline](https://nf-co.re/taxprofiler/1.2.2/), but before we need to download a database that important to taxnomy classy the reads. For simplicity, we going to download the smallest database which the Viral collection of [Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2).
+
 ````bash
 wget https://genome-idx.s3.amazonaws.com/kraken/k2_viral_20241228.tar.gz
 ````
@@ -64,21 +65,21 @@ kraken2,db2,--quick,/workspace/gitpod/hello-nextflow/k2_viral_20241228.tar.gz
 - Finally run the pipeline
 
 ````bash
-nextflow run nf-core/taxprofiler -r 1.2.2  -profile docker --input sample_sheet.csv --databases ./databases.csv --outdir Aip_taxpro --run_kraken2  --run_krona --perform_longread_qc --perform_longread_hostremoval False --save_analysis_ready_fastqs
+nextflow run nf-core/taxprofiler -r 1.2.2  -profile docker --input raw_reads/samplesheet/samplesheet.csv --databases ./databases.csv --outdir Aip_taxpro --run_kraken2  --run_krona --perform_longread_qc --perform_longread_hostremoval False --save_analysis_ready_fastqs
 ````
 
-- This command will produce massive intermediate files, so running on your laptop may not be possible. Still, this example may be challenging to do on a laptop, so I already set and tested it and placed the results ````/home/bio16100/bostrom/bostrom_nfcore/```` on SequAna's server.
+- This command will produce massive intermediate files, so running on a Gitpode instance may not be possible. So I already set and tested it and placed the results ````/home/bio16840/Results/Aip_taxpro/```` on SequAna's server.
 
 
-> **Exercise**: While we wait let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/rnaseq```` pipelines.
+> **Exercise**: While we wait let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/taxprofiler```` pipelines.
 
 # Sequencing reads pre-processing and quality control
-- Starting from today, we going to work on SequAna server.
+- From now and onward, we going to work on the SequAna server.
  
 > **Exercise:** Check the mini-ONT output directory structure and run's report. Let's see if you'd be able to use your CL skills to navigate through the output directory, check data size, and final merge sequencing raw reads.
 
 
-- from now on, i will adopt the strategy of "one environment per step", if you will work on your PC then you supposed to:
+- from now on, i will adopt the strategy of "one environment per step", if you work on your PC then you are supposed to:
     
     - create your environment of each step using the packages list file ```conda_packages.yml``` which is placed in the ```Results``` directory. 
       You can install the list of packages using:
