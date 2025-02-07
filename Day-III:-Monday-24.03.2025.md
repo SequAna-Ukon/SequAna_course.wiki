@@ -73,9 +73,19 @@ nextflow run nf-core/taxprofiler -r 1.2.2  -profile docker --input raw_reads/sam
 
 > **Exercise**: While we wait let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/taxprofiler```` pipelines.
 
+
 # Sequencing reads pre-processing and quality control
 - From now and onward, we going to work on the SequAna server.
  
+```mermaid
+flowchart TD
+    A[Sequencing reads pre-processing and quality control] --> B[De-novo assembly using ONT reads]
+    B --> C[Genome assembly assessment]
+    C --> D[Assembling organelle genomes]
+    C --> E[Identification and masking of DNA repeats]
+    E --> F[Gene prediction]
+    F --> G[Functional annotation]
+```
 > **Exercise:** Check the mini-ONT output directory structure and run's report. Let's see if you'd be able to use your CL skills to navigate through the output directory, check data size, and final merge sequencing raw reads.
 
 
