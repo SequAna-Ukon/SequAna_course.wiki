@@ -41,19 +41,32 @@ i believe that after reading the pipeline documentation, you can run it by yours
 Let's start from the very beginning using nf-core. We can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline taxprofiler````
 
 
+> **Exercise** Try to download our sequencing raw reads for Aiptasia, which should now be available in the NCBI Sequence Read Archive (SRA) under the accession ```SRR32136522```, using the fetching pipeline. Feel free to download any raw reads that you may interested in.
+
 ````bash
 nextflow run nf-core/fetchngs  -profile conda--input input.csv --nf_core_pipeline taxprofiler --outdir raw_reads
 ````
 
 - Did you notice that we can use the conda package management system by using the flag ````-profile conda````, which is another advantage of using Nextflow. 
 
-> **Exercise** Try to download the Hela raw reads from the Böstrom et al. 2017 study using the fetching pipeline. You can use the list of accession numbers that I prepared: ````ids.csv. Feel free to prepare your own file according to the documentation.
 
-- Anyway, I already downloaded the required data for the next task on the server. So if run the nf-core/fetchngs on your directory, make sure to clean all images ````nextflow clean -f```` and remove ````work```` and ````raw_reads```` directories before running the following nexflow tasks, to save the limited space.
+- Now, let's run the nf-core [taxprofiler pipeline](https://nf-co.re/taxprofiler/1.2.2/), but before we need to download a database that important to taxnomy classy the reads. For simplicity, we going to download the smallest database which the Viral collection of [Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2).
+````bash
+wget https://genome-idx.s3.amazonaws.com/kraken/k2_viral_20241228.tar.gz
+````
+- Then, you need to create a ```databases.csv```` file as following.
+
+````
+tool,db_name,db_params,db_path
+kraken2,db2,--quick,/workspace/gitpod/hello-nextflow/k2_viral_20241228.tar.gz
+````
+
+- Finally run the pipeline
 
 ````bash
-nextflow run nf-core/rnaseq -r 3.17.0 -profile [singularity/docker/mamba] --input /home/bio16100/bostrom/Reference/raw_reads/samplesheet/samplesheet.csv --outdir bostrom_nfcore --genome GRCh38 --trimmer fastp --pseudo_aligner kallisto --kallisto_quant_fraglen 200 --kallisto_quant_fraglen_sd 30 --skip_alignment
+nextflow run nf-core/taxprofiler -r 1.2.2  -profile docker --input sample_sheet.csv --databases ./databases.csv --outdir Aip_taxpro --run_kraken2  --run_krona --perform_longread_qc --perform_longread_hostremoval False --save_analysis_ready_fastqs
 ````
+
 - This command will produce massive intermediate files, so running on your laptop may not be possible. Still, this example may be challenging to do on a laptop, so I already set and tested it and placed the results ````/home/bio16100/bostrom/bostrom_nfcore/```` on SequAna's server.
 
 
