@@ -42,10 +42,10 @@ Let's start from the very beginning using nf-core. We can use a pipeline line ca
 
 
 ````bash
-nextflow run nf-core/fetchngs  -profile docker --input input.csv --nf_core_pipeline taxprofiler --outdir raw_reads
+nextflow run nf-core/fetchngs  -profile conda--input input.csv --nf_core_pipeline taxprofiler --outdir raw_reads
 ````
 
-- Did you notice that we can use the conda package management system by using the flag ````-profile mamba````, which is another advantage of using Nextflow. 
+- Did you notice that we can use the conda package management system by using the flag ````-profile conda````, which is another advantage of using Nextflow. 
 
 > **Exercise** Try to download the Hela raw reads from the Böstrom et al. 2017 study using the fetching pipeline. You can use the list of accession numbers that I prepared: ````ids.csv. Feel free to prepare your own file according to the documentation.
 
