@@ -28,7 +28,7 @@ dot -Tpng -o nextflow_DAG.png nextflow_DAG.dot
 ````
 
 
-# nf-core (needs to fix fitting genome example)
+# nf-core
 
 If you are not generally excited by Nextflow or programming, then the good news is that it will still be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows
 
