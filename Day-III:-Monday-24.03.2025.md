@@ -157,7 +157,7 @@ gzip [clean_reads].fq
 
 - Usually, this is for short-reads or high-accurate long reads as "HiFi technology" but let's give it a try.
 
-- The developer of [Smudgeplot](https://github.com/KamilSJaron/smudgeplot) already gave a full talk and mini practice about it but I share here i used profile Kmer using [genomescope2.0](https://github.com/tbenavi1/genomescope2.0).
+- The developer of [Smudgeplot](https://github.com/KamilSJaron/smudgeplot) [Kamil S. Jaron](https://kamilsjaron.github.io/) supports us with a [full tuterial](https://docs.google.com/presentation/d/1cZXcdeurt3YGVvNdSTlFaIBhFRHWXFbaQHcu7y64zJY/edit#slide=id.g25ff9944340_0_633) about Smudgeplot but I share here i used profile Kmer using [genomescope2.0](https://github.com/tbenavi1/genomescope2.0).
 
 
 -  we need first to compute the histogram of k-mer frequencies. For this we will use [KMC](http://sun.aei.polsl.pl/REFRESH/index.php?page=projects&project=kmc&subpage=download), but you can use [jellyfish](http://www.genome.umd.edu/jellyfish.html).
