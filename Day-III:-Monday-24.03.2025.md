@@ -48,9 +48,9 @@ Let's start from the very beginning using nf-core. We can use a pipeline line ca
 nextflow run nf-core/fetchngs  -profile conda --input input.csv --nf_core_pipeline taxprofiler --outdir raw_reads
 ````
 
-- Did you notice that we can use the conda package management system by using the flag ````-profile conda````, which is another advantage of using Nextflow. 
+- Did you notice that we can use the conda package management system by using the flag ````-profile conda````, another advantage of using Nextflow. 
 
-- Now, let's run the nf-core [taxprofiler pipeline](https://nf-co.re/taxprofiler/1.2.2/), but before we need to download a database that important to taxnomy classy the reads. For simplicity, we going to download the smallest database which the Viral collection of [Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2).
+- Now, let's run the nf-core [taxprofiler pipeline](https://nf-co.re/taxprofiler/1.2.2/), but before we need to download a database that important to taxnomy classy the reads. For simplicity, we will download the smallest database, the Viral collection of [Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2).
 
 ````bash
 wget https://genome-idx.s3.amazonaws.com/kraken/k2_viral_20241228.tar.gz
@@ -68,14 +68,14 @@ kraken2,db2,--quick,/workspace/gitpod/hello-nextflow/k2_viral_20241228.tar.gz
 nextflow run nf-core/taxprofiler -r 1.2.2  -profile docker --input raw_reads/samplesheet/samplesheet.csv --databases ./databases.csv --outdir Aip_taxpro --run_kraken2  --run_krona --perform_longread_qc --perform_longread_hostremoval False --save_analysis_ready_fastqs
 ````
 
-- This command will produce massive intermediate files, so running on a Gitpode instance may not be possible. So I already set and tested it and placed the results ````/home/bio16840/Results/Aip_taxpro/```` on SequAna's server.
+- This command will produce massive intermediate files, so running on a Gitpode instance may not be possible. So I already set and tested it and placed the results ````/home/bio16840/Results/Aip_taxpro/```` on SequAna's server, i used kraken2 ```core_nt Database``` for this run.
 
 
 > **Exercise**: While we wait let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/taxprofiler```` pipelines.
 
 - From now and onward, we going to work on the SequAna server.
 
-### genome assembly and annotation workflow 
+### Genome assembly and annotation workflow 
 ```mermaid
 flowchart TD
     A[Sequencing reads pre-processing and quality control] --> B[De-novo assembly using ONT reads]
