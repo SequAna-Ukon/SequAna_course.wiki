@@ -108,7 +108,7 @@ flowchart TD
 
 - As we dealing with a very high number of reads, then I subset ```400000``` of reads so that you can run each analysis over it while the pre-produced results are based on the full set of data. Then don't expect that all analysis would work for you.
 
-> **Exercise:** Create a directory with your name and copy the subseted reads ```Aip_sub_400K.fastq.gz``` in it.
+> **Exercise:** Create a directory with your name and create a symlink to the subsetted reads ```raw_ONT/Aip_sub_400K.fastq.gz```.
 
 ## Quality Control: 
 
