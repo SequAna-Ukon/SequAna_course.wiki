@@ -321,14 +321,12 @@ nextflow run blobtoolkit/main.nf -profile docker --input aip.csv --fasta assembl
 ````bash
 #log out the server
 exit
-#log in again but after allow running graphical applications
-ssh -Y
-#start firefox
-firefox
+# Start Google Chrome from the remote machine (server)
+ssh  -Y bio16840 google-chrome
 #add the local host address in the browse bar
-http://localhost:8005/view/aip_btk_be/dataset/aip_btk_be/blob
+http://localhost:8001/view/aip_btk_be/dataset/aip_btk_be/blob
 ````
-- Still you can done this on your system but you need first downloading the analysis folder on your system.
+- Still you can do this on your system but you need first downloading the analysis folder on your system.
 
 ````bash
 mamba create -y -n btk python=3.9
@@ -337,7 +335,7 @@ pip install blobtoolkit
 blobtools view --remote aip_btk_be
 ````
 
-> **Exercise:** Navigate the results and test the different options. which contigs we should filter-out?
+> **Exercise:** Navigate the results and test the different options. which contigs we should filter out?
 
 - Double-check results after decontamination ````aip_btk_aft````
 
