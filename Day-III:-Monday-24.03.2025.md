@@ -245,7 +245,7 @@ running time: 125m49,472s
 ````bash
 /home/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl correct aip_config.txt 
 ````
-- The pipeline only corrects the longest 40X raw reads. The corrected reads are in the files ```Results/Assembly/Aip_NECAT/1-consensus/cns_iter${NUM_ITER}/cns.fasta```. The longest 30X corrected reads are extracted for assembly, which are in the file ```Assembly/Aip_NECAT/1-consensus/cns_final.fasta```.
+- The pipeline only corrects the longest 40X raw reads. The corrected reads are in the files ```Results/Assembly/aip_NECT/NECT_out/1-consensus/cns_iter${NUM_ITER}/cns.fasta```. The longest 30X corrected reads are extracted for assembly, which are in the file ```Results/Assembly/aip_NECT/NECT_out/1-consensus/cns_final.fasta```.
 
 - Now, time for assembly
 Running time: 53m24,029s
@@ -253,14 +253,14 @@ Running time: 53m24,029s
 /home/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl assemble aip_config.txt 
 
 ````
-- The assembled contigs are in the file ```Results/Assembly/Aip_NECAT/ecoli/4-fsa/contigs.fasta```.
+- The assembled contigs are in the file ```Results/Assembly/aip_NECT/NECT_out/4-fsa/contigs.fasta```.
 
 - Finally, contigs can be bridged (scaffolded) with
 Running time: 4m30,344s
 ````bash
 /home/bio16840/Results/Assembly/software/NECAT/Linux-amd64/bin/necat.pl bridge aip_config.txt 
 ````
-- The bridged contigs are in the file ```Results/Assembly/Aip_NECAT6-bridge_contigs/bridged_contigs.fasta```.
+- The bridged contigs are in the file ```Results/Assembly/aip_NECT/NECT_out/6-bridge_contigs/bridged_contigs.fasta```.
 
 ## [CANU](https://github.com/marbl/canu)
 Running time: 310m6,996s
@@ -269,6 +269,7 @@ Running time: 310m6,996s
 canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct -assemble Aip_clean.fq.gz gridOptions="--cpus=1"
 ````
 # Genome assembly assessment
+
 ````bash
 mamba activate eval_env 
 ````
