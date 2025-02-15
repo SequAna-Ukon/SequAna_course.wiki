@@ -54,6 +54,10 @@ OrthoFinder is a fast and comprehensive platform for comparative genomics. It fi
 ### [OrthoMCL](https://orthomcl.org/orthomcl/app/static-content/[OrthoMCL](https://orthomcl.org/orthomcl/app/static-content/OrthoMCL/about.html)/about.html)
 Also, a Popular tool but it's hard to setup locally 
 
+### [OrthoLoger](https://orthologer.ezlab.org/)
+gene orthology software behind [OrthoDB](https://www.orthodb.org/), i didn't test it.
+
+
 ### [FastOMA](https://github.com/DessimozLab/FastOMA?tab=readme-ov-file)
 
 The OMA (“Orthologous MAtrix”) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage is that it's slow but the good news is that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
