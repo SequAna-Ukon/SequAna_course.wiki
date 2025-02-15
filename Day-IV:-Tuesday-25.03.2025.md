@@ -228,6 +228,7 @@ funannotate annotate -i funannotate_Aip/ -s "Aiptasia sp" --busco_db  metazoa --
 
 > **Exercise:** Investigate the final annotations files on the directory ```annotate_results```
 
+**Note:** However, sometimes gene prediction using Funannotate does not perform well. In such cases, I recommend using an alternative approach, specifically one of the [Gaius-Augustus](https://github.com/Gaius-Augustus) tool family, with [BRAKER](https://github.com/Gaius-Augustus/BRAKER) being a particularly good option.
 
 # Searching and Downloading Genome Data using [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets)
 
@@ -242,7 +243,6 @@ datasets summary genome taxon "Exaiptasia diaphana"
 - let's have the output in a more human-readable style
 ````bash
 datasets summary genome taxon "Exaiptasia diaphana"  --as-json-lines | dataformat tsv genome --fields accession,assminfo-name,annotinfo-name,annotinfo-release-date,organism-name
-
 ````
 ### Filtering by genome assembly properties
 
