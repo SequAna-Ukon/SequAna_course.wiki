@@ -34,7 +34,7 @@ association.txt         # an association file that maps a protein id names to a 
 
 topGO is a popular R Bioconductor package that provides tools for testing GO terms while accounting for the topology of the GO graph. Different test statistics and different methods for eliminating local similarities and dependencies between GO terms can be implemented and applied. I find [THIS](https://github.com/lyijin/topGO_pipeline/tree/master?tab=readme-ov-file) pipeline with ready-to-use scripts but I never try it. 
 
-- Another handy tool to summarize and visualize the produced long lists of Gene Ontology terms is [REVIGO](http://revigo.irb.hr/). 
+- Another handy tool to summarize and visualize the long lists of produced Gene Ontology terms is [REVIGO](http://revigo.irb.hr/). 
 
 > **Exercise:** summarize the top Molecular Function (MF) Gene Ontology terms with fdr_bh values ```0.0``` produced from goatools using REVIGO
 
@@ -60,22 +60,22 @@ gene orthology software behind [OrthoDB](https://www.orthodb.org/), i didn't tes
 
 ### [FastOMA](https://github.com/DessimozLab/FastOMA?tab=readme-ov-file)
 
-The OMA (**Orthologous MAtrix**) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identify [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage is that it's slow but the good news is that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
+The OMA (**Orthologous MAtrix**) project is a method and database for the inference of orthologs among complete genomes. OMA’s inference algorithm consists of three main phases. The advantage of using OMA that it identifies [hierarchical orthologous groups ](https://omabrowser.org/oma/glossary/#g-hog)(“HOGs”), which groups of genes defined for particular [taxonomic ranges ](https://omabrowser.org/oma/glossary/#g-taxr) and identify all genes that have descended from a common ancestral gene in that taxonomic range. While the disadvantage is that it's slow the good news is that a new fast version [FastOMA](https://github.com/DessimozLab/FastOMA) baesed Nextflow.
 
 - As usual, i run it to compare our assembly and the available annotated genome, as the tool requires the total predicted proteins and there is only one genome ```Aiptasia genome 1.1``` with the protein dataset available then I will use the different protein datasets of the same genome inferred from annotation source GenBank ```GCA_001417965.1``` and RefSeq ```GCF_001417965.1``` and i place the results on ```Comparative``` directory
 
-- Here is the best installation way for your reference but as usual I place the required list of packages ```conda_packages.txt``` at the ```Comparative``` directory.
+Here is the best installation method for your reference, but as usual, I placed the required list of packages, ```conda_packages.txt```, in the ```Comparative``` directory.
 
 ````bash
 git clone https://github.com/DessimozLab/FastOMA.git
-mamba env create -n FastOMA -f FastOMA/environment_conda.yml
+mamba env create -n FastOMA -f FastOMA/environment-conda.yml
 ````
 - FastOMA requires ```species_tree.nwk``` which can be NCBI common tree, that i get it using [ETE Toolkit](http://etetoolkit.org/) based on the taxid ```taxid.txt``` of the studied organisms 
 
 ````bash
 cat taxid.txt | ete3 ncbiquery --tree > species_tree.nwk
 ````
-> **Exercise:** Get the NCBI common tree for your interst organisms
+> **Exercise:** Get the NCBI common tree for your interest organisms
 
 - Run the pipeline locally
 Running time: 1h 4m 26s
