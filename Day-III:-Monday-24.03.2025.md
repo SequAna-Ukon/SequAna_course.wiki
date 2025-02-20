@@ -55,7 +55,7 @@ nextflow run nf-core/fetchngs  -profile conda --input input.csv --nf_core_pipeli
 ````bash
 wget https://genome-idx.s3.amazonaws.com/kraken/k2_viral_20241228.tar.gz
 ````
-- Then, you need to create a ```databases.csv```` file as following.
+- Then, you need to create a ````databases.csv```` file as following.
 
 ````
 tool,db_name,db_params,db_path
@@ -339,6 +339,16 @@ blobtools view --remote aip_btk_be
 > **Exercise:** Navigate the results and test the different options. which contigs we should filter out?
 
 - Double-check results after decontamination ````aip_btk_aft````
+
+> **Note:** [The NCBI Foreign Contamination Screen (FCS) tool](https://github.com/ncbi/fcs) is now publicly available. It is a suite of tools designed to identify and remove contaminant sequences from genome assemblies. 
+
+````bash
+/share/databases/FCS/run_fcsadaptor.sh --fasta-input adap_clean.fasta  --output-dir Cther_V2_FCS --euk
+cat polished_Cther_V2.fasta | sudo python3 /share/databases/FCS/fcs.py clean genome --action-report ./Cther_V2_FCS/fcs_adaptor_report.txt --output adap_clean.fasta --contam-fasta-out adap_contam.fasta
+sudo python3 ./fcs.py screen genome --fasta adap_clean.fasta --out-dir ./gx_out/ --gx-db ./gxdb/ --tax-id 1582434
+cat adap_clean.fasta  | python3 ./fcs.py clean genome --action-report ./gx_out/blast.1582434.fcs_gx_report.txt --output Cther_V2.fas --contam-fasta-out contam.fasta
+
+````
 
 # Assembling organelle genomes.
 - I will use [GetOrganelle](https://github.com/Kinggerm/GetOrganelle)
