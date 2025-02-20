@@ -343,11 +343,10 @@ blobtools view --remote aip_btk_be
 > **Note:** [The NCBI Foreign Contamination Screen (FCS) tool](https://github.com/ncbi/fcs) is now publicly available. It is a suite of tools designed to identify and remove contaminant sequences from genome assemblies. 
 
 ````bash
-/share/databases/FCS/run_fcsadaptor.sh --fasta-input adap_clean.fasta  --output-dir Cther_V2_FCS --euk
-cat polished_Cther_V2.fasta | sudo python3 /share/databases/FCS/fcs.py clean genome --action-report ./Cther_V2_FCS/fcs_adaptor_report.txt --output adap_clean.fasta --contam-fasta-out adap_contam.fasta
-sudo python3 ./fcs.py screen genome --fasta adap_clean.fasta --out-dir ./gx_out/ --gx-db ./gxdb/ --tax-id 1582434
-cat adap_clean.fasta  | python3 ./fcs.py clean genome --action-report ./gx_out/blast.1582434.fcs_gx_report.txt --output Cther_V2.fas --contam-fasta-out contam.fasta
-
+../Results/Genome_Eval/software/run_fcsadaptor.sh --fasta-input Aip_final.fasta  --output-dir Aip_FCS --euk
+cat Aip_final.fasta | sudo python3 ../Results/Genome_Eval/software/fcs.py clean genome --action-report ./Aip_FCS/fcs_adaptor_report.txt --output Aip_clean.fasta --contam-fasta-out adap_contam.fasta
+python3 ../Results/Genome_Eval/software/fcs.py screen genome --fasta Aip_clean.fasta --out-dir ./gx_out/ --gx-db gxdb --tax-id 2652724
+cat Aip_clean.fasta  | python3 ../Results/Genome_Eval/software/fcs.py clean genome --action-report ./gx_out/blast.1582434.fcs_gx_report.txt --output Aip_fcs.fasta --contam-fasta-out contam.fasta
 ````
 
 # Assembling organelle genomes.
