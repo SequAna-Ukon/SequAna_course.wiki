@@ -327,7 +327,7 @@ ssh  -Y bio16840 google-chrome
 #add the local host address in the browse bar
 http://localhost:8001/view/aip_btk_be/dataset/aip_btk_be/blob
 ````
-- Still you can do this on your system but you need first downloading the analysis folder on your system.
+- Still, you can do this on your system but you need first downloading the analysis folder on your system.
 
 ````bash
 mamba create -y -n btk python=3.9
@@ -348,6 +348,7 @@ cat Aip_final.fasta | sudo python3 ../Results/Genome_Eval/software/fcs.py clean 
 python3 ../Results/Genome_Eval/software/fcs.py screen genome --fasta Aip_clean.fasta --out-dir ./gx_out/ --gx-db gxdb --tax-id 2652724
 cat Aip_clean.fasta  | python3 ../Results/Genome_Eval/software/fcs.py clean genome --action-report ./gx_out/blast.1582434.fcs_gx_report.txt --output Aip_fcs.fasta --contam-fasta-out contam.fasta
 ````
+> **Exercise:** Explore the outputs ```fcs_adaptor_report.txt``` and ```Aip_final.2652724.fcs_gx_report.txt``` from ```Results/Genome_Eval/Aip_FCS```.
 
 # Assembling organelle genomes.
 - I will use [GetOrganelle](https://github.com/Kinggerm/GetOrganelle)
@@ -365,7 +366,7 @@ get_organelle_config.py --add  animal_mt
 ````
 Running time: 2m41,742s
 
-- finally, run the analysis
+- Finally, run the analysis
 
 ````bash
 get_organelle_from_assembly.py -F animal_mt -g ../Results/Assembly/Aip.contigs.gfa -o animal_mt_out
