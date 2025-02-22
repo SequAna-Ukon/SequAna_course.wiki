@@ -268,6 +268,57 @@ Running time: 310m6,996s
 ````bash
 canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct -assemble Aip_clean.fq.gz gridOptions="--cpus=1"
 ````
+
+## [hifiasm](https://github.com/chhylp123/hifiasm)
+- The tool was developed to work with HiFi reads but last year they released a new version to work with ONT reads Ultr-Long and simplex reads and it shows promising results. Then I will try it in the course this year.
+
+Running time: 310m6,996s
+
+````bash
+
+````
+# Genome assembly Polishing
+
+For the time limitation I will not do polishing as there are many ways to do it but here I will recommend some tools and how to run it.
+
+## [Dorado](https://github.com/abdo3a/dorado)
+
+- This very good tool and developed by Oxford Nanopore itself but unfortunately it requires GPU resources then I was not able to test it.
+
+## [Medaka](https://github.com/nanoporetech/medaka) 
+- Also developed by Nanopore and uses long-reads.
+
+````bash
+minimap2 -ax map-ont -t 1 assembly.fasta reads_CLEAN.fq.gz > aligned_reads.sam
+samtools view -@ 50 -Sb aligned_reads.sam | samtools sort -@ 50 -o lreads.bam
+samtools index lreads.bam
+medaka_consensus -i lreads.bam -d assembly.fasta -o medaka_output -m r941_min_hac_g507 -t 1
+````
+
+## [Pilon](https://github.com/broadinstitute/pilon) 
+
+- This tool is very recommended in case of the availability of sequencing short reads from the same sample.
+
+````bash
+bowtie2-build  --threads 1 assembly.fasta genome_index
+bowtie2 -p 1 -x genome_index-1 reads_Illu_1.fastp.fastq.gz -2 reads_Cmic_Illu_2.fastp.fastq.gz -S aligned_Sreads.sam
+samtools view -@1 -S -b aligned_Sreads.sam > aligned_Sreads.bam
+samtools sort -@1 -o sorted_Sreads.bam aligned_Sreads.bam
+samtools index sorted_Sreads.bam
+java -Xmx50G -jar pilon-1.24.jar --threads 1 --genome assembly.fasta  --frags sorted_Sreads.bam --output polished_assembly
+````
+# Scaffolding
+
+- This optional step then I will skip it also but give you hint about it
+
+## [Redundans](https://github.com/Gabaldonlab/redundans)
+
+- This tool can you any of short or long reads or both for scaffolding. 
+
+````bash
+docker run -v `pwd`/reads:/reads:rw -it cgenomics/redundans:latest /root/src/redundans/redundans.py -v -i reads/*_{1,2}.clean.fastq.gz -f reads/polished_assembly.fasta -o reads/Cmic_redu -l reads/ont_clean.fq.gz --minimap2scaffold  -t 1 --runmerqury
+````
+
 # Genome assembly assessment
 
 ````bash
