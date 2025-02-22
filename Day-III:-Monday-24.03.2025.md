@@ -272,10 +272,11 @@ canu -d Aip_canu -p Aip genomeSize=275m  -nanopore  -trimmed -correct -assemble 
 ## [hifiasm](https://github.com/chhylp123/hifiasm)
 - The tool was developed to work with HiFi reads but last year they released a new version to work with ONT reads Ultr-Long and simplex reads and it shows promising results. Then I will try it in the course this year.
 
-Running time: 310m6,996s
-
+Running time: 42m28,033s
 ````bash
+../Results/Assembly/software/hifiasm/hifiasm -t50 --ont --dual-scaf -o aip_asm aip_clean.fq.gz
 
+gfa_to_fasta.py Aip_asm.bp.p_ctg.gfa
 ````
 # Genome assembly Polishing
 
