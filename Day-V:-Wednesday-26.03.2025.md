@@ -96,7 +96,7 @@ OrthoVenn3 is a powerful tool for comparative genomics analysis, a user-friendly
 > **Exercise:** use OrthoVenn3 to compare our annotated genome and the available annotations ```GCA_001417965.1``` and ```GCF_001417965.1```
 
 # Modularity 
-Modularity is an important keystone in molecular evolution and indispensible for evolutionary innovation. Protein domains as the modules of proteins can be reused in different molecular contexts and therefore rearrangements of domains can create a broad functional diversity with just a few mutational steps.
+Modularity is an important keystone in molecular evolution and indispensable for evolutionary innovation. Protein domains as the modules of proteins can be reused in different molecular contexts and therefore rearrangements of domains can create a broad functional diversity with just a few mutational steps.
 
 ### **[DomRates-Seq](https://domainworld.uni-muenster.de/programs/domrates-seq/index.html)**  
 DomRates-Seq infers these rearrangement events of protein domains for a given phylogeny and calculates the rates of the related events.
@@ -111,7 +111,7 @@ DomRates-Seq infers these rearrangement events of protein domains for a given ph
 
 - Domain annotation using [PfamScan](https://ftp.ebi.ac.uk/pub/databases/Pfam/Tools/)
 
-> **Note:** You need to download Pfam 37.0 database
+> **Note:** You need to download Pfam 37.0 database.
 
 ````bash
 mamba activate pfam
@@ -138,14 +138,15 @@ python ../Results/Comparative/software/domratesseq/src/visualization_domrates_tr
 
 Instead of presenting the domain rearrangement event of the whole phylogeny, We can explore the domain rearrangement events of the selected proteins.
 ````bash
-../Results/Comparative/software/domratesseq/build/domRatesSeq -t ../Results/Comparative/OMA/in_folder/species_tree.nwk -r ../Results/Comparative/OMA/in_folder/proteome/ -f .fa -g unclassified_Aiptasia -a ../Results/Comparative/DomRates/domain_scan/ -m ../Results/Comparative/software/domratesseq/tests/data/BLOSUM62.txt -o rates.txt -d -s statistics.txt -p 1 -c 1 -i Aip_010716-T1, XP_020894300.1
+../Results/Comparative/software/domratesseq/build/domRatesSeq -t ../Results/Comparative/OMA/in_folder/species_tree.nwk -r ../Results/Comparative/OMA/in_folder/proteome/ -f .fa -g unclassified_Aiptasia -a ../Results/Comparative/DomRates/domain_scan/ -m ../Results/Comparative/software/domratesseq/tests/data/BLOSUM62.txt -o rates.txt -d -s statistics.txt -p 1 -c 1 -i Aip_010716-T1,XP_020894300.1
 ````
+
 > **Exercise:** Download and explore the new outputs ```statistics_tree.txt``` and ```statistics_itol.txt```, how we can visualize these.
 
 # Phylogenetic Analysis
 This session is inferred from my methodology [CHAPTER](https://link.springer.com/protocol/10.1007/978-1-0716-2429-6_1)
 
-For a robust phylogenetic analysis, more sequences standing for a wide range of taxonomic groups with a balanced number of sequences from each group are recommended practices. In this chapter and for an easier presentation, we will use only the predicted homologs from the last step to compute the phylogeny analysis. Moreover, we will present two strategies of computing
+For a robust phylogenetic analysis, more sequences standing for a wide range of taxonomic groups with a balanced number of sequences from each group are recommended practices. In this chapter and for an easier presentation, we will use only the predicted homologs from the last step to compute the phylogeny analysis. Moreover, we will present two strategies for computing
 the phylogeny as follows.
 
 
