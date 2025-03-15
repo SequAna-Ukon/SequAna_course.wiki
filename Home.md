@@ -21,9 +21,9 @@
 ||14:00 - 14:45|Principles of genome assembly|Prof. Jean-François Flot|Group Leader, Université libre de Bruxelles (ULB), Brussels, Belgium|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/97999519457)|
 ||14:45 - 15:00|Break|||
 ||15:00 - 15:45|Principles of genome assembly|Prof. Jean-François Flot|Group Leader, Université libre de Bruxelles (ULB), Brussels, Belgium|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/97999519457)|
-|[DAY III:](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-III:-Monday-24.03.2025) Monday 24.03.2025|10:00 - 10:45|Workflow management with Nextflow|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-III:-Monday-24.03.2025#nextflow)|
+|[DAY III:](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-III:-Monday-24.03.2025) Monday 24.03.2025|10:00 - 10:45|Workflow management with Nextflow|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[lecture](https://docs.google.com/presentation/d/14lBU5MpKVSj61SuoZXful7AuKUe-P78NsyOPv3k1GWg/edit?usp=sharing)/[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-III:-Monday-24.03.2025#nextflow)|
 ||10:45 - 11:00|Break|||
-||11:00 - 11:45|Introduction to nf-core|Dr. Abdoallah Sharaf|SequAna Bioinformatician|[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-III:-Monday-24.03.2025#nf-core)|
+||11:00 - 11:45|Introduction to nf-core|Dr. Abdoallah Sharaf|SequAna Bioinformatician|[lecture](https://docs.google.com/presentation/d/1WJ3rZqqS3oq9QSo8K71axGxv9hgonAh4a2F6G5m5R4k/edit?usp=sharing)/[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-III:-Monday-24.03.2025#nf-core)|
 ||11:45 - 12:30|lunch|||
 ||12:30 - 13:15|Sequencing reads pre-processing and quality control|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-III:-Monday-24.03.2025#sequencing-reads-pre-processing-and-quality-control)|
 ||13:15 - 13:30|Break|||
