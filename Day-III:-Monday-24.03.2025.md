@@ -11,7 +11,7 @@ There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.
 
 - As i'm a Nextflow ambassador, I'm going to use the official training hands-on [Hello Nextflow](https://training.nextflow.io/hello_nextflow/)
 
-- Because of the time limitation I will go through Parts 1, 2, 4, and 5 of the hands-on.
+- Because of the time limitation I will go through Parts 1, 5, and 6 of the hands-on.
 
 - Also, double-check the other nextflow sub-commands such as ````clean````, ````list```` and options such as ````-bg```` 
 
