@@ -1,5 +1,5 @@
 # Program of the SequAna_course2025
-© 2024 Abdoallah Sharaf
+© 2025 Abdoallah Sharaf
 
 |Day|Time (CET)|Session Title|instructor|Affiliation|Notes|
 |:---:|:---:|:---:|---|----|---|
