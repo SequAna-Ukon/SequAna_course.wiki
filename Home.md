@@ -7,7 +7,7 @@
 ||9:15 - 10:00|Course instructions|SequAna's Instructors||lecture|
 ||10:00 - 10:15|Break|||
 ||10:15 - 11:00|Design of a genome sequencing experiment|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[lecture](https://prezi.com/view/rr5Z6WDAaWWOxdRl2D5p/)|
-||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Philipp Becker|Field Applications Scientist, Oxford Nanopore|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/97999519457)|
+||11:00 - 11:45|Nanopore Sequencing technologies.|Dr. Philipp Becker|Field Applications Scientist, Oxford Nanopore|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/93441127918)|
 ||11:45 - 12:45|lunch|||
 ||12:45 - 15:00|Practice on library prep strategies and sequencing|Ms. Anna Fiesinger|PhD student, Voolstra's Lab.|
 ||15:00 - 15:15|Break|||
