@@ -6,4 +6,4 @@ All the practical instructions are in the [Workshop_exercises.docx](https://docs
 
 - [Java](https://www.java.com/en/download/)
 
-- [Webin-CLI](https://github.com/enasequence/webin-cli/releases/tag/7.1.1)
+- [Webin-CLI](https://github.com/enasequence/webin-cli/releases/tag/8.1.1)
