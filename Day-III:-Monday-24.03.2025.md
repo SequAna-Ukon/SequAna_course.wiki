@@ -15,6 +15,28 @@ There is! It's called [Nextflow](https://www.nextflow.io/docs/latest/getstarted.
 
 - Also, double-check the other nextflow sub-commands such as ````clean````, ````list```` and options such as ````-bg```` 
 
+<details>
+<summary>Hint Hello Containers</summary>
+
+````
+#!/usr/bin/env nextflow
+
+params.character = 'turkey'
+
+// Generate ASCII art with cowpy
+process cowpy {
+
+    publishDir 'results', mode: 'copy'
+    input:
+        val character
+    output:
+        path "cowpy.txt"
+    script:
+    """
+    cowpy "Hello Containers" -c "$character" > cowpy.txt
+    """
+````
+</details>
 
 # nf-core
 
