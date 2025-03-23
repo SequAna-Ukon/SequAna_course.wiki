@@ -294,7 +294,7 @@ For the time limitation I will not do polishing as there are many ways to do it 
 
 ## [Dorado](https://github.com/abdo3a/dorado)
 
-- This very good tool and developed by Oxford Nanopore itself but unfortunately it requires GPU resources then I was not able to test it.
+This is a very good tool, and it was developed by Oxford Nanopore itself. Unfortunately, it requires GPU resources, so I was not able to test it.
 
 ## [Medaka](https://github.com/nanoporetech/medaka) 
 - Also developed by Nanopore and uses long-reads.
@@ -312,11 +312,11 @@ medaka_consensus -i lreads.bam -d assembly.fasta -o medaka_output -m r941_min_ha
 
 ````bash
 bowtie2-build  --threads 1 assembly.fasta genome_index
-bowtie2 -p 1 -x genome_index-1 reads_Illu_1.fastp.fastq.gz -2 reads_Cmic_Illu_2.fastp.fastq.gz -S aligned_Sreads.sam
-samtools view -@1 -S -b aligned_Sreads.sam > aligned_Sreads.bam
-samtools sort -@1 -o sorted_Sreads.bam aligned_Sreads.bam
-samtools index sorted_Sreads.bam
-java -Xmx50G -jar pilon-1.24.jar --threads 1 --genome assembly.fasta  --frags sorted_Sreads.bam --output polished_assembly
+bowtie2 -p 1 -x genome_index-1 reads_Illu_1.fastp.fastq.gz -2 reads_Illu_2.fastp.fastq.gz -S aligned_reads.sam
+samtools view -@1 -S -b aligned_reads.sam > aligned_reads.bam
+samtools sort -@1 -o sorted_reads.bam aligned_reads.bam
+samtools index sorted_reads.bam
+java -Xmx50G -jar pilon-1.24.jar --threads 1 --genome assembly.fasta  --frags sorted_reads.bam --output polished_assembly
 ````
 # Scaffolding
 
@@ -327,7 +327,7 @@ java -Xmx50G -jar pilon-1.24.jar --threads 1 --genome assembly.fasta  --frags so
 - This tool can you any of short or long reads or both for scaffolding. 
 
 ````bash
-docker run -v `pwd`/reads:/reads:rw -it cgenomics/redundans:latest /root/src/redundans/redundans.py -v -i reads/*_{1,2}.clean.fastq.gz -f reads/polished_assembly.fasta -o reads/Cmic_redu -l reads/ont_clean.fq.gz --minimap2scaffold  -t 1 --runmerqury
+docker run -v `pwd`/reads:/reads:rw -it cgenomics/redundans:latest /root/src/redundans/redundans.py -v -i reads/*_{1,2}.clean.fastq.gz -f polished_assembly.fasta -o reads/assembly_scaff -l reads/ont_clean.fq.gz --minimap2scaffold  -t 1 --runmerqury
 ````
 
 # Genome assembly assessment
