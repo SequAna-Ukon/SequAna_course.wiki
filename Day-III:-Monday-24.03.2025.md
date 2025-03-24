@@ -25,16 +25,20 @@ params.character = 'turkey'
 
 // Generate ASCII art with cowpy
 process cowpy {
-
-    publishDir 'results', mode: 'copy'
+    container 'community.wave.seqera.io/library/cowpy:1.1.5--3db457ae1977a273'
+    publishDir 'results', mode: 'copy
     input:
         val character
     output:
         path "cowpy.txt"
     script:
     """
-    cowpy "Hello Containers" -c "$character" > cowpy.txt
+    cowpy "Hello Containers" -c $character > cowpy.txt
     """
+}
+workflow {
+    cowpy(params.character)
+}
 ````
 </details>
 
