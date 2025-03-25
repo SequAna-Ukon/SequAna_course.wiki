@@ -42,7 +42,7 @@ docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatModeler -database Aip -L
 grep '>' ../Results/Repeats/Aip_RE.fasta | sed -r 's/.+#//' | sed -r 's/\s+.+//' | sort | uniq -c
 ````
 
-- it's recommended to create a Repeats family-specific database based on the available genomes. I found only 2 genomes available for Aiptasia (Exaiptasia diaphana) in NCBI ```GCA_001417965.1``` and ```GCA_024322265.1```. I identified the repeats in them then merged all and removed duplicate sequences to have Aiptasia's repeats database ```Aip_RE_DB.faa````
+- it's recommended to create a Repeats family-specific database based on the available genomes. I found only 2 genomes available for Aiptasia (Exaiptasia diaphana) in NCBI ```GCA_001417965.1``` and ```GCA_024322265.1```. I identified the repeats in them then merged all and removed duplicate sequences to have Aiptasia's repeats database ```Aip_RE_DB.faa```
 
 
 ## Repeats masking with [RepeatMasker](https://github.com/Dfam-consortium/TETools)
@@ -57,7 +57,7 @@ docker run -v $PWD:/in -w /in dfam/tetools:latest RepeatMasker Aip_final.fasta -
 
 Funannotate is a genome prediction, annotation, and comparison software package. The impetus for this software package was to be able to accurately and easily annotate a genome for submission. Existing tools require significant manual editing to comply with GenBank submission rules, thus funannotate is aimed at simplifying the gegenome submission process. Funannotate is a series of Python scripts that are launched from a Python wrapper script and implement several tools, then sometimes its installation could be a little bit tricky. However, I prepared some tips for the funannotate installation [HERE](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Funnanotate-installation-tips).
 
-- as it is a very time-consuming analysis, I already did it before and I recorded here what I did for Aiptasia's genome that you can find the results in the related directory ```Annotation```. Also, it requires the preparation of several evidence data as following
+- as it is a very time-consuming analysis, I already did it before and I recorded here what I did for Aiptasia's genome you can find the results in the related directory ```Annotation```. Also, it requires the preparation of several evidence data as following
 
 ### Preparing RNASeq evidence 
 I'm going to use the RNASeq datasets from [Jacobovitz et al. 2021](https://pubmed.ncbi.nlm.nih.gov/33927382/).
