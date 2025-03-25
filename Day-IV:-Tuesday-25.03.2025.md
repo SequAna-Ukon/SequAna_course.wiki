@@ -111,6 +111,8 @@ gtf_genome_to_cdna_fasta.pl Aip_RNASeqAll.Stringtie.gtf Aip_final.fasta > Aip_RN
 
 - Search for curated protein sequences for "Aipstia" on the [UniProt](https://www.uniprot.org/uniprotkb?fields=accession%2Creviewed%2Cid%2Cprotein_name%2Cgene_names%2Corganism_name%2Clength&query=aiptasia+sp&view=table) database and save them as "uniprot_Aiptasia.faa"
 
+- Or download the latest lineage-/group-specfic protein set from [OrthoDB](https://bioinf.uni-greifswald.de/bioinf/partitioned_odb11/)
+
 ### tRNA prediction
 
 ````bash
