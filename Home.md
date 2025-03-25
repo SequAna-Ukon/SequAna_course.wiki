@@ -33,7 +33,7 @@
 ||16:15 - 16:30|Break|||
 ||16:30 - 17:15|Visualizing genome assembly cobionts by running BlobToolKit locally|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-III:-Monday-24.03.2025#visualizing-genome-assembly-cobionts-by-running-blobtoolkit-locally)|
 ||17:15- 18:00|Assembling organelle genomes|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-III:-Monday-24.03.2025#assembling-organelle-genomes)|
-|[Day IV:](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-IV:-Tuesday-25.03.2025) Tuesday 25.03.2025|9:00 - 9:45|Eukaryotic Genome Annotation|Dr. Swati Sinha|Senior Bioinformatician, Ensembl Genome Annotation Project, EMBL-EBI, UK|lecture/[Zoom](https://uni-konstanz-de.zoom.us/j/93441127918)|
+|[Day IV:](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-IV:-Tuesday-25.03.2025) Tuesday 25.03.2025|9:00 - 9:45|Eukaryotic Genome Annotation|Dr. Swati Sinha|Senior Bioinformatician, Ensembl Genome Annotation Project, EMBL-EBI, UK|[lecture](https://github.com/SequAna-Ukon/SequAna_course/blob/2025/25March2025_EukaryoticGenomeAnnotation.pdf)/[Zoom](https://uni-konstanz-de.zoom.us/j/93441127918)|
 ||9:45 - 10:00|Break|||
 ||10:00 - 11:45|Identification and masking of DNA repeats |Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-IV:-Tuesday-25.03.2025#identification-and-masking-of-dna-repeats)|
 ||11:45 - 12:30|lunch|||
