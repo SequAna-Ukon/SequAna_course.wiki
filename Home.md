@@ -45,9 +45,9 @@
 ||16:00 - 16:45|Searching and Downloading Genome Data using NCBI Datasets|Dr. Abdoallah Sharaf|SequAna Bioinformatician | [Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-IV:-Tuesday-25.03.2025#searching-and-downloading-genome-data-using-ncbi-datasets)|
 |[Day V:](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Day-V:-Wednesday-27.03.2024) Wednesday 26.03.2025|9:00 - 9:45|BUSCO - from QC to gene prediction and phylogenomics|Dr. Robert M. Waterhouse|Group Leader, SIB Swiss Institute of Bioinformatics,  Lausanne, Switzerland|lecture/[mini-practice](https://docs.google.com/document/d/17zohj5LJqHG83R7oc8fIcS2lW6Ov6cDma-2g6THyYjs/edit?usp=sharing)/[Zoom](https://uni-konstanz-de.zoom.us/j/93441127918)|
 ||9:45 - 10:00|Break|||
-||10:00 - 11:15| Functional Enrichment Analysis|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-V:-Wednesday-26.03.2025#functional-enrichment-analysis)|
+||10:00 - 11:15| Functional Enrichment Analysis and Comparative Genomics|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-V:-Wednesday-26.03.2025#functional-enrichment-analysis)|
 ||11:15 - 12:30|lunch|||
-||12:30 - 13:45| Comparative Genomic and Phylogenetic Analysis|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-V:-Wednesday-26.03.2025#comparative-genomics--homology-exploration)|
+||12:30 - 13:45| Modularity and Phylogenetic Analysis|Dr. Abdoallah Sharaf|SequAna Bioinformatician |[Practical](https://github.com/SequAna-Ukon/SequAna_course/wiki/Day-V:-Wednesday-26.03.2025#comparative-genomics--homology-exploration)|
 ||13:45 - 14:00|Break|||
 ||14:00 -  14:45|FastOMA for homology exploration|Dr. Sina Majidian/Dr. Yannis Nevers|Postdoctoral Fellows, Dessimoz’s lab, University of Lausanne|[lecture](https://docs.google.com/presentation/d/1Z-IVkMHyln-UhzVwRSeJE8W4jm76ISKWuOVFvu9qylk/edit#slide=id.g2c6469605be_0_0)/[mini-practice](https://oma-stage.vital-it.ch/oma/academy/)/[Zoom](https://uni-konstanz-de.zoom.us/j/93441127918)|
 ||14:45 - 15:30|Troubleshooting session with all the participants.|SequAna's Instructors||
