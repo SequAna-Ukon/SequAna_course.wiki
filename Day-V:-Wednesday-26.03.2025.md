@@ -126,8 +126,10 @@ pfam_scan.pl -fasta Exaiptasia_diaphana_clean.fa -cpu 1 -outfile Exaiptasia_diap
 > **Exercise:** Download and explore the output files ```rates.txt```, ```statistics.txt``` and ```statistics_epd.txt```.
 
 - Visualize the results
+- this code requires graphic suppot, then you need to log out from the server ```exit``` and log in with ```ssh -Y```
 
 ````bash
+mamba activate pfam
 python ../Results/Comparative/software/domratesseq/src/visualization_domrates_tree.py -t ../Results/Comparative/OMA/in_folder/species_tree.nwk -s ../Results/Comparative/DomRates/statistics.txt -o DomRates.pdf
 ````
 
