@@ -175,20 +175,20 @@ Usually, this is done for the genes of interesting and/or significant biological
 ````bash
 mamba activate phylo_env
 
-mafft --thread 1 --auto ../Results/Phylogeny/Aip_HOGD0437242.faa > Aip_HOGD0437242.fas
+mafft --thread 1 --auto ../Results/Phylogeny/Aip_HOGE0794750.faa > Aip_HOGE0794750.fas
 ````
-- It is necessary to infer the phylogeny based on the conserved regions. Homologous proteins can include some unaligned regions which are not inherited, and some other regions that may have evolved so fast that the correct multiple alignments will be difficult to infer. To remove these poorly aligned regions, the software [trimAl](http://trimal.cgenomics.org/) will be used.
+- It is necessary to infer the phylogeny based on the conserved regions. Homologous proteins can include some unaligned regions which are not inherited, and some other regions that may have evolved so fast that the correct multiple alignments will be difficult to infer. The software [trimAl](http://trimal.cgenomics.org/) will be used to remove these poorly aligned regions.
 
 ````bash
-trimal -in Aip_HOGD0437242.fas -out Aip_HOGD0437242.phy -phylip -gappyout
+trimal -in Aip_HOGE0794750.fas -out Aip_HOGE0794750.phy -phylip -gappyout
 ````
-- Phylogenetic Inference, For a robust phylogenetic analysis, more sequences standing for a wide range of taxonomic groups with a balanced number of sequences from each group are recommended practices. I used [IQ-TREE](http://www.iqtree.org/) it's the most popular software for this.
+- Phylogenetic Inference, For a robust phylogenetic analysis, more sequences standing for a wide range of taxonomic groups with a balanced number of sequences from each group are recommended. I used [IQ-TREE](http://www.iqtree.org/) it's the most popular software for this.
 
 ````bash
-iqtree2 -s Aip_HOGD0437242.phy -m TEST -bb 1000 -nt 1
+iqtree2 -s Aip_HOGE0794750.phy -m TEST -bb 1000 -nt 1
 ````
 Running time: 28m59,543s
-> **Exercise:** Visualize the computed tree file ```Aip_HOGD0437242.treefile``` on ```Phylogeny``` 
+> **Exercise:** Visualize the computed tree file ```Aip_HOGE0794750.treefile``` on ```Phylogeny``` 
 
 <details>
 <summary>Hint</summary>
