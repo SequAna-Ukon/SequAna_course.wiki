@@ -29,7 +29,8 @@ If you don't yet have access to a Unix-based operating system i.e Windows, you c
 This online cloud environment will mainly used for the scripting basic demonstration and the mini practice, we will use GitHub codespaces for the practice based on this GitHub, you can start codespaces using:
 
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=SequAna-Ukon/SequAna_course/2026&ref=main)
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=SequAna-Ukon/SequAna_course&ref=2026)
+
 
 If somehow, all previous were failed, we already give you access to SequAna's computational server: SequAna_Students. connections details can be found [HERE.](https://github.com/SequAna-Ukon/SequAna_course2024/wiki/Connecting-to-SequAna_Students'-computational-server:-sequana)
 
